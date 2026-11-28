@@ -21,7 +21,7 @@ export const SHOTS = {
   ownerUpload: { file: "16-owner-upload-preview.png", alt: "The owner area spreadsheet upload showing the preview and the Replace my menu button", available: false },
   ownerRequests: { file: "17-owner-table-requests.png", alt: "The owner area list of table requests with their status", available: false },
   storeOwner: { file: "18-store-owner-area.webp", alt: "A store owner area listing products with photo, category, price, stock and status, and a note that two are sold out", available: true },
-  waitlistOwner: { file: "19-waitlist-owner-area.webp", alt: "A waitlist owner area with the sign-up total, today's count, progress toward the goal, answers by option, sources and the list of sign-ups", available: false },
+  waitlistOwner: { file: "19-waitlist-owner-area.webp", alt: "A waitlist owner area with the sign-up total, today's count, progress toward the goal, answers by option, sources and the list of sign-ups", available: true },
 } as const;
 
 export type ShotKey = keyof typeof SHOTS;
