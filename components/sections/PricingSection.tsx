@@ -109,7 +109,7 @@ export default function PricingSection() {
             >
               <div className="mb-5">
                 <div>
-                  <span className="mb-3 inline-block rounded-full bg-[#087a500d] px-2.5 py-1 font-sans text-[10px] tracking-[0.12em] text-[#087a50]">
+                  <span className="mb-3 inline-block rounded-full bg-[#087a500d] px-2.5 py-1 font-sans text-[10px] tracking-[0.12em] text-[#006c45]">
                     SELF-SERVE
                   </span>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -141,7 +141,7 @@ export default function PricingSection() {
 
               <Link
                 href="https://builder.appnomics.dev"
-                className="block rounded-lg border border-[#087a5044] bg-[#087a500d] px-4 py-[11px] text-center font-sans text-xs font-bold tracking-[0.12em] text-[#087a50] no-underline transition-colors hover:bg-[#087a501a]"
+                className="block rounded-lg border border-[#087a5044] bg-[#087a500d] px-4 py-[11px] text-center font-sans text-xs font-bold tracking-[0.12em] text-[#006c45] no-underline transition-colors hover:bg-[#087a501a]"
               >
                 START BUILDING
               </Link>

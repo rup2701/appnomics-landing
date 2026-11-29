@@ -37,7 +37,7 @@ const PROJECTS = [
     description: "PlaySquares is a mobile app that modernizes the classic pen-and-paper squares game with automated live scoring, instant winner notifications, and custom leaderboards.",
     epics: 16,
     stack: ["Swift", "Node.js", "Postgres", "Firebase", 'Google Cloud'],
-    color: "#a16207",
+    color: "#8a5300",
   },
 ];
 
@@ -85,7 +85,7 @@ export default function PortfolioSection() {
                 <p className="mb-4 font-mono text-[10px] tracking-[0.12em]" style={{ color: project.color }}>{project.industry}</p>
                 <h3 className="mb-3 font-sans text-xl font-medium text-[#171717]">{project.name}</h3>
                 <p className="flex-1 font-sans text-sm leading-relaxed text-[#555]">{project.description}</p>
-                <p className="mt-5 font-sans text-xs leading-relaxed text-[#777]">
+                <p className="mt-5 font-sans text-xs leading-relaxed text-[#555]">
                   {project.stack.join(" · ")} · {project.epics} epics
                 </p>
                 <a href={`https://${project.domain}`} target="_blank" rel="noreferrer" className="mt-5 self-start font-sans text-sm font-medium text-[#087a50] underline underline-offset-4">
