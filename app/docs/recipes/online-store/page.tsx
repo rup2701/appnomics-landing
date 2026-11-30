@@ -13,6 +13,7 @@ const TOC = [
   { id: "prompt", label: "Start here" },
   { id: "owner-area", label: "Your owner area" },
   { id: "examples", label: "Live examples" },
+  { id: "speed", label: "Speed" },
   { id: "related", label: "Related" },
 ];
 
@@ -22,7 +23,7 @@ export default function OnlineStorePage() {
       badge="Use case"
       title="Online store."
       lead="Describe the shop you want to launch, and our agents build it, starting from a tested foundation."
-      updated="2026-11-28"
+      updated="2026-11-30"
       toc={TOC}
     >
       <section id="best-for">
@@ -59,6 +60,20 @@ export default function OnlineStorePage() {
           <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://fernhollow.store" target="_blank" rel="noopener noreferrer">Fernhollow</a>, handmade goods</li>
           <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://aldervale.appnomics.live" target="_blank" rel="noopener noreferrer">Alder &amp; Vale</a>, designer fashion</li>
         </ul>
+      </section>
+
+      <section id="speed">
+        <h2>Speed</h2>
+        <p>
+          Stores are built to load fast and to work for everyone. On 30 November 2026, Google PageSpeed Insights scored Alder &amp; Vale:
+        </p>
+        <ul className="mt-4 list-disc space-y-3 pl-5">
+          <li><strong>On a phone:</strong> 95 for performance, and 100 for accessibility, best practices and SEO.</li>
+          <li><strong>On a computer:</strong> 100 in all four.</li>
+        </ul>
+        <p className="mt-6">
+          <a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Faldervale.appnomics.live" target="_blank" rel="noopener noreferrer">Run the test yourself</a>. Scores move a few points from one run to the next. Your own store&apos;s score depends mostly on your photos: very large ones slow a page down.
+        </p>
       </section>
 
       <Related
