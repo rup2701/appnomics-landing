@@ -20,7 +20,7 @@ const PLANS = [
     month: "$49",
     year: "$470",
     text: "A focused workspace to build and iterate on one product with Scout. Ideal for creators and small businesses building one product.",
-    features: ["14-day free trial", "1 active live project / workspace", "Unlimited conversational turns", "Standard preview & deploy queue", "Standard automated checks"],
+    features: ["14-day free trial", "1 active live project / workspace", "Standard preview & deploy queue", "Standard automated checks"],
     highlight: false,
   },
   {
@@ -29,7 +29,7 @@ const PLANS = [
     month: "$99",
     year: "$950",
     text: "More room for multiple products, with priority builds and deeper diagnostics. Ideal for agencies, freelancers, and founders managing multiple projects.",
-    features: ["14-day free trial", "Up to 3 active projects / workspaces", "Unlimited conversational turns", "Priority worker queue (skips general line)", "Enhanced checks + deeper diagnostic logging"],
+    features: ["14-day free trial", "Go beyond templates with custom workflows or integrations", "Access to more powerful AI models", "Up to 3 active projects / workspaces", "Priority worker queue (skips general line)", "Enhanced checks + deeper diagnostic logging"],
     highlight: true,
   },
 ];
@@ -40,7 +40,7 @@ export default function SelfServePlansPage() {
       badge="Plans"
       title="Self-serve plans."
       lead="Two plans for building and changing your own sites with Scout."
-      updated="2026-11-08"
+      updated="2026-11-30"
       toc={TOC}
     >
       <section id="plans">

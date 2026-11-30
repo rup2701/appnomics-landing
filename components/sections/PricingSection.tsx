@@ -21,6 +21,7 @@ const BUILDER_TIERS = [
     projects: "1 active live project / workspace",
     deployment: "Standard preview & deploy queue",
     checks: "Standard automated checks (lint, types, tests)",
+    extraFeatures: [],
     description:
       "A focused workspace to build and iterate on one product with Scout. Ideal for creators and small businesses building one product.",
   },
@@ -32,12 +33,11 @@ const BUILDER_TIERS = [
     projects: "Up to 3 active projects / workspaces",
     deployment: "Priority worker queue (skips general line)",
     checks: "Enhanced checks + deeper diagnostic logging",
+    extraFeatures: ["Go beyond templates with custom workflows or integrations", "Access to more powerful AI models"],
     description:
-      "More room for multiple products, with priority builds and bigger models support. Ideal for agencies, freelancers, and founders.",
+      "More room for multiple products, with priority builds and powerful AI models. Ideal for agencies, freelancers, and founders.",
   },
 ];
-
-const SCOUT_FEATURE = "Unlimited conversational turns";
 
 export default function PricingSection() {
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("monthly");
@@ -133,8 +133,10 @@ export default function PricingSection() {
 
               <div className="mb-3 flex-1">
                 <CheckLine text="14-day free trial" />
+                {tier.extraFeatures.map((feature) => (
+                  <CheckLine key={feature} text={feature} />
+                ))}
                 <CheckLine text={tier.projects} />
-                <CheckLine text={SCOUT_FEATURE} />
                 <CheckLine text={tier.deployment} />
                 <CheckLine text={tier.checks} />
               </div>
