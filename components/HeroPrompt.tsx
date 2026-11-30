@@ -461,7 +461,7 @@ export default function HeroPrompt({
               onClick={() => selectTab(t.id)}
               onKeyDown={onTabKey}
               className={`rounded-full px-5 py-2 text-sm transition-colors sm:px-6 ${focusRing} ${
-                active ? "bg-white text-foreground shadow-sm" : "text-foreground/60 hover:text-foreground"
+                active ? "bg-white text-foreground shadow-sm" : "text-foreground/70 hover:text-foreground"
               }`}
             >
               {t.label}
@@ -625,7 +625,7 @@ export default function HeroPrompt({
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className="block pl-2 text-left text-xs text-foreground/60 underline-offset-4 first-of-type:mt-3 hover:underline"
+                              className="flex min-h-6 items-center pl-2 text-left text-xs text-foreground/60 underline-offset-4 first-of-type:mt-3 hover:underline"
                             >
                               {(Array.isArray(t.label) ? t.label[index] : t.label) ?? t.caption} ↗
                             </a>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { docsMetadata } from "@/components/docs/metadata";
 import { DocPage, Prompt, Related } from "@/components/docs/DocPage";
+import Shot from "@/components/docs/Shot";
 
 export const metadata: Metadata = docsMetadata("/recipes/online-store", {
   title: "Online store | Appnomics Docs",
@@ -10,6 +11,7 @@ export const metadata: Metadata = docsMetadata("/recipes/online-store", {
 const TOC = [
   { id: "best-for", label: "Best for" },
   { id: "prompt", label: "Start here" },
+  { id: "owner-area", label: "Your owner area" },
   { id: "examples", label: "Live examples" },
   { id: "related", label: "Related" },
 ];
@@ -20,7 +22,7 @@ export default function OnlineStorePage() {
       badge="Use case"
       title="Online store."
       lead="Describe the shop you want to launch, and our agents build it, starting from a tested foundation."
-      updated="2026-11-08"
+      updated="2026-11-28"
       toc={TOC}
     >
       <section id="best-for">
@@ -38,6 +40,17 @@ export default function OnlineStorePage() {
           <Prompt>A handmade ceramics store with mugs, bowls and custom engraving</Prompt>
           <Prompt>A boutique clothing shop with seasonal drops and local pickup</Prompt>
         </div>
+      </section>
+
+      <section id="owner-area">
+        <h2>Your owner area</h2>
+        <p>
+          Your store comes with a private owner area where you sign in and look after your catalog: add and edit products, upload photos, set stock, publish or hide a product, and sort products into categories. Products that need attention, such as ones that have sold out, are listed at the top.
+        </p>
+        <Shot id="storeOwner" className="mt-7" caption="Products with their photo, category, price, stock and status." />
+        <p className="mt-6">
+          Orders are not managed there yet, and checkout is a demo: no real payment is taken.
+        </p>
       </section>
 
       <section id="examples">

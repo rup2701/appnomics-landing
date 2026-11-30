@@ -26,9 +26,9 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:flex md:gap-x-12 lg:gap-x-16">
           {/* Core */}
           <div>
-            <h4 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
+            <h2 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
               Core
-            </h4>
+            </h2>
             <ul className="space-y-1">
               {[
                 { label: "Overview", href: "#" },
@@ -50,9 +50,9 @@ export default function Footer() {
 
           {/* Solutions */}
           <div>
-            <h4 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
+            <h2 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
               Solutions
-            </h4>
+            </h2>
             <ul className="space-y-1">
               {[
                 { label: "MVP from Idea", href: "#" },
@@ -75,9 +75,9 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
+            <h2 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
               Resources
-            </h4>
+            </h2>
             <ul className="space-y-1">
               {[
                 { label: "Docs", href: docsUrl("/builder") },
@@ -102,9 +102,9 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
+            <h2 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
               Company
-            </h4>
+            </h2>
             <ul className="space-y-1">
               {[
                 { label: "About", href: "/about" },
@@ -129,7 +129,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-8 pt-8 border-t border-[#c6c6c6] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-[13px] text-[#777] font-mono">
+          <p className="text-[13px] text-[#666] font-mono">
             © 2026 Appnomics. Built in San Francisco. Made with ☕.
           </p>
           <div className="flex items-center gap-4">

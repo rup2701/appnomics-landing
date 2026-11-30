@@ -17,9 +17,11 @@ export const SHOTS = {
   restaurantPlaceholders: { file: "12-restaurant-placeholders.png", alt: "A new restaurant site showing coming soon blocks, Dish 1 to Dish 4 cards and Photo tiles", available: false },
   menuAttach: { file: "13-menu-file-attach.png", alt: "The Builder chat after a menu spreadsheet was attached, with Scout's summary of the sections and dishes it found", available: false },
   ownerLogin: { file: "14-owner-sign-in.png", alt: "The owner sign-in page of a restaurant site", available: false },
-  ownerMenu: { file: "15-owner-menu-editor.png", alt: "The owner area menu editor with sections, dishes, prices, Hide boxes and Up and Down links", available: false },
+  ownerMenu: { file: "15-owner-menu-editor.webp", alt: "The owner area menu editor with sections, dishes, prices, Hide boxes and Up and Down links", available: true },
   ownerUpload: { file: "16-owner-upload-preview.png", alt: "The owner area spreadsheet upload showing the preview and the Replace my menu button", available: false },
   ownerRequests: { file: "17-owner-table-requests.png", alt: "The owner area list of table requests with their status", available: false },
+  storeOwner: { file: "18-store-owner-area.webp", alt: "A store owner area listing products with photo, category, price, stock and status, and a note that two are sold out", available: true },
+  waitlistOwner: { file: "19-waitlist-owner-area.webp", alt: "A waitlist owner area with the sign-up total, today's count, progress toward the goal, answers by option, sources and the list of sign-ups", available: true },
 } as const;
 
 export type ShotKey = keyof typeof SHOTS;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { docsMetadata } from "@/components/docs/metadata";
 import { Callout, DocPage, Prompt, Related } from "@/components/docs/DocPage";
 import { docsHref } from "@/components/docs/urls";
+import Shot from "@/components/docs/Shot";
 
 export const metadata: Metadata = docsMetadata("/recipes/waitlist-site", {
   title: "Waitlist site | Appnomics Docs",
@@ -70,6 +71,7 @@ export default function WaitlistSitePage() {
           <li><strong>The list.</strong> Newest first, with email, answers, source and date. Search by email, delete a sign-up, or download them all as a CSV file.</li>
           <li><strong>The words on the page.</strong> You can edit the headline, benefits, form questions and thank-you message there too, and show or hide blocks.</li>
         </ul>
+        <Shot id="waitlistOwner" className="mt-7" caption="The numbers, the answers and where sign-ups came from, then the list." />
         <div className="mt-6">
           <Callout title="Delete the samples first">
             <p>New sites start with sample sign-ups, labelled as samples, so you can see how the owner area looks. Delete them in one go before you share the site for real.</p>
@@ -83,6 +85,7 @@ export default function WaitlistSitePage() {
       <section id="examples">
         <h2>Live examples</h2>
         <ul className="list-disc space-y-3 pl-5">
+          <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://joyride-opus.appnomics.live" target="_blank" rel="noopener noreferrer">Joyride</a></li>
           <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://ksandra.appnomics.live/" target="_blank" rel="noopener noreferrer">Ksandra</a></li>
           <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://tidewell-ring.appnomics.live/" target="_blank" rel="noopener noreferrer">Tidewell Ring</a></li>
           <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://dispatchos-waitlist.appnomics.live" target="_blank" rel="noopener noreferrer">DispatchOS</a></li>
