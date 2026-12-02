@@ -232,11 +232,11 @@ const WEBSITE_TEMPLATES: Template[] = [
     ),
   },
   {
-    // The company pack: reads the company's current site and keeps its words. The blank is the site's link.
+    // The company pack. The blank is the company's name; Scout then asks for an existing site to use for content.
     id: "website-company",
     label: "Company site",
     caption: "Company site",
-    text: "A new website for my company, made from our current site at ___",
+    text: "A new website for my company, ___",
     // No demoUrl: null would show Coming soon here. A demo link goes in once a company agrees to be shown.
     art: (
       <div className="flex h-full flex-col justify-center gap-3 bg-violet-50 p-5 text-violet-950 sm:p-8">
@@ -319,7 +319,7 @@ const TEMPLATES_BY_ID: Record<string, Template> = Object.fromEntries([...TEMPLAT
 type PillGroup = { heading?: string; items: { id: string; line?: string }[] };
 const WAITLIST_LINE = "A launch page with a dashboard to read your sign-ups.";
 const SHOWCASE_LINE = "A launch page with your pricing and a button to your own payment link.";
-const COMPANY_LINE = "Paste your current site's link. We keep your words and give them a new look.";
+const COMPANY_LINE = "Add your company's name. Have a site already? We can use it for content.";
 
 /** The cards under each Builder pill, by id. */
 const PILL_GROUPS: Partial<Record<PillId, PillGroup[]>> = {
