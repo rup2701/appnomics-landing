@@ -21,7 +21,7 @@ export default function RequestsPage() {
       badge="Scout"
       title="Writing good requests."
       lead="Name the part of the page and say what you want it to become. Plain words are fine."
-      updated="2026-11-08"
+      updated="2026-12-04"
       toc={TOC}
     >
       <section id="how">
@@ -47,6 +47,14 @@ export default function RequestsPage() {
               request: "Change the three-card layout in How it works into a bento layout, with a more detailed JSON in step 3.",
               result: "Scout plans a design change and shows before and after pictures.",
             },
+            {
+              request: "Change the background of the Fast-track MVP. AI-Powered Acceleration section to white. Do not change the closing section.",
+              result: "Scout finds the section by its heading on your live page, names it in the plan, and leaves the section you said to keep alone.",
+            },
+            {
+              request: "Why is the Our Services section on a grey band?",
+              result: "A question: Scout answers in a few sentences and changes nothing, even while a preview is waiting.",
+            },
           ].map((example) => (
             <div key={example.request} className="rounded-[20px] bg-[#e8eee9] p-6 sm:p-8">
               <p className="mb-3 font-mono text-xs tracking-[0.1em] text-[#087a50]">YOU ASK</p>
@@ -60,9 +68,11 @@ export default function RequestsPage() {
       <section id="tips">
         <h2>Tips</h2>
         <ul className="list-disc space-y-3 pl-5">
+          <li><strong>Name the section by its heading.</strong> &quot;The Fast-track MVP section&quot; or &quot;the section headed Our Services&quot; is clearer than &quot;the blue section&quot; or &quot;the one near the bottom.&quot; Check that the plan names the same section before you confirm.</li>
+          <li><strong>Say what must stay as it is.</strong> &quot;Do not change the closing section&quot; is followed exactly.</li>
           <li><strong>One topic per request.</strong> Two small requests are faster and easier to check than one large one.</li>
           <li><strong>Give exact text for exact wording.</strong> Scout uses your text as written.</li>
-          <li><strong>Be specific about choices.</strong> If you say &quot;or,&quot; Scout chooses and tells you what it picked. Use &quot;Ask for changes&quot; if you disagree.</li>
+          <li><strong>Be specific about choices.</strong> If you say &quot;or,&quot; Scout chooses and tells you what it picked. Use &quot;Ask for a change&quot; if you disagree.</li>
           <li><strong>Supply the facts.</strong> Scout will not invent numbers, prices, names, logos, or quotes. Give them in your request and it uses them exactly.</li>
         </ul>
       </section>
