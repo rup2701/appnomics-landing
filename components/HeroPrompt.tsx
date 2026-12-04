@@ -232,6 +232,22 @@ const WEBSITE_TEMPLATES: Template[] = [
     ),
   },
   {
+    // The company pack. The blank is the company's name; Scout then asks for an existing site to use for content.
+    id: "website-company",
+    label: "Company site",
+    caption: "Company site",
+    text: "A new website for my company, ___",
+    // No demoUrl: null would show Coming soon here. A demo link goes in once a company agrees to be shown.
+    art: (
+      <div className="flex h-full flex-col justify-center gap-3 bg-violet-50 p-5 text-violet-950 sm:p-8">
+        <span className="font-mono text-[10px]">YOUR COMPANY</span>
+        <span className="text-lg leading-tight sm:text-2xl">Your words,<br />a new look.</span>
+        <span className="h-2 w-3/4 bg-violet-900/15" />
+        <span className="h-6 w-1/2 rounded bg-violet-800" />
+      </div>
+    ),
+  },
+  {
     id: "website-restaurant",
     label: "Curryleaf",
     caption: "Restaurant site",
@@ -303,10 +319,11 @@ const TEMPLATES_BY_ID: Record<string, Template> = Object.fromEntries([...TEMPLAT
 type PillGroup = { heading?: string; items: { id: string; line?: string }[] };
 const WAITLIST_LINE = "A launch page with a dashboard to read your sign-ups.";
 const SHOWCASE_LINE = "A launch page with your pricing and a button to your own payment link.";
+const COMPANY_LINE = "Add your company's name. Have a site already? We can use it for content.";
 
 /** The cards under each Builder pill, by id. */
 const PILL_GROUPS: Partial<Record<PillId, PillGroup[]>> = {
-  website: [{ items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas" }, { id: "website-restaurant" }, { id: "website-portfolio" }, { id: "website-resume" }] }],
+  website: [{ items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas" }, { id: "website-company", line: COMPANY_LINE }, { id: "website-restaurant" }, { id: "website-portfolio" }, { id: "website-resume" }] }],
   store: [{ items: TEMPLATES.map((t) => ({ id: t.id })) }],
   mobile: [
     { heading: "Launch page", items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas", line: SHOWCASE_LINE }] },
@@ -321,7 +338,9 @@ const PILL_GROUPS: Partial<Record<PillId, PillGroup[]>> = {
 /** A typed prompt with no card clicked uses this card, through the same Builder link as a click. */
 const DEFAULT_TEMPLATE: Partial<Record<PillId, string>> = { mobile: "website-mvp", saas: "website-saas" };
 const SITE_PILLS: PillId[] = ["website", "mobile", "saas"];
-const BUILDER_TEMPLATES = ["website-mvp", "website-saas", "website-restaurant"];
+const BUILDER_TEMPLATES = ["website-mvp", "website-saas", "website-company", "website-restaurant"];
+/** The Builder pack each card opens (sent as pack=...); any other card opens the waitlist pack. Same as TEMPLATE_PACK in the Builder. */
+const TEMPLATE_PACK: Record<string, string> = { "website-saas": "showcase", "website-company": "company", "website-restaurant": "local" };
 
 /* ---------- Small pieces ---------- */
 
@@ -418,7 +437,7 @@ export default function HeroPrompt({
       // const builderUrl = new URL("http://localhost:3001/");
 
       builderUrl.searchParams.set("kind", "site");
-      builderUrl.searchParams.set("pack", chosen === "website-saas" ? "showcase" : chosen === "website-restaurant" ? "local" : "waitlist");
+      builderUrl.searchParams.set("pack", TEMPLATE_PACK[chosen] ?? "waitlist");
       builderUrl.searchParams.set("idea", value);
       window.location.assign(builderUrl.toString());
       return;
