@@ -66,6 +66,9 @@ export default function ChangesPage() {
         <p>
           You see before and after pictures of the section that changed. Nothing is live yet. If Scout cannot be sure which section on your live site matches (for example, the change added a new section above it), you see only the after picture rather than a wrong before.
         </p>
+        <p>
+          Scout compares every section of your home page before and after, and shows one that really changed. For a change across the whole site, such as every picture or every button, you see one section as a sample, and the card says how many sections the change shows in. If nothing on your home page looks different, for example because the change is on another page, you get no pictures and the card says so, rather than two pictures that look the same.
+        </p>
         <Shot id="preview" className="mt-5" caption="A design preview. Approve it, ask for a change, or cancel it." />
         <ul className="mt-5 list-disc space-y-3 pl-5">
           <li><strong>Approve and publish</strong> puts exactly what you saw on your live site.</li>
