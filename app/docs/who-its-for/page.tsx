@@ -21,7 +21,7 @@ export default function WhoItsForPage() {
       badge="Builder beta"
       title="Who Builder is for."
       lead="Founders and small teams who want a live website for a product or an idea, without writing code or hiring a designer first."
-      updated="2026-11-08"
+      updated="2026-12-04"
       toc={TOC}
     >
       <section id="start-ups">
@@ -41,6 +41,7 @@ export default function WhoItsForPage() {
             { title: "You have an idea and want to see if people care", text: "Start with a waitlist site. It collects sign-ups so you can see interest before you build more.", href: "/recipes/waitlist-site" },
             { title: "You have a product and need a website for it", text: "Start with a product showcase: features, pricing, how it works and an FAQ.", href: "/recipes/product-showcase" },
             { title: "You sell things", text: "Start with an online store.", href: "/recipes/online-store" },
+            { title: "Your company has a website that needs a new look", text: "Start with a company site. Scout reads your current site, keeps your own words and builds a new design from them.", href: "/recipes/company-site" },
           ].map((row) => (
             <a key={row.title} href={docsHref(row.href)} className="block rounded-[20px] bg-[#e8eee9] p-6 no-underline transition-colors hover:bg-[#edf3ef]">
               <h3>{row.title}</h3>
@@ -54,6 +55,7 @@ export default function WhoItsForPage() {
         <h2>Not a fit yet</h2>
         <ul className="list-disc space-y-3 pl-5">
           <li><strong>Apps with sign-in and payments.</strong> The creator and membership app is coming. Until then, the engineering partner plan can build one.</li>
+          <li><strong>A site for one consultant, built from scratch.</strong> The consulting site is coming. If you already have a website, a company site works today.</li>
           <li><strong>Changes to owner sign-in, the database or payments by chat.</strong> Scout changes the public page only.</li>
         </ul>
       </section>
