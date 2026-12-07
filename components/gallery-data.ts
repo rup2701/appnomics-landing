@@ -67,6 +67,11 @@ export const APPS: GalleryApp[] = [
     sitePack: "local",
   },
   {
+    name: "Joyride", path: "MVP", categories: ["Mobile app", "Sports app"], tags: ["Fitness", "Safety"],
+    description: "A ride app for cyclists and runners: start a ride, share your live location with a friend, meet up and see your summary. Tap through it in the browser.",
+    liveUrl: "https://joyride.appnomics.live", image: "/images/joyride-app.png",
+  },
+  {
     name: "EZLinks", path: "MVP", categories: ["SaaS", "Mobile app"], tags: ["Developer tools"],
     description: "A deep-linking platform that handles the plumbing for links to your app.",
     liveUrl: "https://ezlinks.netlify.app/",
