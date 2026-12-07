@@ -279,14 +279,15 @@ const WEBSITE_TEMPLATES: Template[] = [
   },
 ];
 
-/** The app itself, for the Mobile app and SaaS pills. Coming soon: no date and no form. */
+/** The app itself, for the Mobile app and SaaS pills. Coming soon: no date and no form. A card may still link a demo (Joyride). */
 const APP_TEMPLATES: Template[] = [
   {
     id: "mobile-app",
-    label: "Simple mobile app",
+    label: "Joyride",
     caption: "Simple mobile app",
     text: "",
-    demoUrl: null,
+    image: "/images/joyride-app.png",
+    demoUrl: "https://joyride.appnomics.live",
     soon: true,
     art: (
       <div className="flex h-full items-center justify-center bg-violet-50 p-5 sm:p-8">
@@ -634,9 +635,8 @@ export default function HeroPrompt({
                           <span className="mt-4 block pl-2 text-sm font-semibold text-[#333] sm:truncate">{t.caption}</span>
                         </button>
                         {t.line && <span className="mt-1 block pl-2 text-left text-xs text-foreground/60">{t.line}</span>}
-                        {t.demoUrl === null ? (
-                          <span className="block pl-2 text-left text-xs text-foreground/50">Coming soon</span>
-                        ) : (
+                        {(t.soon || t.demoUrl === null) && <span className="block pl-2 text-left text-xs text-foreground/50">Coming soon</span>}
+                        {t.demoUrl && (
                           (Array.isArray(t.demoUrl) ? t.demoUrl : t.demoUrl ? [t.demoUrl] : []).map((demoUrl, index) => (
                             <a
                               key={demoUrl}
