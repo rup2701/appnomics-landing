@@ -85,7 +85,7 @@ export default function WaitlistSitePage() {
       <section id="examples">
         <h2>Live examples</h2>
         <ul className="list-disc space-y-3 pl-5">
-          <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://joyride-opus.appnomics.live" target="_blank" rel="noopener noreferrer">Joyride</a></li>
+          <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://joyride.appnomics.live/" target="_blank" rel="noopener noreferrer">Joyride</a></li>
           <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://ksandra.appnomics.live/" target="_blank" rel="noopener noreferrer">Ksandra</a></li>
           <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://tidewell-ring.appnomics.live/" target="_blank" rel="noopener noreferrer">Tidewell Ring</a></li>
           <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://dispatchos-waitlist.appnomics.live" target="_blank" rel="noopener noreferrer">DispatchOS</a></li>
