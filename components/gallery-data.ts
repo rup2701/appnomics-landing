@@ -67,6 +67,12 @@ export const APPS: GalleryApp[] = [
     sitePack: "local",
   },
   {
+    name: "Joyride Waitlist", path: "Builder", categories: ["Website"], tags: ["Fitness", "Waitlist"],
+    description: "The waitlist site for Joyride, a ride app for cyclists, built with Builder before the app existed. Its signups become the app's first beta riders.",
+    liveUrl: "https://joyride.appnomics.live/", image: "/images/joyride-waitlist.png",
+    idea: "A waitlist website for my product, with a product overview, features and a signup form.",
+  },
+  {
     name: "Joyride", path: "MVP", categories: ["Mobile app", "Sports app"], tags: ["Fitness", "Safety"],
     description: "A ride app for cyclists and runners: start a ride, share your live location with a friend, meet up and see your summary. Tap through it in the browser.",
     liveUrl: "https://joyride-mobile.appnomics.live", image: "/images/joyride-app.png",
