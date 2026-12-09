@@ -46,7 +46,7 @@ const PROJECTS = [
   },
   {
     name: "PlaySquares",
-    image: "/images/playsquares.png",
+    image: "/images/playsquares-mobile-group.png",
     domain: "playsquares.webflow.io",
     industry: "SPORTSECH",
     description: "PlaySquares is a mobile app that modernizes the classic pen-and-paper squares game with automated live scoring, instant winner notifications, and custom leaderboards.",
@@ -103,13 +103,13 @@ export default function PortfolioSection() {
           >
             {PROJECTS.map((project, index) => (
               <article key={project.name} className={`flex w-[85%] shrink-0 snap-start flex-col rounded-[20px] p-4 sm:w-[calc((100%-1.25rem)/2)] md:rounded-[30px] md:p-5 ${index % 2 === 0 ? "bg-[#f5f1eb]" : "bg-[#f0eeee]"}`}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-[#edf3ef]">
+                <div className={`relative aspect-[4/3] overflow-hidden rounded-[10px] ${project.name === "PlaySquares" ? "bg-[#f5f1eb]" : "bg-[#edf3ef]"}`}>
                   <Image
                     src={project.image}
-                    alt={`${project.name} website preview`}
+                    alt={project.name === "PlaySquares" ? "PlaySquares mobile app screens" : `${project.name} website preview`}
                     fill
                     sizes="(min-width: 1340px) 660px, (min-width: 640px) 50vw, 85vw"
-                    className="object-cover"
+                    className={project.name === "PlaySquares" ? "object-contain" : "object-cover"}
                   />
                 </div>
                 <div className="flex flex-1 flex-col px-1 pt-6">
