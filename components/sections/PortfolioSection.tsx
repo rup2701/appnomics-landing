@@ -101,9 +101,9 @@ export default function PortfolioSection() {
             onScroll={updateScrollControls}
             className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50]"
           >
-            {PROJECTS.map((project) => (
-              <article key={project.name} className="flex w-[85%] shrink-0 snap-start flex-col sm:w-[calc((100%-1.25rem)/2)]">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[#edf3ef]">
+            {PROJECTS.map((project, index) => (
+              <article key={project.name} className={`flex w-[85%] shrink-0 snap-start flex-col rounded-[20px] p-4 sm:w-[calc((100%-1.25rem)/2)] md:rounded-[30px] md:p-5 ${index % 2 === 0 ? "bg-[#f5f1eb]" : "bg-[#f0eeee]"}`}>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-[#edf3ef]">
                   <Image
                     src={project.image}
                     alt={`${project.name} website preview`}
