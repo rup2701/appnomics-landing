@@ -37,32 +37,32 @@ export const APPS: GalleryApp[] = [
   {
     name: "SureBetz", path: "Builder", categories: ["SaaS"], tags: ["Sports", "Marketing"],
     description: "A sports picks subscription website with daily picks for major American leagues in season.",
-    liveUrl: "https://sbetz.appnomics.live",
+    liveUrl: "https://sbetz.appnomics.live", image: "/images/surebetz.png",
     idea: "A product website for a sports picks subscription, with features, pricing and how it works.",
     sitePack: "showcase",
   },
   {
     name: "Ksandra", path: "Builder", categories: ["Website"], tags: ["Waitlist"],
     description: "A live waitlist website: a starting point for introducing your product and collecting signups.",
-    liveUrl: "https://ksandra.appnomics.live/",
+    liveUrl: "https://ksandra.appnomics.live/", image: "/images/ksandra.png",
     idea: "A waitlist website for my product, with a product overview, features and a signup form.",
   },
   {
     name: "Tidewell Ring", path: "Builder", categories: ["Website"], tags: ["Waitlist"],
     description: "A product waitlist website built with Builder.",
-    liveUrl: "https://tidewell-ring.appnomics.live/",
+    liveUrl: "https://tidewell-ring.appnomics.live/", image: "/images/tidewell-ring.png",
     idea: "A waitlist website for my product, with a product overview, features and a signup form.",
   },
   {
     name: "DispatchOS Waitlist", path: "Builder", categories: ["Website"], tags: ["Marketing", "Waitlist"],
     description: "The waitlist site for DispatchOS, built with Builder.",
-    liveUrl: "https://dispatchos-waitlist.appnomics.live",
+    liveUrl: "https://dispatchos-waitlist.appnomics.live", image: "/images/dispatchos-waitlist.png",
     idea: "A waitlist website for my product, with a product overview, features and a signup form.",
   },
   {
     name: "CurryLeaf", path: "Builder", categories: ["Website"], tags: ["Restaurant"],
     description: "A restaurant website with a menu, the restaurant's story, a gallery, and ways to book or order.",
-    liveUrl: "https://curryleaf.appnomics.live",
+    liveUrl: "https://curryleaf.appnomics.live", image: "/images/curryleaf.png",
     idea: "A website for my restaurant, with the menu, our story, a gallery and ways to book or order.",
     sitePack: "local",
   },
@@ -80,27 +80,27 @@ export const APPS: GalleryApp[] = [
   {
     name: "EZLinks", path: "MVP", categories: ["SaaS", "Mobile app"], tags: ["Developer tools"],
     description: "A deep-linking platform that handles the plumbing for links to your app.",
-    liveUrl: "https://ezlinks.netlify.app/",
+    liveUrl: "https://ezlinks.netlify.app/", image: "/images/ezlinks.png",
   },
   {
     name: "InstaRoom", path: "MVP", categories: ["SaaS", "Telehealth"], tags: ["Healthcare"],
     description: "On-demand virtual appointment booking for independent practitioners, with scheduling, payments and calendar sync.",
-    liveUrl: "https://getinstaroom.com/",
+    liveUrl: "https://getinstaroom.com/", image: "/images/instaroom.png",
   },
   {
     name: "DispatchOS", path: "MVP", categories: ["SaaS"], tags: ["AI & Workflows", "Marketing"],
     description: "Turns the work you are already doing into a coherent story your market can understand.",
-    liveUrl: "https://dispatchos.dev/",
+    liveUrl: "https://dispatchos.dev/", image: "/images/dispatchos.png",
   },
   {
     name: "MediaDance", path: "MVP", categories: ["SaaS"], tags: ["Infrastructure", "Beta"],
     description: "A media processing pipeline with background jobs, storage and a client-facing usage dashboard.",
-    liveUrl: "https://telehealth-marketing.vercel.app/",
+    liveUrl: "https://telehealth-marketing.vercel.app/", image: "/images/mediadance.png",
   },
   {
     name: "PlaySquares", path: "Startup", categories: ["Mobile app", "Sports app"], tags: ["SportsTech"],
     description: "A mobile app for live scoring, winner notifications and custom leaderboards.",
-    liveUrl: "https://playsquares.webflow.io/",
+    liveUrl: "https://playsquares.webflow.io/", image: "/images/playsquares.png",
   },
 ];
 
