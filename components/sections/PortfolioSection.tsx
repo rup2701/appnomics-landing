@@ -35,16 +35,6 @@ const PROJECTS = [
     color: "#006987",
   },
   {
-    name: "EZLinks",
-    image: "/images/ezlinks.png",
-    domain: "ezlinks.netlify.app",
-    industry: "DEVELOPER TOOLS",
-    description: "A deep-linking platform that handles the plumbing for links to your app.",
-    epics: 16,
-    stack: ["Node.js", "Next.js", "Google Cloud Run", "Postgres", "Firebase"],
-    color: "#7e22ce",
-  },
-  {
     name: "PlaySquares",
     image: "/images/playsquares-mobile-group.png",
     domain: "playsquares.webflow.io",
@@ -53,6 +43,16 @@ const PROJECTS = [
     epics: 16,
     stack: ["Swift", "Node.js", "Postgres", "Firebase", 'Google Cloud'],
     color: "#8a5300",
+  },
+  {
+    name: "EZLinks",
+    image: "/images/ezlinks.png",
+    domain: "ezlinks.netlify.app",
+    industry: "DEVELOPER TOOLS",
+    description: "A deep-linking platform that handles the plumbing for links to your app.",
+    epics: 16,
+    stack: ["Node.js", "Next.js", "Google Cloud Run", "Postgres", "Firebase"],
+    color: "#7e22ce",
   },
 ];
 
@@ -103,7 +103,7 @@ export default function PortfolioSection() {
           >
             {PROJECTS.map((project, index) => (
               <article key={project.name} className={`flex w-[85%] shrink-0 snap-start flex-col rounded-[20px] p-4 sm:w-[calc((100%-1.25rem)/2)] md:rounded-[30px] md:p-5 ${index % 2 === 0 ? "bg-[#f5f1eb]" : "bg-[#f0eeee]"}`}>
-                <div className={`relative aspect-[4/3] overflow-hidden rounded-[10px] ${project.name === "PlaySquares" ? "bg-[#f5f1eb]" : "bg-[#edf3ef]"}`}>
+                <div className={`relative aspect-[4/3] overflow-hidden rounded-[10px] ${project.name === "PlaySquares" ? "bg-transparent" : "bg-[#edf3ef]"}`}>
                   <Image
                     src={project.image}
                     alt={project.name === "PlaySquares" ? "PlaySquares mobile app screens" : `${project.name} website preview`}
