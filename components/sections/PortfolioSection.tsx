@@ -15,6 +15,14 @@ const PROJECTS = [
     color: "#087a50",
   },
   {
+    name: "Daily12Mins",
+    image: "/images/daily12mins-mobile.jpg",
+    domain: "daily12mins.appnomics.live",
+    industry: "WELLNESS / MOBILE",
+    description: "A meditation app for beginners, designed in Figma from a written brief and built for iPhone and Android in a morning. Twelve quiet minutes a day, with no guilt.",
+    color: "#5B6F8C",
+  },
+  {
     name: "InstaRoom",
     image: "/images/instaroom.png",
     domain: "getinstaroom.com",
