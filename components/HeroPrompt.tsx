@@ -97,6 +97,7 @@ type Example = { label: string; text: string };
 /** Text chips for the Startup and MVP tabs. */
 const FOUNDER_EXAMPLES: Example[] = [
   { label: "Coaching app", text: "A mobile app that helps independent fitness coaches manage clients and sessions" },
+  { label: "Meditation app", text: "A meditation app for beginners that builds a 12 minute daily routine, with a selection of tracks to meditate with" },
   { label: "Telehealth app", text: "A telehealth app for independent practitioners to see patients by video" },
   { label: "Gig marketplace", text: "A marketplace app that connects local gig workers with nearby jobs" },
   { label: "Team stats app", text: "A sports app that tracks team schedules, stats and standings" },
@@ -279,15 +280,15 @@ const WEBSITE_TEMPLATES: Template[] = [
   },
 ];
 
-/** The app itself, for the Mobile app and SaaS pills. Coming soon: no date and no form. A card may still link a demo (Joyride). */
+/** The app itself, for the Mobile app and SaaS pills. Coming soon: no date and no form. A card may still link demos (Joyride, Daily12Mins). */
 const APP_TEMPLATES: Template[] = [
   {
     id: "mobile-app",
-    label: "Joyride",
+    label: ["Joyride", "Daily12Mins"],
     caption: "Simple mobile app",
     text: "",
     image: "/images/joyride-app.png",
-    demoUrl: "https://joyride-mobile.appnomics.live",
+    demoUrl: ["https://joyride-mobile.appnomics.live", "https://daily12mins.appnomics.live"],
     soon: true,
     art: (
       <div className="flex h-full items-center justify-center bg-violet-50 p-5 sm:p-8">

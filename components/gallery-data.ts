@@ -83,6 +83,11 @@ export const APPS: GalleryApp[] = [
     liveUrl: "https://joyride-mobile.appnomics.live", image: "/images/joyride-app.png",
   },
   {
+    name: "Daily12Mins", path: "MVP", categories: ["Mobile app"], tags: ["Wellness", "Meditation"],
+    description: "A meditation app for beginners: twelve quiet minutes a day, a routine that grows with no guilt, and a selection of tracks. Designed in Figma from a written brief, then built for iPhone and Android. Tap through it in the browser.",
+    liveUrl: "https://daily12mins.appnomics.live", image: "/images/daily12mins-app.png",
+  },
+  {
     name: "EZLinks", path: "MVP", categories: ["SaaS", "Mobile app"], tags: ["Developer tools"],
     description: "A deep-linking platform that handles the plumbing for links to your app.",
     liveUrl: "https://ezlinks.netlify.app/", image: "/images/ezlinks.png",
