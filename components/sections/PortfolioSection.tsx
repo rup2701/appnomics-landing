@@ -23,6 +23,14 @@ const PROJECTS = [
     color: "#5B6F8C",
   },
   {
+    name: "InstaDR",
+    image: "/images/instadr-mobile.jpg",
+    domain: "instadr-mobile.appnomics.live",
+    industry: "TELEHEALTH / MOBILE",
+    description: "One patient app for video visits, branded for each practice: a marketplace, a clinic or a solo practitioner. Book, pay, wait to be admitted and see the doctor on video.",
+    color: "#1E7FE0",
+  },
+  {
     name: "InstaRoom",
     image: "/images/instaroom.png",
     domain: "getinstaroom.com",
