@@ -34,7 +34,7 @@ export const APPS: GalleryApp[] = [
     liveUrl: "https://studioavant.appnomics.live", image: "/images/avant-store-template.png",
     idea: "A portfolio and shop for a painter",
   },
-  // Row 2, after the stores: the two mobile apps.
+  // Row 2, after the stores: the mobile apps.
   {
     name: "Joyride", path: "MVP", categories: ["Mobile app", "Sports app"], tags: ["Fitness", "Safety"],
     description: "A ride app for cyclists and runners: start a ride, share your live location with a friend, meet up and see your summary. Tap through it in the browser.",
@@ -44,6 +44,11 @@ export const APPS: GalleryApp[] = [
     name: "Daily12Mins", path: "MVP", categories: ["Mobile app"], tags: ["Wellness", "Meditation"],
     description: "A meditation app for beginners: twelve quiet minutes a day, a routine that grows with no guilt, and a selection of tracks. Designed in Figma from a written brief, then built for iPhone and Android. Tap through it in the browser.",
     liveUrl: "https://daily12mins.appnomics.live", image: "/images/daily12mins-app.png",
+  },
+  {
+    name: "InstaDR", path: "MVP", categories: ["Mobile app", "Telehealth"], tags: ["Healthcare"],
+    description: "A patient app for video visits, branded for each practice: a marketplace of doctors, a clinic or a solo practitioner. Tell the doctor what is wrong, book, pay, wait to be admitted and see the doctor on video. Tap through it in the browser and switch between the three practices.",
+    liveUrl: "https://instadr-mobile.appnomics.live", image: "/images/instadr-app.png",
   },
   {
     name: "SureBetz", path: "Builder", categories: ["SaaS"], tags: ["Sports", "Marketing"],

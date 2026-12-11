@@ -280,15 +280,15 @@ const WEBSITE_TEMPLATES: Template[] = [
   },
 ];
 
-/** The app itself, for the Mobile app and SaaS pills. Coming soon: no date and no form. A card may still link demos (Joyride, Daily12Mins). */
+/** The app itself, for the Mobile app and SaaS pills. Coming soon: no date and no form. A card may still link demos (Joyride, Daily12Mins, InstaDR). */
 const APP_TEMPLATES: Template[] = [
   {
     id: "mobile-app",
-    label: ["Joyride", "Daily12Mins"],
+    label: ["Joyride", "Daily12Mins", "InstaDR"],
     caption: "Simple mobile app",
     text: "",
     image: "/images/joyride-app.png",
-    demoUrl: ["https://joyride-mobile.appnomics.live", "https://daily12mins.appnomics.live"],
+    demoUrl: ["https://joyride-mobile.appnomics.live", "https://daily12mins.appnomics.live", "https://instadr-mobile.appnomics.live"],
     soon: true,
     art: (
       <div className="flex h-full items-center justify-center bg-violet-50 p-5 sm:p-8">
