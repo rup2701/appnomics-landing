@@ -7,22 +7,6 @@ import Link from "next/link";
 // ── Portfolio data ─────────────────────────────────────────────────────────
 const PROJECTS = [
   {
-    name: "Joyride",
-    image: "/images/joyride-mobile.jpg",
-    domain: "joyride-mobile.appnomics.live",
-    industry: "FITNESS / MOBILE",
-    description: "A clickable prototype for cyclists and runners to explore rides, location sharing, meetups, and ride summaries.",
-    color: "#087a50",
-  },
-  {
-    name: "Daily12Mins",
-    image: "/images/daily12mins-mobile.jpg",
-    domain: "daily12mins.appnomics.live",
-    industry: "WELLNESS / MOBILE",
-    description: "A meditation app for beginners, designed in Figma from a written brief and built for iPhone and Android in a morning. Twelve quiet minutes a day, with no guilt.",
-    color: "#5B6F8C",
-  },
-  {
     name: "InstaDR",
     image: "/images/instadr-mobile.jpg",
     domain: "instadr-mobile.appnomics.live",
@@ -41,6 +25,14 @@ const PROJECTS = [
     color: "#087a50",
   },
   {
+    name: "Joyride",
+    image: "/images/joyride-mobile.jpg",
+    domain: "joyride-mobile.appnomics.live",
+    industry: "FITNESS / MOBILE",
+    description: "A clickable prototype for cyclists and runners to explore rides, location sharing, meetups, and ride summaries.",
+    color: "#087a50",
+  },
+  {
     name: "DispatchOS",
     image: "/images/dispatchos.png",
     domain: "dispatchos.dev",
@@ -51,14 +43,12 @@ const PROJECTS = [
     color: "#006987",
   },
   {
-    name: "PlaySquares",
-    image: "/images/playsquares-mobile-group.png",
-    domain: "playsquares.webflow.io",
-    industry: "SPORTSECH",
-    description: "PlaySquares is a mobile app that modernizes the classic pen-and-paper squares game with automated live scoring, instant winner notifications, and custom leaderboards.",
-    epics: 16,
-    stack: ["Swift", "Node.js", "Postgres", "Firebase", 'Google Cloud'],
-    color: "#8a5300",
+    name: "Daily12Mins",
+    image: "/images/daily12mins-mobile.jpg",
+    domain: "daily12mins.appnomics.live",
+    industry: "WELLNESS / MOBILE",
+    description: "A meditation app for beginners, designed in Figma from a written brief and built for iPhone and Android in a morning. Twelve quiet minutes a day, with no guilt.",
+    color: "#5B6F8C",
   },
   {
     name: "EZLinks",
@@ -119,7 +109,7 @@ export default function PortfolioSection() {
           >
             {PROJECTS.map((project, index) => (
               <article key={project.name} className={`flex w-[85%] shrink-0 snap-start flex-col rounded-[20px] p-4 sm:w-[calc((100%-1.25rem)/2)] md:rounded-[30px] md:p-5 ${index % 2 === 0 ? "bg-[#f5f1eb]" : "bg-[#f0eeee]"}`}>
-                <div className={`relative aspect-[4/3] overflow-hidden rounded-[10px] ${project.name === "PlaySquares" ? "bg-transparent" : "bg-[#edf3ef]"}`}>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-[#edf3ef]">
                   <Image
                     src={project.image}
                     alt={project.name === "PlaySquares" ? "PlaySquares mobile app screens" : `${project.name} website preview`}
