@@ -34,6 +34,17 @@ export const APPS: GalleryApp[] = [
     liveUrl: "https://studioavant.appnomics.live", image: "/images/avant-store-template.png",
     idea: "A portfolio and shop for a painter",
   },
+  // Row 2, after the stores: the two mobile apps.
+  {
+    name: "Joyride", path: "MVP", categories: ["Mobile app", "Sports app"], tags: ["Fitness", "Safety"],
+    description: "A ride app for cyclists and runners: start a ride, share your live location with a friend, meet up and see your summary. Tap through it in the browser.",
+    liveUrl: "https://joyride-mobile.appnomics.live", image: "/images/joyride-app.png",
+  },
+  {
+    name: "Daily12Mins", path: "MVP", categories: ["Mobile app"], tags: ["Wellness", "Meditation"],
+    description: "A meditation app for beginners: twelve quiet minutes a day, a routine that grows with no guilt, and a selection of tracks. Designed in Figma from a written brief, then built for iPhone and Android. Tap through it in the browser.",
+    liveUrl: "https://daily12mins.appnomics.live", image: "/images/daily12mins-app.png",
+  },
   {
     name: "SureBetz", path: "Builder", categories: ["SaaS"], tags: ["Sports", "Marketing"],
     description: "A sports picks subscription website with daily picks for major American leagues in season.",
@@ -76,16 +87,6 @@ export const APPS: GalleryApp[] = [
     name: "CreativeGray", path: "Builder", categories: ["Website"], tags: ["Technology", "Services"],
     description: "A website showcasing CreativeGray's MVP development services, projects, and approach.",
     liveUrl: "https://creativegray.co", image: "/images/creativegray.png",
-  },
-  {
-    name: "Joyride", path: "MVP", categories: ["Mobile app", "Sports app"], tags: ["Fitness", "Safety"],
-    description: "A ride app for cyclists and runners: start a ride, share your live location with a friend, meet up and see your summary. Tap through it in the browser.",
-    liveUrl: "https://joyride-mobile.appnomics.live", image: "/images/joyride-app.png",
-  },
-  {
-    name: "Daily12Mins", path: "MVP", categories: ["Mobile app"], tags: ["Wellness", "Meditation"],
-    description: "A meditation app for beginners: twelve quiet minutes a day, a routine that grows with no guilt, and a selection of tracks. Designed in Figma from a written brief, then built for iPhone and Android. Tap through it in the browser.",
-    liveUrl: "https://daily12mins.appnomics.live", image: "/images/daily12mins-app.png",
   },
   {
     name: "EZLinks", path: "MVP", categories: ["SaaS", "Mobile app"], tags: ["Developer tools"],
