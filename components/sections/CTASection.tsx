@@ -47,14 +47,14 @@ export default function CTASection() {
           href="https://builder.appnomics.dev"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="inline-block px-12 py-3 border border-[#087a50] rounded-lg text-[15px] font-bold tracking-[0.15em] font-sans no-underline transition-all duration-150 mb-5"
+          className="inline-block px-12 py-3 border border-[#087a50] rounded-full text-lg font-bold tracking-normal font-sans no-underline transition-all duration-150 mb-5"
           style={{
             background: hovered ? "#0a0a0a" : "transparent",
             color: hovered ? "#fff" : "#087a50",
             boxShadow: hovered ? "0 0 32px #00ff9d44" : "0 0 12px #00ff9d22",
           }}
         >
-          START BUILDING
+          Let&apos;s get started
         </Link>
 
         <p className="text-[11px] text-[#666] font-sans">

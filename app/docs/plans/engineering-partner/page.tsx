@@ -57,7 +57,7 @@ export default function EngineeringPartnerPage() {
         <p>Tell us what you want to build and we will scope the first epics with you.</p>
         <a
           href="mailto:support@appnomics.dev?subject=Engineering%20partner"
-          className="mt-6 inline-block rounded-lg bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
+          className="mt-6 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
         >
           Book a call <span aria-hidden="true">&rarr;</span>
         </a>

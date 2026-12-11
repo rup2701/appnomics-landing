@@ -162,13 +162,13 @@ export default function AboutPage() {
             <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href="https://builder.appnomics.dev"
-                className="rounded-lg bg-[#ded5ca] px-6 py-3 text-sm font-medium text-[#171717] no-underline transition-colors hover:bg-white"
+                className="rounded-full bg-[#ded5ca] px-6 py-3 text-sm font-medium text-[#171717] no-underline transition-colors hover:bg-white"
               >
                 Explore Builder
               </a>
               <a
                 href="mailto:rupesh@appnomics.dev"
-                className="rounded-lg border border-[#ded5ca]/50 bg-transparent px-6 py-3 text-sm font-medium text-[#ded5ca] no-underline transition-colors hover:border-[#ded5ca] hover:bg-white/10"
+                className="rounded-full border border-[#ded5ca]/50 bg-transparent px-6 py-3 text-sm font-medium text-[#ded5ca] no-underline transition-colors hover:border-[#ded5ca] hover:bg-white/10"
               >
                 Talk about your product
               </a>
@@ -345,13 +345,13 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="https://builder.appnomics.dev"
-                className="rounded-lg bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#087a50]"
+                className="rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#087a50]"
               >
                 Start with Builder
               </a>
               <a
                 href="mailto:rupesh@appnomics.dev"
-                className="rounded-lg bg-[#edf3ef] px-6 py-3 text-sm font-medium text-[#171717] no-underline transition-colors hover:text-[#087a50]"
+                className="rounded-full bg-[#edf3ef] px-6 py-3 text-sm font-medium text-[#171717] no-underline transition-colors hover:text-[#087a50]"
               >
                 Book a discovery call
               </a>

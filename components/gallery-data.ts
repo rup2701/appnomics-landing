@@ -1,5 +1,5 @@
 export const BUILD_PATHS = ["All", "Builder", "MVP", "Startup"] as const;
-export const CATEGORIES = ["Website", "Online store", "Mobile app", "SaaS", "Gig app", "Sports app", "Telehealth"] as const;
+export const CATEGORIES = ["Online store", "Website", "Mobile app", "SaaS", "Gig app", "Sports app", "Telehealth"] as const;
 type BuildPath = Exclude<(typeof BUILD_PATHS)[number], "All">;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -71,6 +71,11 @@ export const APPS: GalleryApp[] = [
     description: "The waitlist site for Joyride, a ride app for cyclists, built with Builder before the app existed. Its signups become the app's first beta riders.",
     liveUrl: "https://joyride.appnomics.live/", image: "/images/joyride-waitlist.png",
     idea: "A waitlist website for my product, with a product overview, features and a signup form.",
+  },
+  {
+    name: "CreativeGray", path: "Builder", categories: ["Website"], tags: ["Technology", "Services"],
+    description: "A website showcasing CreativeGray's MVP development services, projects, and approach.",
+    liveUrl: "https://creativegray.co", image: "/images/creativegray.png",
   },
   {
     name: "Joyride", path: "MVP", categories: ["Mobile app", "Sports app"], tags: ["Fitness", "Safety"],

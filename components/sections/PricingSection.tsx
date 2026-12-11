@@ -143,7 +143,7 @@ export default function PricingSection() {
 
               <Link
                 href="https://builder.appnomics.dev"
-                className="block rounded-lg border border-[#087a5044] bg-[#087a500d] px-4 py-[11px] text-center font-sans text-xs font-bold tracking-[0.12em] text-[#006c45] no-underline transition-colors hover:bg-[#087a501a]"
+                className="block rounded-full border border-[#087a5044] bg-[#087a500d] px-4 py-[11px] text-center font-sans text-xs font-bold tracking-[0.12em] text-[#006c45] no-underline transition-colors hover:bg-[#087a501a]"
               >
                 START BUILDING
               </Link>
@@ -186,7 +186,7 @@ export default function PricingSection() {
 
             <a
               href="mailto:rupesh@appnomics.dev"
-              className="block w-full rounded-lg border border-[#087a5044] bg-[#087a500d] px-4 py-[11px] text-center font-sans text-xs font-bold tracking-[0.12em] text-[#087a50] transition-colors hover:bg-[#087a501a]"
+              className="block w-full rounded-full border border-[#087a5044] bg-[#087a500d] px-4 py-[11px] text-center font-sans text-xs font-bold tracking-[0.12em] text-[#087a50] transition-colors hover:bg-[#087a501a]"
             >
               BOOK A CALL
             </a>

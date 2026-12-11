@@ -88,13 +88,13 @@ export default function Navbar({ docs = false }: { docs?: boolean }) {
             href="https://builder.appnomics.dev/signin"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
-            className="text-xs font-mono uppercase no-underline text-[#fff] hover:text-[#ebebeb] border border-[#087a50] font-bold rounded-lg hover:border-[#171717] px-4 py-1.5 transition-all duration-150"
+            className="text-sm font-sans font-medium no-underline text-[#fff] hover:text-[#ebebeb] border border-[#087a50] rounded-full hover:border-[#171717] px-6 py-3 transition-all duration-150"
             style={{
               background: hovered ? "#ebebeb" : "black",
               color: hovered ? "#171717" : "#fff",
               boxShadow: hovered ? "0 0 32px #00ff9d44" : "0 0 12px #00ff9d22",
             }}>
-            Start Building
+            Start building
           </Link>
         </div>
 
@@ -144,13 +144,13 @@ export default function Navbar({ docs = false }: { docs?: boolean }) {
             onClick={() => setIsMobileMenuOpen(false)}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
-            className="text-sm text-center no-underline text-[#087a50] hover:text-[#171717] border border-[#087a50] font-bold rounded-lg hover:border-[#171717] px-4 py-1.5 transition-all duration-150"
+            className="text-sm font-sans font-medium text-center no-underline text-[#087a50] hover:text-[#171717] border border-[#087a50] rounded-full hover:border-[#171717] px-6 py-3 transition-all duration-150"
             style={{
               background: hovered ? "#00ff9d" : "transparent",
               color: hovered ? "#171717" : "#087a50",
               boxShadow: hovered ? "0 0 32px #00ff9d44" : "0 0 12px #00ff9d22",
             }}>
-            Start Building
+            Start building
           </Link>
         </div>
       </div>

@@ -454,7 +454,7 @@ export default function HeroPrompt({
   }
 
   const contactLink = `${contactHref}${contactHref.includes("?") ? "&" : "?"}idea=${encodeURIComponent(text.trim())}`;
-  const buttonClass = `inline-flex shrink-0 items-center rounded-xl border border-foreground/25 bg-transparent px-4 py-2 text-sm text-foreground transition-colors hover:bg-foreground hover:text-background ${focusRing}`;
+  const buttonClass = `inline-flex shrink-0 items-center rounded-full border border-foreground/25 bg-transparent px-4 py-2 text-sm text-foreground transition-colors hover:bg-foreground hover:text-background ${focusRing}`;
 
   return (
     <section id="hero-prompt" aria-labelledby={`${uid}-title`} className="mx-auto w-full max-w-3xl px-4 pb-24 pt-32 text-center sm:pb-32 sm:pt-40">

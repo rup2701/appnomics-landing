@@ -50,7 +50,7 @@ export default function ConsultingSitePage() {
           </p>
           <a
             href="mailto:support@appnomics.dev?subject=Consulting%20site"
-            className="mt-5 inline-block rounded-lg bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
+            className="mt-5 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
           >
             Tell us you are interested <span aria-hidden="true">&rarr;</span>
           </a>

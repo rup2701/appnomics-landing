@@ -50,7 +50,7 @@ export default function CreatorAppPage() {
           </p>
           <a
             href="mailto:support@appnomics.dev?subject=Creator%20app"
-            className="mt-5 inline-block rounded-lg bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
+            className="mt-5 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
           >
             Talk to us <span aria-hidden="true">&rarr;</span>
           </a>

@@ -76,7 +76,7 @@ export default function BuilderGuidePage() {
         </p>
         <a
           href="https://builder.appnomics.dev"
-          className="mt-6 inline-block rounded-lg bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
+          className="mt-6 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
         >
           Open Builder <span aria-hidden="true">&rarr;</span>
         </a>
@@ -133,7 +133,7 @@ export default function BuilderGuidePage() {
         </p>
         <a
           href="mailto:support@appnomics.dev?subject=Builder%20beta%20feedback"
-          className="mt-6 inline-block rounded-lg bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
+          className="mt-6 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
         >
           Email support <span aria-hidden="true">&rarr;</span>
         </a>

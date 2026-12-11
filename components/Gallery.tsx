@@ -32,7 +32,7 @@ export default function Gallery() {
         </p>
         <a
           href="mailto:info@appnomics.dev?subject=Appnomics%20Gallery%20submission"
-          className="mt-6 inline-block rounded-lg bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#087a50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50]"
+          className="mt-6 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#087a50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50]"
         >
           Add your app
         </a>
@@ -111,7 +111,7 @@ export default function Gallery() {
                 <h3 className="mb-2 text-xl font-medium tracking-tight">{app.name}</h3>
                 <p className="mb-6 flex-1 text-sm leading-relaxed text-[#555]">{app.description}</p>
                 <div className="flex flex-wrap gap-x-4 gap-y-3 text-sm">
-                  {app.liveUrl && <a href={app.liveUrl} target="_blank" rel="noreferrer" className="text-[#555] underline underline-offset-4">View live {app.name === "PlaySquares" || app.tags.includes("Waitlist") ? "site" : "app"} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
+                  {app.liveUrl && <a href={app.liveUrl} target="_blank" rel="noreferrer" className="text-[#555] underline underline-offset-4">{app.categories.includes("Online store") ? "View store" : `View live ${app.name === "PlaySquares" || app.name === "CreativeGray" || app.tags.includes("Waitlist") ? "site" : "app"}`} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
                   {app.idea && <a href={`https://builder.appnomics.dev/?${app.categories.includes("Online store") ? "" : "kind=site&"}${app.sitePack ? `pack=${app.sitePack}&` : ""}idea=${encodeURIComponent(app.idea)}`}
                     className="text-[#087a50] underline underline-offset-4">Start with this idea <span aria-hidden="true">→</span></a>}
                 </div>
@@ -136,13 +136,13 @@ export default function Gallery() {
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href="https://builder.appnomics.dev"
-            className="w-full rounded-lg bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#087a50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50] sm:w-auto"
+            className="w-full rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#087a50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50] sm:w-auto"
           >
             Start building
           </a>
           <a
             href="mailto:rupesh@appnomics.dev"
-            className="w-full rounded-lg border border-[#bbb] px-6 py-3 text-sm font-medium text-[#171717] no-underline transition-colors hover:border-[#087a50] hover:text-[#087a50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50] sm:w-auto"
+            className="w-full rounded-full border border-[#bbb] px-6 py-3 text-sm font-medium text-[#171717] no-underline transition-colors hover:border-[#087a50] hover:text-[#087a50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50] sm:w-auto"
           >
             Talk about your product
           </a>
