@@ -42,11 +42,11 @@ export default function Podiatry() {
           parts={[
             { name: "Video visits", note: "Waiting room, the doctor lets the patient in" },
             { name: "Booking and reminders" },
-            { name: "Reminders and messages", note: "By email and browser notifications; SMS as a backup" },
+            { name: "Reminders and messages", note: "By email and app notifications; SMS as a backup" },
             { name: "Payments" },
             { name: "Xero link" },
           ]}
-          appLabel="Your practice's web app"
+          appLabel="Your practice's website and app"
           appTitle="Your name and colors"
           appLines={["See a podiatrist tonight", "Book with your own podiatrists", "Reminders and messages", "Payments that land in Xero"]}
         />
@@ -55,7 +55,7 @@ export default function Podiatry() {
 
       <Block eyebrow="See it working" title="The patient app is already running">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#edf3ef] px-5 py-5">
-          <p className="min-w-0 flex-[1_1_320px]">The demo we walked through: a patient says what is wrong, picks a doctor and a time, pays, waits to be let in, and sees the doctor on video. On the right of the page, choose <strong className="font-medium">Clinic</strong> to see it as a practice with several doctors. Names, doctors and prices are samples. For your practice, patients would open it in the browser on a computer or phone, with nothing to install.</p>
+          <p className="min-w-0 flex-[1_1_320px]">The demo we walked through: a patient says what is wrong, picks a doctor and a time, pays, waits to be let in, and sees the doctor on video. On the right of the page, choose <strong className="font-medium">Clinic</strong> to see it as a practice with several doctors. Names, doctors and prices are samples. We will launch it for your practice as a website and an app: patients open your website on a computer or phone with nothing to install, or use your app if they prefer.</p>
           <a href="https://instadr-mobile.appnomics.live" target="_blank" rel="noreferrer" className="whitespace-nowrap rounded-full bg-[#171717] px-5 py-3 text-[15px] font-medium text-white no-underline hover:opacity-85">Open the demo ↗</a>
         </div>
       </Block>
@@ -66,7 +66,7 @@ export default function Podiatry() {
             { line: "Practice software and tools", amount: "A$9,000 / year" },
             { line: "Each SMS or call to a patient", amount: "about A$0.10" },
             { line: "Example: 500 messages a month at A$0.10", amount: "A$600 / year" },
-            { line: "Most of those as email and browser notifications", amount: "close to A$0", total: true },
+            { line: "Most of those as email and app notifications", amount: "close to A$0", total: true },
           ]}
         />
         <Note>The first two lines are what you told us. The 500 a month is only an example; tell us your real count below and we will redo the sum. SMS stays for patients who do not get email or notifications, so the saving is most, not all, of that line.</Note>
@@ -114,7 +114,7 @@ export default function Podiatry() {
       <Block eyebrow="The plan" title="Three phases, each one paying for itself">
         <Phases
           phases={[
-            { tag: "Phase 1 · first", now: true, title: "Your web app, with after-hours visits", text: "Your name, colors and podiatrists. A patient who needs help late at night or while away opens your link, sees whoever is on call by video in the browser, and pays in the same place. Reminders move to email and browser notifications. A phone app in the app stores can come later if you want one. To start, we need your logo, colors and the podiatrists who will take visits." },
+            { tag: "Phase 1 · first", now: true, title: "Your website and app, with after-hours visits", text: "Your name, colors and podiatrists. A patient who needs help late at night or while away opens your website or app, sees whoever is on call by video, and pays in the same place. Reminders move to email and app notifications. To start, we need your logo, colors and the podiatrists who will take visits." },
             { tag: "Phase 2", title: "Your two and two", text: "The four tasks you pick above, built as workflows you can adjust, connected to Xero." },
             { tag: "Phase 3", title: "Moving off your current software, then claims", text: "Your patient records move from Cliniko. Then claims to Medicare and health funds, sent through the approved channels, with item codes suggested and confirmed by a person before anything is sent." },
           ]}
