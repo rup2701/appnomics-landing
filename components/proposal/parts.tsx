@@ -94,7 +94,7 @@ export function Steps({ steps }: { steps: { title: string; text: string }[] }) {
 }
 
 /** Ready-made parts on the left become the person's own app on the right. */
-export function Compose({ parts, appTitle, appLines }: { parts: { name: string; note?: string }[]; appTitle: string; appLines: string[] }) {
+export function Compose({ parts, appLabel = "Your practice's app", appTitle, appLines }: { parts: { name: string; note?: string }[]; appLabel?: string; appTitle: string; appLines: string[] }) {
   return (
     <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
       <div className="flex min-w-0 flex-col gap-2">
@@ -108,7 +108,7 @@ export function Compose({ parts, appTitle, appLines }: { parts: { name: string; 
       </div>
       <span aria-hidden="true" className="justify-self-center text-3xl text-[#006987] max-sm:rotate-90">→</span>
       <div className="flex min-w-0 flex-col gap-2 rounded-[26px] border-[3px] border-[#171717] bg-white p-5">
-        <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#777]">Your practice&apos;s app</span>
+        <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#777]">{appLabel}</span>
         <span className="text-[18px]">{appTitle}</span>
         {appLines.map((l) => <span key={l} className="rounded-lg bg-[#edf3ef] px-3 py-2 text-[14px]">{l}</span>)}
       </div>
