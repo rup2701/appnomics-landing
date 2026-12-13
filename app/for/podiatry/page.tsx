@@ -134,6 +134,23 @@ export default function Podiatry() {
         />
       </Block>
 
+      <Block eyebrow="Who owns what" title="Your app is yours, even if you sell it">
+        <p>A practice app that works well is something other practices may want too. Here is how ownership works, whether you only run your own practice on it or offer it to others.</p>
+        <Points
+          items={[
+            { lead: "What we build for you is yours.", text: "Everything made for your practice: the screens, the workflows, your brand and the code. Handed over once paid, and you can download it any time." },
+            { lead: "The services we run stay ours.", text: "Video visits, secure records and the importer run on our platform; video runs on MediaDance, which any app can use. Your app connects to them, you keep using them on any plan, and you can swap any one for another provider." },
+          ]}
+        />
+        <Phases
+          phases={[
+            { tag: "Option 1 · you run it", title: "Offer it to other practices, with no share to us", text: "You pay for each piece of work, own the code, and pay only for the services your app uses as it grows. If it reaches hundreds of practices, the upside is yours. You would need your own team to run and maintain it." },
+            { tag: "Option 2 · we run it", title: "We run it for you, for a share", text: "We host it, maintain it and keep improving it, so everything runs through us and you do not hire an engineering team of four or five. In place of their salaries, we take a share of the revenue, agreed with you up front." },
+          ]}
+        />
+        <Note>We only take a share when we run the app for you. If you run it, what it earns is yours.</Note>
+      </Block>
+
       <Block eyebrow="Next step" title="What we need from you">
         <Points
           items={[
