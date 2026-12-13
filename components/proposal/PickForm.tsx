@@ -11,13 +11,15 @@ const BUILDER = (process.env.NEXT_PUBLIC_BUILDER_URL || "https://builder.appnomi
 export type PickGroup = { id: string; title: string; options: { value: string; hint?: string }[] };
 type Extra = { id: string; label: string; placeholder?: string; rows?: number };
 
-export default function PickForm({ page, groups, max = 2, extras }: { page: string; groups: PickGroup[]; max?: number; extras: Extra[] }) {
+export default function PickForm({ page, groups, max = 2, extras, submitLabel = "Send my answers", thanks = "We will come back to you by email with your own version of the demo." }: { page: string; groups: PickGroup[]; max?: number; extras: Extra[]; submitLabel?: string; thanks?: string }) {
   const [picked, setPicked] = useState<Record<string, string[]>>({});
   const [state, setState] = useState<{ kind: "idle" | "sending" | "sent" } | { kind: "error"; message: string }>({ kind: "idle" });
 
   function toggle(group: string, value: string) {
     setPicked((p) => {
       const now = p[group] ?? [];
+      // With one choice allowed, a new pick replaces the old one.
+      if (max === 1) return { ...p, [group]: now.includes(value) ? [] : [value] };
       return { ...p, [group]: now.includes(value) ? now.filter((v) => v !== value) : now.length >= max ? now : [...now, value] };
     });
   }
@@ -48,7 +50,7 @@ export default function PickForm({ page, groups, max = 2, extras }: { page: stri
     return (
       <div role="status" className="rounded-2xl bg-[#edf3ef] px-5 py-5">
         <p className="text-[19px]">Thank you. Your answers are with us.</p>
-        <p className="mt-1 text-[#555]">We will come back to you by email with your own version of the demo.</p>
+        <p className="mt-1 text-[#555]">{thanks}</p>
       </div>
     );
   }
@@ -56,19 +58,19 @@ export default function PickForm({ page, groups, max = 2, extras }: { page: stri
   const input = "w-full rounded-xl border border-[#dcdcdc] bg-white px-4 py-3 text-[15px] outline-none focus-visible:border-[#006987] focus-visible:ring-2 focus-visible:ring-[#00698733]";
   return (
     <form onSubmit={send} className="flex flex-col gap-5">
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className={`grid gap-5 ${groups.length > 1 ? "md:grid-cols-2" : ""}`}>
         {groups.map((g) => {
           const mine = picked[g.id] ?? [];
           return (
             <fieldset key={g.id} className="flex min-w-0 flex-col rounded-2xl border border-[#e2e2e2] bg-white px-5 pb-4 pt-3">
               <legend className="px-1.5 text-[17px]">{g.title}</legend>
-              <span className="mb-2 text-[13px] text-[#777]" aria-live="polite">{mine.length} of {max} chosen</span>
+              {max > 1 && <span className="mb-2 text-[13px] text-[#777]" aria-live="polite">{mine.length} of {max} chosen</span>}
               {g.options.map((o) => {
                 const on = mine.includes(o.value);
                 const id = `${g.id}-${o.value.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                 return (
-                  <label key={o.value} htmlFor={id} className={`grid cursor-pointer grid-cols-[22px_1fr] gap-2.5 py-2 text-[15px] leading-snug ${!on && mine.length >= max ? "opacity-50" : ""}`}>
-                    <input id={id} type="checkbox" checked={on} disabled={!on && mine.length >= max} onChange={() => toggle(g.id, o.value)} className="mt-0.5 h-[18px] w-[18px] accent-[#006987]" />
+                  <label key={o.value} htmlFor={id} className={`grid cursor-pointer grid-cols-[22px_1fr] gap-2.5 py-2 text-[15px] leading-snug ${max > 1 && !on && mine.length >= max ? "opacity-50" : ""}`}>
+                    <input id={id} type="checkbox" checked={on} disabled={max > 1 && !on && mine.length >= max} onChange={() => toggle(g.id, o.value)} className="mt-0.5 h-[18px] w-[18px] accent-[#006987]" />
                     <span>{o.value}{o.hint && <span className="block text-[13px] text-[#777]">{o.hint}</span>}</span>
                   </label>
                 );
@@ -94,7 +96,7 @@ export default function PickForm({ page, groups, max = 2, extras }: { page: stri
 
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={state.kind === "sending"} className="rounded-full bg-[#171717] px-6 py-3 text-[15px] font-medium text-white transition-opacity hover:opacity-85 disabled:opacity-50">
-          {state.kind === "sending" ? "Sending…" : "Send my answers"}
+          {state.kind === "sending" ? "Sending…" : submitLabel}
         </button>
         {state.kind === "error" && <span role="alert" className="text-[14px] text-[#b3261e]">{state.message}</span>}
       </div>
