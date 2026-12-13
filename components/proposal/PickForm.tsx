@@ -64,7 +64,7 @@ export default function PickForm({ page, groups, max = 2, extras, submitLabel = 
           return (
             <fieldset key={g.id} className="flex min-w-0 flex-col rounded-2xl border border-[#e2e2e2] bg-white px-5 pb-4 pt-3">
               <legend className="px-1.5 text-[17px]">{g.title}</legend>
-              {max > 1 && <span className="mb-2 text-[13px] text-[#777]" aria-live="polite">{mine.length} of {max} chosen</span>}
+              {max > 1 && <span className="mb-2 text-[13px] text-[#777]" aria-live="polite">{Number.isFinite(max) ? `${mine.length} of ${max} chosen` : `${mine.length} chosen`}</span>}
               {g.options.map((o) => {
                 const on = mine.includes(o.value);
                 const id = `${g.id}-${o.value.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;

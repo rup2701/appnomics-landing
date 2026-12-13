@@ -73,10 +73,11 @@ export default function Podiatry() {
         <p>Xero stays. We connect to it, so payments and invoices from your app arrive there without typing. We rebuild a part of Xero only when it does not fit how your practice works.</p>
       </Block>
 
-      <Block eyebrow="Your part" title="Pick two and two" id="picks">
-        <p>Choose the two tasks in your practice software and the two in Xero that take the most time or cause the most mistakes. We will build those as workflows you can adjust to your practice.</p>
+      <Block eyebrow="Your part" title="Pick what matters" id="picks">
+        <p>Choose every task in your practice software and in Xero that takes a lot of time or causes mistakes. Pick as many as matter. We will start with the ones that save you the most, and build them as workflows you can adjust to your practice.</p>
         <PickForm
           page="podiatry"
+          max={Infinity}
           groups={[
             {
               id: "pms",
@@ -105,7 +106,7 @@ export default function Podiatry() {
             },
           ]}
           extras={[
-            { id: "notes", label: "For each one: who does it today, how many hours a week, and what goes wrong", rows: 5, placeholder: "Example: Paying the podiatrists: our office manager, about 4 hours every fortnight, mistakes when a patient pays late." },
+            { id: "notes", label: "For the ones that matter most: who does it today, how many hours a week, and what goes wrong", rows: 5, placeholder: "Example: Paying the podiatrists: our office manager, about 4 hours every fortnight, mistakes when a patient pays late." },
             { id: "sms", label: "Roughly how many SMS and calls you send in a month", placeholder: "For example, 800" },
           ]}
         />
@@ -115,7 +116,7 @@ export default function Podiatry() {
         <Phases
           phases={[
             { tag: "Phase 1 · first", now: true, title: "Your website and app, with after-hours visits", text: "Your name, colors and podiatrists. A patient who needs help late at night or while away opens your website or app, sees whoever is on call by video, and pays in the same place. Reminders move to email and app notifications. To start, we need your logo, colors and the podiatrists who will take visits." },
-            { tag: "Phase 2", title: "Your two and two", text: "The four tasks you pick above, built as workflows you can adjust, connected to Xero." },
+            { tag: "Phase 2", title: "The tasks you pick", text: "The tasks you choose above, starting with the ones that save the most, built as workflows you can adjust and connected to Xero." },
             { tag: "Phase 3", title: "Moving off your current software, then claims", text: "Your patient records move from Cliniko. Then claims to Medicare and health funds, sent through the approved channels, with item codes suggested and confirmed by a person before anything is sent." },
           ]}
         />
@@ -154,7 +155,7 @@ export default function Podiatry() {
       <Block eyebrow="Next step" title="What we need from you">
         <Points
           items={[
-            { text: "Your two and two, sent with the form above." },
+            { text: "The tasks that matter to you, sent with the form above." },
             { text: "Your logo, your colors, and the names of the podiatrists who would take after-hours visits." },
           ]}
         />
