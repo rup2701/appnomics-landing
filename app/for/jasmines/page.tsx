@@ -99,7 +99,8 @@ export default function Jasmines() {
           items={[
             { lead: "Stored in Australia.", text: "Your database and files are kept in Sydney." },
             { lead: "Nothing changes in Shopify or MYOB without you.", text: "We read from them; anything we write back, you approve first." },
-            { lead: "Your data is yours.", text: "You can export all of it at any time. The software stays ours and keeps improving for you." },
+            { lead: "Your data is yours.", text: "You can export all of it at any time." },
+            { lead: "What we build for you is yours.", text: "The shared modules we run for you (orders, invoices, reminders, delivery tracking) stay ours, and keep improving for you." },
           ]}
         />
       </Block>
