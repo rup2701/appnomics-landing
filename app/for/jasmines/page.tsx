@@ -53,7 +53,7 @@ export default function Jasmines() {
       <Block eyebrow="When" title="Tested with a few shops before Pongal">
         <Steps
           steps={[
-            { title: "Start", text: "When the first payment and your run sheet and inventory spreadsheets arrive. Until your stock data is cleaned, we build against a sample warehouse made from your run sheet." },
+            { title: "Start", text: "When the US$2,000 deposit and your run sheet and inventory spreadsheets arrive. Until your stock data is cleaned, we build against a sample warehouse made from your run sheet." },
             { title: "Two weeks: the core", text: "Ordering, the stock check and invoices working end to end." },
             { title: "Two to three weeks: Epic 1 working", text: "Handed over into your own Appnomics Builder account. A few shops try it first, around Pongal on 15 January, while everyone else keeps ordering the usual way." },
             { title: "Then Epic 2", text: "Once Epic 1 is accepted. You decide when." },
@@ -74,7 +74,8 @@ export default function Jasmines() {
         />
         <Points
           items={[
-            { lead: "One epic at a time.", text: "Each epic is US$4,000 (about A$6,000): half to start, half when you accept it. You commit to Epic 2 only after you have used Epic 1." },
+            { lead: "A US$2,000 deposit starts Epic 1", text: "(about A$3,000). The other US$2,000 is due when you accept it." },
+            { lead: "One epic at a time.", text: "Each epic is US$4,000 (about A$6,000), paid the same way: half to start, half on acceptance. You commit to Epic 2 only after you have used Epic 1." },
             { lead: "Running costs are separate", text: "and small: your Builder plan and hosting, and text messages at cost if you want them. In-app order updates are free. We list them before you start." },
             { lead: "After handover,", text: "your team changes things in plain words in the Builder. If you want our help on top, we agree an hourly rate first." },
           ]}
@@ -119,7 +120,7 @@ export default function Jasmines() {
           page="jasmines"
           max={1}
           submitLabel="Send my answer"
-          thanks="We will send the first invoice and a start date by email."
+          thanks="We will send the deposit invoice and a start date by email."
           groups={[
             {
               id: "decision",
