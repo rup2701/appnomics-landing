@@ -25,7 +25,7 @@ export function ProposalPage({ eyebrow, title, lede, children }: { eyebrow: stri
       <main className="bg-background text-foreground">
         <div className="mx-auto flex max-w-reading flex-col gap-16 px-5 pb-24 pt-28 sm:px-8 md:pt-36">
           <header className="flex flex-col gap-4">
-            <Eyebrow>{eyebrow}</Eyebrow>
+            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
             <h1 className="text-balance text-h1 font-normal leading-display">{title}</h1>
             <p className="max-w-measure text-lg leading-copy text-muted">{lede}</p>
           </header>
@@ -41,7 +41,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return <span className="text-label font-medium uppercase tracking-eyebrow text-accent">{children}</span>;
 }
 
-export function Block({ eyebrow, title, id, children }: { eyebrow: string; title: string; id?: string; children: ReactNode }) {
+export function Block({ eyebrow, title, id, children }: { eyebrow?: string; title: string; id?: string; children: ReactNode }) {
   return (
     <section id={id} className="flex flex-col gap-5 text-body leading-copy [&_p]:max-w-measure">
       <Eyebrow>{eyebrow}</Eyebrow>
@@ -140,5 +140,35 @@ export function Points({ items }: { items: { lead?: string; text: string }[] }) 
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * Every request from a call, grouped, each with where it lands (an epic, later, already done). A record of what was
+ * asked, not a pitch: one row per ask, in the client's terms.
+ */
+export function Asks({ groups }: { groups: { title: string; items: { text: string; where: string; done?: boolean }[] }[] }) {
+  return (
+    <div className="flex flex-col gap-6">
+      {groups.map((g) => (
+        <div key={g.title} className="flex flex-col gap-2">
+          <h3 className="text-small font-medium uppercase tracking-label text-subtle">{g.title}</h3>
+          <ul className="divide-y divide-line-soft rounded-2xl border border-line bg-white">
+            {g.items.map((it) => (
+              <li key={it.text} className="flex flex-col gap-1.5 px-5 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                <span className="text-ui leading-normal text-ink">{it.text}</span>
+                <span
+                  className={`shrink-0 self-start rounded-md px-2 py-0.5 font-mono text-fine ${
+                    it.done ? "bg-brand text-white" : it.where.startsWith("Epic") ? "bg-brand/8 text-brand" : "bg-line-soft text-subtle"
+                  }`}
+                >
+                  {it.where}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
