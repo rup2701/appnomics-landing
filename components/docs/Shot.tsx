@@ -32,8 +32,8 @@ export default function Shot({ id, caption, className = "" }: { id: ShotKey; cap
   return (
     <figure className={className}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/screenshots/builder/${shot.file}`} alt={shot.alt} loading="lazy" className="h-auto w-full rounded-[16px] border border-black/10 bg-white" />
-      {caption ? <figcaption className="mt-3 text-sm text-[#555]">{caption}</figcaption> : null}
+      <img src={`/screenshots/builder/${shot.file}`} alt={shot.alt} loading="lazy" className="h-auto w-full rounded-panel border border-black/10 bg-white" />
+      {caption ? <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption> : null}
     </figure>
   );
 }

@@ -112,8 +112,8 @@ export default function ImageCarousel() {
   // const totalImagess = 1
 
   return (
-    <section className="py-12 bg-[#f5f5f5] overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-2">
+    <section className="py-12 bg-background overflow-hidden">
+      <div className="max-w-site mx-auto px-2">
     
 
         <div className="flex items-end justify-end mb-8">
@@ -122,7 +122,7 @@ export default function ImageCarousel() {
             <button
               onClick={() => scroll("left")}
               disabled={scrollPosition === 0}
-              className="w-10 h-10 border border-[#c6c6c6] rounded-[2px] flex items-center justify-center text-[#171717] hover:border-[#00a76b88] hover:text-[#087a50] transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-[#c6c6c6] disabled:hover:text-[#666]"
+              className="w-10 h-10 border border-line-strong rounded-tag flex items-center justify-center text-foreground hover:border-brand-glow/53 hover:text-brand transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-line-strong disabled:hover:text-subtle"
               aria-label="Scroll left"
             >
               ←
@@ -130,7 +130,7 @@ export default function ImageCarousel() {
             <button
               onClick={() => scroll("right")}
               disabled={scrollPosition >= maxScroll - 10}
-              className="w-10 h-10 border border-[#c6c6c6] rounded-[2px] flex items-center justify-center text-[#171717] hover:border-[#00a76b88] hover:text-[#087a50] transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-[#c6c6c6] disabled:hover:text-[#666]"
+              className="w-10 h-10 border border-line-strong rounded-tag flex items-center justify-center text-foreground hover:border-brand-glow/53 hover:text-brand transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-line-strong disabled:hover:text-subtle"
               aria-label="Scroll right"
             >
               →
@@ -156,9 +156,9 @@ export default function ImageCarousel() {
                 key={image.id}
                 className="flex-shrink-0 w-[280px] md:w-[380px] lg:w-[1200px]"
               >
-                <div className="border border-[#d8d8d8] rounded-[2px] overflow-hidden bg-white">
+                <div className="border border-line rounded-tag overflow-hidden bg-white">
                   <div
-                    className="w-full aspect-[16/10] bg-[#d8d8d8] flex items-center justify-center relative"
+                    className="w-full aspect-[16/10] bg-line flex items-center justify-center relative"
                     style={{
                       background: `linear-gradient(135deg, #d8d8d8 0%, #c8c8c8 100%)`,
                     }}
@@ -176,14 +176,14 @@ export default function ImageCarousel() {
                     {/* Placeholder gradient - replace with actual images */}
                     {/* <div className="w-full h-full flex flex-col items-center justify-center p-4">
                       <div
-                        className="w-full h-full rounded-[2px] flex items-center justify-center"
+                        className="w-full h-full rounded-tag flex items-center justify-center"
                         style={{
                           background: `radial-gradient(circle at center, ${image.color}15 0%, transparent 70%)`,
                         }}
                       >
                         <div className="text-center">
                           <span
-                            className="text-[48px] opacity-20"
+                            className="text-display-lg opacity-20"
                             style={{ color: image.color }}
                           >
                             {image.label === "Homepage" && "🏠"}
@@ -193,10 +193,10 @@ export default function ImageCarousel() {
                             {image.label === "Admin" && "⚙️"}
                             {image.label === "Mobile" && "📱"}
                           </span>
-                          <p className="text-[11px] text-[#444] font-sans mt-2">
+                          <p className="text-label text-ink font-sans mt-2">
                             {image.alt}
                           </p>
-                          <p className="text-[9px] text-[#333] font-sans">
+                          <p className="text-micro text-ink font-sans">
                             Replace with actual screenshot
                           </p>
                         </div>
@@ -205,8 +205,8 @@ export default function ImageCarousel() {
 
                     {/* Status indicator */}
                     <div className="absolute top-3 right-3 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#087a50]" />
-                      <span className="text-[8px] text-[#087a50] font-sans tracking-[0.08em]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+                      <span className="text-micro text-brand font-sans tracking-label">
                         LIVE
                       </span>
                     </div>
@@ -214,7 +214,7 @@ export default function ImageCarousel() {
                     {/* Label overlay */}
                     <div className="absolute bottom-3 left-3">
                       <span
-                        className="text-[9px] font-sans tracking-[0.1em] px-2 py-1 rounded-[2px]"
+                        className="text-micro font-sans tracking-label px-2 py-1 rounded-tag"
                         style={{
                           color: image.color,
                           background: `${image.color}11`,
@@ -284,14 +284,14 @@ export default function ImageCarousel() {
           <button
             onClick={() => scroll("left")}
             disabled={scrollPosition === 0}
-            className="px-6 py-2 border border-[#c6c6c6] rounded-[2px] text-[11px] text-[#444] font-sans hover:border-[#00a76b88] hover:text-[#087a50] transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-6 py-2 border border-line-strong rounded-tag text-label text-ink font-sans hover:border-brand-glow/53 hover:text-brand transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             ← Previous
           </button>
           <button
             onClick={() => scroll("right")}
             disabled={scrollPosition >= maxScroll - 10}
-            className="px-6 py-2 border border-[#c6c6c6] rounded-[2px] text-[11px] text-[#444] font-sans hover:border-[#00a76b88] hover:text-[#087a50] transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-6 py-2 border border-line-strong rounded-tag text-label text-ink font-sans hover:border-brand-glow/53 hover:text-brand transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             Next →
           </button>
@@ -299,7 +299,7 @@ export default function ImageCarousel() {
 
         {/* Counter */}
         <div className="text-center mt-4">
-          <span className="text-[9px] text-[#333] font-sans tracking-[0.1em]">
+          <span className="text-micro text-ink font-sans tracking-label">
             {CAROUSEL_IMAGES.length} screens · scroll to explore
           </span>
         </div>

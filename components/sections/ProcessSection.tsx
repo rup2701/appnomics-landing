@@ -59,20 +59,20 @@ export default function ProcessSection() {
 
   return (
     <section id='process' className="py-32">
-      <div className="max-w-[1100px] mx-auto">
-        <h2 className="text-[42px] font-medium tracking-tight text-[#171717] mb-2 leading-[1.15] font-sans">
+      <div className="max-w-content mx-auto">
+        <h2 className="text-display font-medium tracking-tight text-foreground mb-2 leading-heading font-sans">
           One epic per week.
           <br />
-          <span className="text-[#171717]">Guaranteed launch.</span>
+          <span className="text-foreground">Guaranteed launch.</span>
         </h2>
-        <p className="text-lg text-[#555] mb-14 font-sans max-w-[560px]">
-          No month-long sprints. <span className="text-[#171717] font-medium">No token limits holding your launch back.</span>
+        <p className="text-lg text-muted mb-14 font-sans max-w-intro">
+          No month-long sprints. <span className="text-foreground font-medium">No token limits holding your launch back.</span>
         </p>
 
         {/* Timeline */}
-        <div className="relative max-w-[640px] ml-auto mr-0">
+        <div className="relative max-w-intro ml-auto mr-0">
           {/* Connector line */}
-          <div className="absolute left-[19px] top-9 bottom-9 w-px bg-gradient-to-b from-[#00a76b88] via-[#d8d8d8] to-transparent" />
+          <div className="absolute left-[19px] top-9 bottom-9 w-px bg-gradient-to-b from-brand-glow/53 via-line to-transparent" />
 
           <div className="flex flex-col gap-3">
             {PROCESS_STEPS.map((step) => {
@@ -88,12 +88,12 @@ export default function ProcessSection() {
                   {/* Node */}
                   <div className="relative z-10 flex-shrink-0 w-10 pt-4">
                     <div
-                      className={`w-10 h-10 rounded-full border flex items-center justify-center text-[12px] font-mono transition-all duration-200 ${
+                      className={`w-10 h-10 rounded-full border flex items-center justify-center text-fine font-mono transition-all duration-200 ${
                         isLast
-                          ? "border-[#087a50] bg-[#087a5014] text-[#087a50] shadow-[0_0_14px_#087a5044]"
+                          ? "border-brand bg-brand/8 text-brand shadow-glow"
                           : isActive
-                            ? "border-[#087a50] bg-[#087a5011] text-[#087a50] shadow-[0_0_10px_#087a5033]"
-                            : "border-[#c6c6c6] bg-white text-[#666] group-hover:border-[#999] group-hover:text-[#171717]"
+                            ? "border-brand bg-brand/7 text-brand shadow-glow-sm"
+                            : "border-line-strong bg-white text-subtle group-hover:border-faint group-hover:text-foreground"
                       }`}
                     >
                       {step.n}
@@ -102,30 +102,30 @@ export default function ProcessSection() {
 
                   {/* Content */}
                   <div
-                    className={`flex-1 border rounded-[20px] px-5 py-4 transition-all duration-200 ${
+                    className={`flex-1 border rounded-card px-5 py-4 transition-all duration-200 ${
                       isActive
-                        ? "border-[#00a76b66] bg-[#e7eee9]"
-                        : "border-transparent group-hover:border-[#d8d8d8] group-hover:bg-white"
+                        ? "border-brand-glow/40 bg-brand-tint"
+                        : "border-transparent group-hover:border-line group-hover:bg-white"
                     }`}
                   >
                     <div className="flex items-center flex-wrap gap-x-3 gap-y-2 mb-1.5">
                       <span
-                        className={`text-[18px] font-normal font-sans ${
-                          isLast ? "text-[#087a50]" : isActive ? "text-[#171717]" : "text-[#444]"
+                        className={`text-lead font-normal font-sans ${
+                          isLast ? "text-brand" : isActive ? "text-foreground" : "text-ink"
                         }`}
                       >
                         {step.label}
                       </span>
-                      <span className="text-[11px] text-[#555] font-sans border border-[#d8d8d8] bg-white px-2 py-0.5 rounded-full">
+                      <span className="text-label text-muted font-sans border border-line bg-white px-2 py-0.5 rounded-full">
                         {step.sub}
                       </span>
                       {isLast && (
-                        <span className="text-[9px] text-[#087a50] border border-[#087a5044] bg-[#087a500d] px-2 py-0.5 rounded-[2px] tracking-[0.12em] font-sans">
+                        <span className="text-micro text-brand border border-brand/27 bg-brand/5 px-2 py-0.5 rounded-tag tracking-label font-sans">
                           INCLUDED FREE
                         </span>
                       )}
                     </div>
-                    <p className="lg:text-md text-[#888] leading-[1.65] font-sans max-w-[640px]">
+                    <p className="lg:text-md text-faint leading-copy font-sans max-w-intro">
                       {step.detail}
                     </p>
                   </div>
@@ -151,11 +151,11 @@ export default function ProcessSection() {
         /> */}
 
         {/* callout bar */}
-        <div className="mt-12 border border-[#d8d8d8] border-l-2 border-l-[#00a76b] p-5 pl-6 rounded-[20px] bg-[#ebebeb] font-mono">
-          <p className="text-sm md:text-[15px] text-[#444] font-sans leading-[1.5]">
+        <div className="mt-12 border border-line border-l-2 border-l-brand-glow p-5 pl-6 rounded-card bg-line-soft font-mono">
+          <p className="text-sm md:text-ui text-ink font-sans leading-normal">
             An epic is a single, fully functional feature block delivered every week. <br/>
-            Most MVPs are <span className="text-[#171717]">5&mdash;6 epics</span> — that&apos;s{" "}
-            <span className="text-[#171717]">5&mdash;6 weeks</span> from intake to production. Every epic is fully laid out and mapped during your free discovery session — so you see the exact roadmap before you commit a cent.
+            Most MVPs are <span className="text-foreground">5&mdash;6 epics</span> — that&apos;s{" "}
+            <span className="text-foreground">5&mdash;6 weeks</span> from intake to production. Every epic is fully laid out and mapped during your free discovery session — so you see the exact roadmap before you commit a cent.
           </p>
         </div>
       </div>

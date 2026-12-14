@@ -76,7 +76,7 @@ export default function BuilderGuidePage() {
         </p>
         <a
           href="https://builder.appnomics.dev"
-          className="mt-6 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
+          className="mt-6 inline-block rounded-full bg-foreground px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-ink"
         >
           Open Builder <span aria-hidden="true">&rarr;</span>
         </a>
@@ -90,8 +90,8 @@ export default function BuilderGuidePage() {
         <ol className="mt-7 space-y-8">
           {STEPS.map((step, index) => (
             <li key={step.title}>
-              <div className="flex gap-4 rounded-[20px] bg-[#e8eee9] p-6 sm:gap-6">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#edf3ef] font-mono text-sm text-[#087a50]" aria-hidden="true">
+              <div className="flex gap-4 rounded-card bg-brand-tint p-6 sm:gap-6">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-tint font-mono text-sm text-brand" aria-hidden="true">
                   {index + 1}
                 </span>
                 <div>
@@ -118,7 +118,7 @@ export default function BuilderGuidePage() {
           <li><strong>Page changes only.</strong> Owner sign-in, the sign-up form&apos;s behavior, and the database cannot be changed through chat. Changing a live restaurant site from the chat is not ready yet; restaurant menus are edited in the owner area.</li>
           <li><strong>Build time.</strong> First builds take about 20 to 30 minutes in our tests; allow up to 45.</li>
         </ul>
-        <div className="mt-8 rounded-[20px] bg-[#e8eee9] p-6 sm:p-8">
+        <div className="mt-8 rounded-card bg-brand-tint p-6 sm:p-8">
           <h3>What we have tested</h3>
           <p>
             We have built and changed real sites end to end, including small edits, design previews, removing a change, and undoing a published one. Most testing is on a small number of sites, so expect rough edges, especially with unusual products. The &quot;Ask for changes&quot; step on a preview has had the least testing, and so have the automatic fix and the failure messages after approval.
@@ -126,14 +126,14 @@ export default function BuilderGuidePage() {
         </div>
       </section>
 
-      <section id="feedback" className="rounded-[20px] bg-[#edf3ef] p-6 sm:p-8">
+      <section id="feedback" className="rounded-card bg-brand-tint p-6 sm:p-8">
         <h2>Tell us what breaks</h2>
         <p>
           Send a short report: what you typed, what you expected, and what happened instead. A screenshot of the chat helps. Include your site name and roughly when it happened so we can find it in the logs.
         </p>
         <a
           href="mailto:support@appnomics.dev?subject=Builder%20beta%20feedback"
-          className="mt-6 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
+          className="mt-6 inline-block rounded-full bg-foreground px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-ink"
         >
           Email support <span aria-hidden="true">&rarr;</span>
         </a>

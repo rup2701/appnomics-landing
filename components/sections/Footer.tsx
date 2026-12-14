@@ -5,8 +5,8 @@ import { docsUrl } from "@/components/docs/urls";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#edf3ef] pt-20 pb-8 text-[#0a0a0a]">
-      <div className="max-w-[1320px] mx-auto px-10">
+    <footer className="bg-brand-tint pt-20 pb-8 text-foreground">
+      <div className="max-w-site mx-auto px-10">
         <div className="flex flex-col gap-10 pt-10 pb-12 lg:flex-row lg:justify-between">
           {/* Brand */}
           <div>
@@ -17,7 +17,7 @@ export default function Footer() {
               height={44}
               width={132}
             />
-            <p className="text-[13px] text-[#444] font-sans mt-2">
+            <p className="text-caption text-ink font-sans mt-2">
               {"// Ship. Scale. Own"}
             </p>
           </div>
@@ -26,7 +26,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:flex md:gap-x-12 lg:gap-x-16">
           {/* Core */}
           <div>
-            <h2 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
+            <h2 className="text-small text-foreground font-sans font-medium mb-4">
               Core
             </h2>
             <ul className="space-y-1">
@@ -39,7 +39,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-[13px] text-[#555] font-sans hover:text-[#087a50] transition-colors no-underline"
+                    className="text-caption text-muted font-sans hover:text-brand transition-colors no-underline"
                   >
                     {item.label}
                   </Link>
@@ -50,7 +50,7 @@ export default function Footer() {
 
           {/* Solutions */}
           <div>
-            <h2 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
+            <h2 className="text-small text-foreground font-sans font-medium mb-4">
               Solutions
             </h2>
             <ul className="space-y-1">
@@ -64,7 +64,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-[13px] text-[#555] font-sans hover:text-[#087a50] transition-colors no-underline"
+                    className="text-caption text-muted font-sans hover:text-brand transition-colors no-underline"
                   >
                     {item.label}
                   </Link>
@@ -75,7 +75,7 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <h2 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
+            <h2 className="text-small text-foreground font-sans font-medium mb-4">
               Resources
             </h2>
             <ul className="space-y-1">
@@ -91,7 +91,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-[13px] text-[#555] font-sans hover:text-[#087a50] transition-colors no-underline"
+                    className="text-caption text-muted font-sans hover:text-brand transition-colors no-underline"
                   >
                     {item.label}
                   </Link>
@@ -102,7 +102,7 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h2 className="text-[14px] text-[#171717] font-sans font-medium mb-4">
+            <h2 className="text-small text-foreground font-sans font-medium mb-4">
               Company
             </h2>
             <ul className="space-y-1">
@@ -116,7 +116,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-[13px] text-[#555] font-sans hover:text-[#087a50] transition-colors no-underline"
+                    className="text-caption text-muted font-sans hover:text-brand transition-colors no-underline"
                   >
                     {item.label}
                   </Link>
@@ -128,16 +128,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 pt-8 border-t border-[#c6c6c6] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-[13px] text-[#666] font-mono">
+        <div className="mt-8 pt-8 border-t border-line-strong flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-caption text-subtle font-mono">
             © 2026 Appnomics. Built in San Francisco. Made with ☕.
           </p>
           <div className="flex items-center gap-4">
-            <span className="text-[8px] text-[#555] tracking-[0.12em] font-sans uppercase">
+            <span className="text-micro text-muted tracking-label font-sans uppercase">
               ✦ v1.0
             </span>
-            <span className="w-px h-3 bg-[#aaa]" />
-            <span className="text-[8px] text-[#555] font-mono">
+            <span className="w-px h-3 bg-faint" />
+            <span className="text-micro text-muted font-mono">
               Ship. Scale. Own.
             </span>
           </div>

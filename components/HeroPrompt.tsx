@@ -459,7 +459,7 @@ export default function HeroPrompt({
 
   return (
     <section id="hero-prompt" aria-labelledby={`${uid}-title`} className="mx-auto w-full max-w-3xl px-4 pb-24 pt-32 text-center sm:pb-32 sm:pt-40">
-      <h1 id={`${uid}-title`} className="text-balance text-3xl leading-[1.04] sm:text-5xl">
+      <h1 id={`${uid}-title`} className="text-balance text-3xl leading-display sm:text-5xl">
         {HEADLINE}
       </h1>
 

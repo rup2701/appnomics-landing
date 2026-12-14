@@ -54,9 +54,9 @@ export default function Podiatry() {
       </Block>
 
       <Block eyebrow="See it working" title="The patient app is already running">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#edf3ef] px-5 py-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-tint px-5 py-5">
           <p className="min-w-0 flex-[1_1_320px]">The demo we walked through: a patient says what is wrong, picks a doctor and a time, pays, waits to be let in, and sees the doctor on video. On the right of the page, choose <strong className="font-medium">Clinic</strong> to see it as a practice with several doctors. Names, doctors and prices are samples. We will launch it for your practice as a website and an app: patients open your website on a computer or phone with nothing to install, or use your app if they prefer.</p>
-          <a href="https://instadr-mobile.appnomics.live" target="_blank" rel="noreferrer" className="whitespace-nowrap rounded-full bg-[#171717] px-5 py-3 text-[15px] font-medium text-white no-underline hover:opacity-85">Open the demo ↗</a>
+          <a href="https://instadr-mobile.appnomics.live" target="_blank" rel="noreferrer" className="whitespace-nowrap rounded-full bg-foreground px-5 py-3 text-ui font-medium text-white no-underline hover:opacity-85">Open the demo ↗</a>
         </div>
       </Block>
 

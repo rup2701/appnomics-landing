@@ -20,7 +20,7 @@ const TOC = [
   { id: "related", label: "Related" },
 ];
 
-const link = "text-[#087a50] underline underline-offset-4 hover:no-underline";
+const link = "text-brand underline underline-offset-4 hover:no-underline";
 
 export default function RestaurantSitePage() {
   return (
@@ -90,7 +90,7 @@ export default function RestaurantSitePage() {
         <h2>Your owner area</h2>
         <p>The private part of your restaurant site. Keep your menu up to date and see the tables people ask for.</p>
 
-        <div className="mt-6 rounded-[20px] bg-[#edf3ef] p-6 sm:p-8">
+        <div className="mt-6 rounded-card bg-brand-tint p-6 sm:p-8">
           <h3>It is added for you</h3>
           <p>
             A few minutes after the site goes live, Builder adds an owner area and a database that belong to your site. Your public site stays live the whole time.
@@ -137,10 +137,10 @@ export default function RestaurantSitePage() {
       <section id="menu-spreadsheet">
         <h2>Menu from a spreadsheet</h2>
         <p>Put your whole menu in at once from a csv or Excel (.xlsx) file, then tweak single dishes by hand. The first row holds the column names. Use these four, in any order. Only Dish is required.</p>
-        <div className="mt-6 overflow-x-auto rounded-[20px] bg-[#e8eee9] p-2">
+        <div className="mt-6 overflow-x-auto rounded-card bg-brand-tint p-2">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="text-[#171717]">
+              <tr className="text-foreground">
                 <th className="p-4 font-medium">Column</th>
                 <th className="p-4 font-medium">What goes in it</th>
                 <th className="p-4 font-medium">Example</th>
@@ -168,11 +168,11 @@ export default function RestaurantSitePage() {
         <h3 className="mt-10">In the owner area</h3>
         <p>Open Menu in the owner area, choose a file, pick how it should apply, then press Read the file. You see a preview first, and nothing changes until you confirm.</p>
         <div className="mt-6 space-y-4">
-          <div className="rounded-[20px] bg-[#e8eee9] p-6">
+          <div className="rounded-card bg-brand-tint p-6">
             <h3>Replace my menu</h3>
             <p>The default. The file becomes your whole menu: dishes not in the file are removed. Use this when your spreadsheet is the complete menu.</p>
           </div>
-          <div className="rounded-[20px] bg-[#e8eee9] p-6">
+          <div className="rounded-card bg-brand-tint p-6">
             <h3>Only add what is missing</h3>
             <p>Only dishes that are not already on your menu are added, matched by section and dish name, ignoring capital letters. Nothing existing is changed or removed. Use this to add a new section or a few new dishes.</p>
           </div>

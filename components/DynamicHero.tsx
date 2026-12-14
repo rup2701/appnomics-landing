@@ -93,9 +93,9 @@ const DynamicHero = () => {
         />
         {/* <h1 className={styles.heroTitle}>
               From idea to production. <br />
-              <span className="text-[#087a50]">Agent-powered.</span>
+              <span className="text-brand">Agent-powered.</span>
         </h1>
-        <p className="text-base md:text-lg text-[#888] font-sans font-medium leading-[1.6] max-w-[640px] text-center mx-auto mb-8">
+        <p className="text-base md:text-lg text-faint font-sans font-medium leading-copy max-w-intro text-center mx-auto mb-8">
           Production-ready products founders can confidently take forward — to investors, to market, or to their own engineering team.
         </p> */}
         
@@ -143,7 +143,7 @@ const DynamicHero = () => {
 
                   <button
                     onClick={handleEnter}
-                    className="absolute bottom-3 right-3 text-xs text-[#555] hover:text-[#171717] border border-[#c6c6c6] hover:border-[#888] rounded-md px-3 py-1 transition"
+                    className="absolute bottom-3 right-3 text-xs text-muted hover:text-foreground border border-line-strong hover:border-faint rounded-md px-3 py-1 transition"
                     >
                   Let&apos;s go
                   </button>

@@ -44,10 +44,10 @@ export default function PricingSection() {
 
   return (
     <section id="pricing" className="py-32">
-      <div className="mx-auto block max-w-[1240px] px-2">
+      <div className="mx-auto block max-w-section px-2">
         <svg
           aria-hidden="true"
-          className="mx-auto mb-4 h-[60px] w-[72px] text-[#b42318]"
+          className="mx-auto mb-4 h-[60px] w-[72px] text-danger"
           viewBox="0 0 60 60"
           preserveAspectRatio="none"
           fill="none"
@@ -67,21 +67,21 @@ export default function PricingSection() {
             strokeLinejoin="round"
           />
         </svg>
-        <h2 className="mb-2 text-center font-sans text-[32px] sm:text-[42px] font-medium leading-[1.15] tracking-tight text-[#171717]">
+        <h2 className="mb-2 text-center font-sans text-title sm:text-display font-medium leading-heading tracking-tight text-foreground">
           Plans for every way you build.
         </h2>
-        <p className="mb-8 text-center font-sans text-lg text-[#555]">
+        <p className="mb-8 text-center font-sans text-lg text-muted">
           Build and iterate yourself with our AI Builder, or partner with us to ship your product.
         </p>
 
         <fieldset className="mb-10 flex justify-center">
           <legend className="sr-only">Self-serve billing period</legend>
-          <div className="inline-flex rounded-full bg-[#e8eee9] p-1 font-sans text-sm">
+          <div className="inline-flex rounded-full bg-brand-tint p-1 font-sans text-sm">
             {(["monthly", "yearly"] as const).map((period) => (
               <label
                 key={period}
-                className={`cursor-pointer rounded-full px-4 py-2 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#087a50] ${
-                  billingPeriod === period ? "bg-white font-medium text-[#171717] shadow-sm" : "text-[#555]"
+                className={`cursor-pointer rounded-full px-4 py-2 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${
+                  billingPeriod === period ? "bg-white font-medium text-foreground shadow-sm" : "text-muted"
                 }`}
               >
                 <input
@@ -93,7 +93,7 @@ export default function PricingSection() {
                   className="sr-only"
                 />
                 {period === "monthly" ? "Monthly" : "Yearly"}
-                {period === "yearly" && <span className="ml-1.5 text-[#087a50]">Save ~20%</span>}
+                {period === "yearly" && <span className="ml-1.5 text-brand">Save ~20%</span>}
               </label>
             ))}
           </div>
@@ -103,31 +103,31 @@ export default function PricingSection() {
           {BUILDER_TIERS.map((tier) => (
             <article
               key={tier.name}
-              className={`flex flex-col rounded-[20px] p-7 sm:p-8 ${
-                tier.name === "Pro Builder" ? "bg-[#ebebeb]" : "bg-[#fafafa]"
+              className={`flex flex-col rounded-card p-7 sm:p-8 ${
+                tier.name === "Pro Builder" ? "bg-line-soft" : "bg-surface"
               }`}
             >
               <div className="mb-5">
                 <div>
-                  <span className="mb-3 inline-block rounded-full bg-[#087a500d] px-2.5 py-1 font-sans text-[10px] tracking-[0.12em] text-[#006c45]">
+                  <span className="mb-3 inline-block rounded-full bg-brand/5 px-2.5 py-1 font-sans text-tiny tracking-label text-brand-deep">
                     SELF-SERVE
                   </span>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <h3 className="text-left font-sans text-2xl font-semibold text-[#171717]">
+                    <h3 className="text-left font-sans text-2xl font-semibold text-foreground">
                       {tier.name}
                     </h3>
-                    <span className="whitespace-nowrap font-sans text-[36px] font-medium leading-none text-[#087a50]">
+                    <span className="whitespace-nowrap font-sans text-title-lg font-medium leading-none text-brand">
                       {billingPeriod === "monthly" ? tier.monthlyPrice : tier.annualPrice}
                       <span className="ml-0.5 text-sm font-medium">{billingPeriod === "monthly" ? "/mo" : "/yr"}</span>
                     </span>
                   </div>
-                  <p className="mt-1 font-sans text-[10px] tracking-[0.1em] text-[#555]">
+                  <p className="mt-1 font-sans text-tiny tracking-label text-muted">
                     {tier.audience}
                   </p>
                 </div>
               </div>
 
-              <p className="mb-6 py-3 font-sans text-md text-[#555]">
+              <p className="mb-6 py-3 font-sans text-md text-muted">
                 {tier.description}
               </p>
 
@@ -143,34 +143,34 @@ export default function PricingSection() {
 
               <Link
                 href="https://builder.appnomics.dev"
-                className="block rounded-full border border-[#087a5044] bg-[#087a500d] px-4 py-[11px] text-center font-sans text-xs font-bold tracking-[0.12em] text-[#006c45] no-underline transition-colors hover:bg-[#087a501a]"
+                className="block rounded-full border border-brand/27 bg-brand/5 px-4 py-[11px] text-center font-sans text-xs font-bold tracking-label text-brand-deep no-underline transition-colors hover:bg-brand/10"
               >
                 START BUILDING
               </Link>
             </article>
           ))}
 
-          <article className="flex flex-col rounded-[20px] bg-[#fafafa] p-7 sm:p-8">
+          <article className="flex flex-col rounded-card bg-surface p-7 sm:p-8">
             <div className="mb-5">
               <div>
-                <span className="mb-3 inline-block rounded-full bg-[#f0f0f0] px-2.5 py-1 font-sans text-[10px] tracking-[0.12em] text-[#555]">
+                <span className="mb-3 inline-block rounded-full bg-line-soft px-2.5 py-1 font-sans text-tiny tracking-label text-muted">
                   ENGINEERING PARTNER
                 </span>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h3 className="text-left font-sans text-2xl font-semibold text-[#171717]">
+                  <h3 className="text-left font-sans text-2xl font-semibold text-foreground">
                     Build
                   </h3>
-                  <span className="whitespace-nowrap font-sans text-[36px] font-medium leading-none text-[#087a50]">
+                  <span className="whitespace-nowrap font-sans text-title-lg font-medium leading-none text-brand">
                     $5K<span className="ml-1 text-sm font-medium">/ epic</span>
                   </span>
                 </div>
-                <p className="mt-1 font-sans text-[10px] tracking-[0.1em] text-[#555]">
+                <p className="mt-1 font-sans text-tiny tracking-label text-muted">
                   FIXED PRICE PER EPIC
                 </p>
               </div>
             </div>
 
-            <p className="mb-6 max-w-[32ch] py-3 font-sans text-md leading-relaxed text-[#555]">
+            <p className="mb-6 max-w-[32ch] py-3 font-sans text-md leading-relaxed text-muted">
               Production-ready full-stack MVP with optional ongoing run support (15% rev share).
             </p>
 
@@ -180,23 +180,23 @@ export default function PricingSection() {
               ))}
             </div>
 
-            <p className="mb-3 rounded-xl bg-[#e8eee9] px-4 py-2 font-sans text-sm leading-relaxed text-[#444]">
+            <p className="mb-3 rounded-xl bg-brand-tint px-4 py-2 font-sans text-sm leading-relaxed text-ink">
               An epic is one scoped feature or product slice, typically delivered in about a week.
             </p>
 
             <a
               href="mailto:rupesh@appnomics.dev"
-              className="block w-full rounded-full border border-[#087a5044] bg-[#087a500d] px-4 py-[11px] text-center font-sans text-xs font-bold tracking-[0.12em] text-[#087a50] transition-colors hover:bg-[#087a501a]"
+              className="block w-full rounded-full border border-brand/27 bg-brand/5 px-4 py-[11px] text-center font-sans text-xs font-bold tracking-label text-brand transition-colors hover:bg-brand/10"
             >
               BOOK A CALL
             </a>
           </article>
         </div>
 
-        <p className="mt-7 text-center font-sans text-[11px] text-[#555]">
+        <p className="mt-7 text-center font-sans text-label text-muted">
           {billingPeriod === "yearly" && "Annual plans are billed upfront · "}
           Discovery is free ·{" "}
-          <span className="text-[#171717]">We scope before you commit.</span>
+          <span className="text-foreground">We scope before you commit.</span>
         </p>
       </div>
     </section>

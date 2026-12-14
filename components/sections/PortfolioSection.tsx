@@ -90,11 +90,11 @@ export default function PortfolioSection() {
 
   return (
     <section id='portfolio' className="py-32">
-      <div className="mx-auto max-w-[1340px] px-2">
-          <h2 className="mb-2 font-sans text-[32px] font-medium leading-[1.15] tracking-tight text-[#171717] sm:text-[42px]">
+      <div className="mx-auto max-w-site px-2">
+          <h2 className="mb-2 font-sans text-title font-medium leading-heading tracking-tight text-foreground sm:text-display">
             Built. Shipped. Handed over.
           </h2>
-          <p className="mb-10 font-sans text-lg text-[#555]">
+          <p className="mb-10 font-sans text-lg text-muted">
             A sample of MVPs we&apos;ve taken from intake to production.
           </p>
 
@@ -105,11 +105,11 @@ export default function PortfolioSection() {
             aria-label="Project showcase"
             tabIndex={0}
             onScroll={updateScrollControls}
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50]"
+            className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {PROJECTS.map((project, index) => (
-              <article key={project.name} className={`flex w-[85%] shrink-0 snap-start flex-col rounded-[20px] p-4 sm:w-[calc((100%-1.25rem)/2)] md:rounded-[30px] md:p-5 ${index % 2 === 0 ? "bg-[#f5f1eb]" : "bg-[#f0eeee]"}`}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-[#edf3ef]">
+              <article key={project.name} className={`flex w-[85%] shrink-0 snap-start flex-col rounded-card p-4 sm:w-[calc((100%-1.25rem)/2)] md:rounded-card md:p-5 ${index % 2 === 0 ? "bg-warm" : "bg-line-soft"}`}>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-control bg-brand-tint">
                   <Image
                     src={project.image}
                     alt={project.name === "PlaySquares" ? "PlaySquares mobile app screens" : `${project.name} website preview`}
@@ -119,15 +119,15 @@ export default function PortfolioSection() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col px-1 pt-6">
-                  <p className="mb-3 font-mono text-xs tracking-[0.12em]" style={{ color: project.color }}>{project.industry}</p>
-                  <h3 className="mb-2 font-sans text-2xl font-medium tracking-tight text-[#171717]">{project.name}</h3>
-                  <p className="flex-1 font-sans text-base leading-relaxed text-[#555]">{project.description}</p>
+                  <p className="mb-3 font-mono text-xs tracking-label" style={{ color: project.color }}>{project.industry}</p>
+                  <h3 className="mb-2 font-sans text-2xl font-medium tracking-tight text-foreground">{project.name}</h3>
+                  <p className="flex-1 font-sans text-base leading-relaxed text-muted">{project.description}</p>
                   {project.stack && (
-                    <p className="mt-4 font-sans text-xs leading-relaxed text-[#555]">
+                    <p className="mt-4 font-sans text-xs leading-relaxed text-muted">
                       {project.stack.join(" · ")} · {project.epics} epics
                     </p>
                   )}
-                  <a href={`https://${project.domain}`} target="_blank" rel="noreferrer" className="mt-5 self-start font-sans text-sm font-medium text-[#087a50] underline underline-offset-4">
+                  <a href={`https://${project.domain}`} target="_blank" rel="noreferrer" className="mt-5 self-start font-sans text-sm font-medium text-brand underline underline-offset-4">
                     Visit {project.name} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </div>
@@ -136,16 +136,16 @@ export default function PortfolioSection() {
           </div>
 
           <div className="mt-6 flex justify-end gap-3">
-            <button type="button" aria-label="Previous projects" aria-controls="portfolio-carousel" disabled={!canScrollBack} onClick={() => scrollCarousel(-1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e8eee9] text-xl text-[#171717] transition-colors hover:bg-[#dce7df] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50]">
+            <button type="button" aria-label="Previous projects" aria-controls="portfolio-carousel" disabled={!canScrollBack} onClick={() => scrollCarousel(-1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-tint text-xl text-foreground transition-colors hover:bg-brand-tint-strong disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
               <span aria-hidden="true">←</span>
             </button>
-            <button type="button" aria-label="Next projects" aria-controls="portfolio-carousel" disabled={!canScrollForward} onClick={() => scrollCarousel(1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e8eee9] text-xl text-[#171717] transition-colors hover:bg-[#dce7df] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50]">
+            <button type="button" aria-label="Next projects" aria-controls="portfolio-carousel" disabled={!canScrollForward} onClick={() => scrollCarousel(1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-tint text-xl text-foreground transition-colors hover:bg-brand-tint-strong disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
               <span aria-hidden="true">→</span>
             </button>
           </div>
 
           <div className="mt-6 text-center">
-            <Link href="/gallery" className="font-sans text-sm font-medium text-[#087a50] underline underline-offset-4">
+            <Link href="/gallery" className="font-sans text-sm font-medium text-brand underline underline-offset-4">
               Explore the gallery <span aria-hidden="true">→</span>
             </Link>
         </div>

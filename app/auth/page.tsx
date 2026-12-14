@@ -42,10 +42,10 @@ function AuthPageInner() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f5f5f5] text-[#171717] font-sans flex flex-col">
+    <main className="min-h-screen bg-background text-foreground font-sans flex flex-col">
       {/* Navbar */}
-      <nav className="flex items-center justify-between px-6 py-4 border-b border-[#d8d8d8]">
-        <span className="text-sm font-bold tracking-widest text-[#171717]">
+      <nav className="flex items-center justify-between px-6 py-4 border-b border-line">
+        <span className="text-sm font-bold tracking-widest text-foreground">
           appnomics
         </span>
       </nav>
@@ -59,13 +59,13 @@ function AuthPageInner() {
             <h1 className="text-2xl font-normal tracking-tight">
               {isSignUp ? 'Sign up' : 'Sign in'}
             </h1>
-            <p className="text-sm text-[#555] mt-1">
+            <p className="text-sm text-muted mt-1">
               {isSignUp
                 ? 'Start building with your AI cofounder'
                 : 'Welcome back to Appnomics'}
             </p>
             {idea && (
-              <div className="mt-2 text-xs text-[#444] border border-[#d8d8d8] rounded-lg px-3 py-2 inline-block bg-white">
+              <div className="mt-2 text-xs text-ink border border-line rounded-lg px-3 py-2 inline-block bg-white">
                 💡 Idea: {idea}
               </div>
             )}
@@ -74,44 +74,44 @@ function AuthPageInner() {
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs text-[#444] mb-1">Email</label>
+              <label className="block text-xs text-ink mb-1">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full bg-white border border-[#c6c6c6] rounded-lg px-4 py-2 text-[#171717] placeholder-[#777] focus:outline-none focus:ring-1 focus:ring-[#087a50]"
+                className="w-full bg-white border border-line-strong rounded-lg px-4 py-2 text-foreground placeholder-subtle focus:outline-none focus:ring-1 focus:ring-brand"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs text-[#444] mb-1">Password</label>
+              <label className="block text-xs text-ink mb-1">Password</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-white border border-[#c6c6c6] rounded-lg px-4 py-2 text-[#171717] placeholder-[#777] focus:outline-none focus:ring-1 focus:ring-[#087a50]"
+                className="w-full bg-white border border-line-strong rounded-lg px-4 py-2 text-foreground placeholder-subtle focus:outline-none focus:ring-1 focus:ring-brand"
                 required
               />
             </div>
 
             <button
               type="submit"
-              className="w-full bg-[#171717] text-white rounded-full py-3 font-medium hover:bg-[#333] transition"
+              className="w-full bg-foreground text-white rounded-full py-3 font-medium hover:bg-ink transition"
             >
               {isSignUp ? 'Let\'s go' : 'Sign in'}
             </button>
           </form>
 
           {/* Toggle */}
-          <div className="text-center mt-6 text-sm text-[#555]">
+          <div className="text-center mt-6 text-sm text-muted">
             {isSignUp ? (
               <>
                 Already have an account?{' '}
                 <button
                   onClick={() => setIsSignUp(false)}
-                  className="text-[#087a50] hover:underline"
+                  className="text-brand hover:underline"
                 >
                   Sign in
                 </button>
@@ -121,7 +121,7 @@ function AuthPageInner() {
                 New to Appnomics?{' '}
                 <button
                   onClick={() => setIsSignUp(true)}
-                  className="text-[#087a50] hover:underline"
+                  className="text-brand hover:underline"
                 >
                   Create Account
                 </button>
@@ -132,11 +132,11 @@ function AuthPageInner() {
       </div>
 
       {/* Footer */}
-      <footer className="text-xs text-[#555] flex flex-wrap justify-center gap-6 border-t border-[#d8d8d8] py-4 px-6">
-        <a href="#" className="hover:text-[#171717] transition">About</a>
-        <a href="#" className="hover:text-[#171717] transition">Terms</a>
-        <a href="#" className="hover:text-[#171717] transition">Privacy</a>
-        <a href="#" className="hover:text-[#171717] transition">Contact</a>
+      <footer className="text-xs text-muted flex flex-wrap justify-center gap-6 border-t border-line py-4 px-6">
+        <a href="#" className="hover:text-foreground transition">About</a>
+        <a href="#" className="hover:text-foreground transition">Terms</a>
+        <a href="#" className="hover:text-foreground transition">Privacy</a>
+        <a href="#" className="hover:text-foreground transition">Contact</a>
       </footer>
     </main>
   );
