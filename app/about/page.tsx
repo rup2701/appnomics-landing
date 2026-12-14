@@ -136,8 +136,8 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[#f5f5f5] text-[#171717]">
-        <section className="relative isolate flex min-h-[80vh] items-center overflow-hidden bg-[#171717] px-6 py-32 sm:py-36">
+      <main className="min-h-screen bg-background text-foreground">
+        <section className="relative isolate flex min-h-[80vh] items-center overflow-hidden bg-foreground px-6 py-32 sm:py-36">
           <Image
             src="/images/background-hero.jpg"
             alt=""
@@ -146,14 +146,14 @@ export default function AboutPage() {
             sizes="100vw"
             className="-z-10 object-cover object-center opacity-40"
           />
-          <div className="relative mx-auto max-w-[1100px]">
-            <p className="mb-5 font-mono text-xs tracking-[0.18em] text-[#6ee7b7]">
+          <div className="relative mx-auto max-w-content">
+            <p className="mb-5 font-mono text-xs tracking-eyebrow text-brand-mint">
               APPNOMICS · BUILDING SINCE 2013
             </p>
-            <h1 className="max-w-4xl text-[#ded5ca]! text-[clamp(42px,7vw,76px)] leading-[1.04] tracking-tight">
+            <h1 className="max-w-4xl text-warm-line! text-hero leading-display tracking-tight">
               A decade of product craft. Built for the AGI era.
             </h1>
-            <p className="mt-7 max-w-3xl text-[#ded5ca]! text-lg leading-relaxed sm:text-xl">
+            <p className="mt-7 max-w-3xl text-warm-line! text-lg leading-relaxed sm:text-xl">
               We’ve spent more than a decade taking products from zero to one.
               Now we’re bringing that experience into a new way to build—with
               AI Builder, agentic workflows, and people in the loop where
@@ -162,13 +162,13 @@ export default function AboutPage() {
             <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href="https://builder.appnomics.dev"
-                className="rounded-full bg-[#ded5ca] px-6 py-3 text-sm font-medium text-[#171717] no-underline transition-colors hover:bg-white"
+                className="rounded-full bg-warm-line px-6 py-3 text-sm font-medium text-foreground no-underline transition-colors hover:bg-white"
               >
                 Explore Builder
               </a>
               <a
                 href="mailto:rupesh@appnomics.dev"
-                className="rounded-full border border-[#ded5ca]/50 bg-transparent px-6 py-3 text-sm font-medium text-[#ded5ca] no-underline transition-colors hover:border-[#ded5ca] hover:bg-white/10"
+                className="rounded-full border border-warm-line/50 bg-transparent px-6 py-3 text-sm font-medium text-warm-line no-underline transition-colors hover:border-warm-line hover:bg-white/10"
               >
                 Talk about your product
               </a>
@@ -177,16 +177,16 @@ export default function AboutPage() {
         </section>
 
         <section className="px-6 py-24 sm:py-32">
-          <div className="mx-auto grid max-w-[1100px] gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
+          <div className="mx-auto grid max-w-content gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
             <div>
-              <p className="mb-4 font-mono text-xs tracking-[0.16em] text-[#087a50]">
+              <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
                 THE SHIFT
               </p>
-              <h2 className="text-[32px] font-medium leading-tight tracking-tight sm:text-[42px]">
+              <h2 className="text-title font-medium leading-tight tracking-tight sm:text-display">
                 When code gets easier, craft matters more.
               </h2>
             </div>
-            <div className="space-y-5 text-base leading-relaxed text-[#555] sm:text-lg">
+            <div className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
               <p>
                 AI changes the economics of making software. It doesn&apos;t remove
                 the need to understand the people using it, make sound product
@@ -198,7 +198,7 @@ export default function AboutPage() {
                 workflows, and knowing which details will matter when a
                 product meets its users.
               </p>
-              <p className="font-medium text-[#171717]">
+              <p className="font-medium text-foreground">
                 That’s the point of view we’re building into the Appnomics
                 platform—not just generating more code, but helping turn good
                 ideas into thoughtful products.
@@ -208,12 +208,12 @@ export default function AboutPage() {
         </section>
 
         <section className="bg-white px-6 py-24 sm:py-32">
-          <div className="mx-auto max-w-[1100px]">
+          <div className="mx-auto max-w-content">
             <div className="mb-12 max-w-2xl">
-              <p className="mb-4 font-mono text-xs tracking-[0.16em] text-[#087a50]">
+              <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
                 WHAT WE’RE BUILDING
               </p>
-              <h2 className="text-[32px] font-medium leading-tight tracking-tight sm:text-[42px]">
+              <h2 className="text-title font-medium leading-tight tracking-tight sm:text-display">
                 One platform. More than one way to build.
               </h2>
             </div>
@@ -221,25 +221,25 @@ export default function AboutPage() {
               {PRODUCTS.map((product, index) => (
                 <article
                   key={product.title}
-                  className={`relative flex w-full flex-col rounded-[20px] bg-[#f5f5f5] p-8 sm:p-10 md:w-[45%] md:max-w-[560px] ${
+                  className={`relative flex w-full flex-col rounded-card bg-background p-8 sm:p-10 md:w-[45%] md:max-w-intro ${
                     index % 2 === 1 ? "md:ml-auto" : ""
                   }`}
                 >
-                  <span className="absolute right-8 top-8 grid h-14 w-14 place-items-center rounded-2xl bg-white text-[#087a50] sm:right-10 sm:top-10">
+                  <span className="absolute right-8 top-8 grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand sm:right-10 sm:top-10">
                     <ProductIcon name={product.icon} />
                   </span>
-                  <p className="mb-4 pr-20 font-mono text-[10px] tracking-[0.14em] text-[#087a50]">
+                  <p className="mb-4 pr-20 font-mono text-tiny tracking-eyebrow text-brand">
                     {product.eyebrow}
                   </p>
                   <h3 className="pr-20 text-2xl font-medium tracking-tight">
                     {product.title}
                   </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#555] sm:text-base">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted sm:text-base">
                     {product.description}
                   </p>
                   <Link
                     href={product.href}
-                    className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#087a50] underline underline-offset-4"
+                    className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-brand underline underline-offset-4"
                   >
                     {product.action} <span aria-hidden="true">→</span>
                   </Link>
@@ -250,12 +250,12 @@ export default function AboutPage() {
         </section>
 
         <section className="px-6 py-24 sm:py-32">
-          <div className="mx-auto max-w-[1100px]">
+          <div className="mx-auto max-w-content">
             <div className="mb-12 max-w-2xl">
-              <p className="mb-4 font-mono text-xs tracking-[0.16em] text-[#087a50]">
+              <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
                 WHAT GUIDES THE WORK
               </p>
-              <h2 className="text-[32px] font-medium leading-tight tracking-tight sm:text-[42px]">
+              <h2 className="text-title font-medium leading-tight tracking-tight sm:text-display">
                 Automation with intention. Craft at every layer.
               </h2>
             </div>
@@ -263,15 +263,15 @@ export default function AboutPage() {
               {PRINCIPLES.map((principle) => (
                 <article
                   key={principle.number}
-                  className="rounded-[20px] bg-[#e9eeeb] p-6 sm:p-7"
+                  className="rounded-card bg-brand-tint p-6 sm:p-7"
                 >
-                  <p className="mb-8 font-mono text-xs tracking-[0.14em] text-[#087a50]">
+                  <p className="mb-8 font-mono text-xs tracking-eyebrow text-brand">
                     {principle.number}
                   </p>
                   <h3 className="text-xl font-medium tracking-tight">
                     {principle.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#555] sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
                     {principle.description}
                   </p>
                 </article>
@@ -280,16 +280,16 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-[#edf3ef] px-6 py-24 sm:py-32">
-          <div className="mx-auto max-w-[1100px]">
+        <section className="bg-brand-tint px-6 py-24 sm:py-32">
+          <div className="mx-auto max-w-content">
             <div className="mb-12 max-w-2xl">
-              <p className="mb-4 font-mono text-xs tracking-[0.16em] text-[#087a50]">
+              <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
                 BUILT IN THE REAL WORLD
               </p>
-              <h2 className="text-[32px] font-medium leading-tight tracking-tight sm:text-[42px]">
+              <h2 className="text-title font-medium leading-tight tracking-tight sm:text-display">
                 Product craft comes from shipping.
               </h2>
-              <p className="mt-4 leading-relaxed text-[#555]">
+              <p className="mt-4 leading-relaxed text-muted">
                 Our experience spans consumer apps, healthcare, generative AI,
                 and the infrastructure behind digital products.
               </p>
@@ -298,22 +298,22 @@ export default function AboutPage() {
               {WORK.map((item) => (
                 <article
                   key={item.name}
-                  className="rounded-[20px] bg-white p-6 sm:p-7"
+                  className="rounded-card bg-white p-6 sm:p-7"
                 >
-                  <p className="font-mono text-[10px] tracking-[0.12em] text-[#087a50]">
+                  <p className="font-mono text-tiny tracking-label text-brand">
                     {item.context}
                   </p>
                   <h3 className="mt-4 text-2xl font-medium tracking-tight">
                     {item.name}
                   </h3>
-                  <p className="mt-3 min-h-20 text-sm leading-relaxed text-[#555] sm:text-base">
+                  <p className="mt-3 min-h-20 text-sm leading-relaxed text-muted sm:text-base">
                     {item.description}
                   </p>
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#087a50] underline underline-offset-4"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand underline underline-offset-4"
                   >
                     Visit {item.name} <span aria-hidden="true">↗</span>
                     <span className="sr-only">(opens in a new tab)</span>
@@ -323,7 +323,7 @@ export default function AboutPage() {
             </div>
             <Link
               href="/gallery"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#087a50] underline underline-offset-4"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-brand underline underline-offset-4"
             >
               Explore the Gallery <span aria-hidden="true">→</span>
             </Link>
@@ -332,26 +332,26 @@ export default function AboutPage() {
 
         <section className="px-6 py-24 text-center sm:py-32">
           <div className="mx-auto max-w-3xl">
-            <p className="mb-4 font-mono text-xs tracking-[0.16em] text-[#087a50]">
+            <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
               THE NEXT CHAPTER
             </p>
-            <h2 className="text-[32px] font-medium leading-tight tracking-tight sm:text-[48px]">
+            <h2 className="text-title font-medium leading-tight tracking-tight sm:text-display-lg">
               Build what matters. Bring the craft with you.
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#555]">
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
               Start with Builder, or work with us to bring your product from
               idea to launch.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="https://builder.appnomics.dev"
-                className="rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#087a50]"
+                className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-brand"
               >
                 Start with Builder
               </a>
               <a
                 href="mailto:rupesh@appnomics.dev"
-                className="rounded-full bg-[#edf3ef] px-6 py-3 text-sm font-medium text-[#171717] no-underline transition-colors hover:text-[#087a50]"
+                className="rounded-full bg-brand-tint px-6 py-3 text-sm font-medium text-foreground no-underline transition-colors hover:text-brand"
               >
                 Book a discovery call
               </a>

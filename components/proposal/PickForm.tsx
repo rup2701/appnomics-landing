@@ -48,30 +48,30 @@ export default function PickForm({ page, groups, max = 2, extras, submitLabel = 
 
   if (state.kind === "sent") {
     return (
-      <div role="status" className="rounded-2xl bg-[#edf3ef] px-5 py-5">
-        <p className="text-[19px]">Thank you. Your answers are with us.</p>
-        <p className="mt-1 text-[#555]">{thanks}</p>
+      <div role="status" className="rounded-2xl bg-brand-tint px-5 py-5">
+        <p className="text-lead">Thank you. Your answers are with us.</p>
+        <p className="mt-1 text-muted">{thanks}</p>
       </div>
     );
   }
 
-  const input = "w-full rounded-xl border border-[#dcdcdc] bg-white px-4 py-3 text-[15px] outline-none focus-visible:border-[#006987] focus-visible:ring-2 focus-visible:ring-[#00698733]";
+  const input = "w-full rounded-xl border border-line bg-white px-4 py-3 text-ui outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20";
   return (
     <form onSubmit={send} className="flex flex-col gap-5">
       <div className={`grid gap-5 ${groups.length > 1 ? "md:grid-cols-2" : ""}`}>
         {groups.map((g) => {
           const mine = picked[g.id] ?? [];
           return (
-            <fieldset key={g.id} className="flex min-w-0 flex-col rounded-2xl border border-[#e2e2e2] bg-white px-5 pb-4 pt-3">
-              <legend className="px-1.5 text-[17px]">{g.title}</legend>
-              {max > 1 && <span className="mb-2 text-[13px] text-[#777]" aria-live="polite">{Number.isFinite(max) ? `${mine.length} of ${max} chosen` : `${mine.length} chosen`}</span>}
+            <fieldset key={g.id} className="flex min-w-0 flex-col rounded-2xl border border-line bg-white px-5 pb-4 pt-3">
+              <legend className="px-1.5 text-body">{g.title}</legend>
+              {max > 1 && <span className="mb-2 text-caption text-subtle" aria-live="polite">{Number.isFinite(max) ? `${mine.length} of ${max} chosen` : `${mine.length} chosen`}</span>}
               {g.options.map((o) => {
                 const on = mine.includes(o.value);
                 const id = `${g.id}-${o.value.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                 return (
-                  <label key={o.value} htmlFor={id} className={`grid cursor-pointer grid-cols-[22px_1fr] gap-2.5 py-2 text-[15px] leading-snug ${max > 1 && !on && mine.length >= max ? "opacity-50" : ""}`}>
-                    <input id={id} type="checkbox" checked={on} disabled={max > 1 && !on && mine.length >= max} onChange={() => toggle(g.id, o.value)} className="mt-0.5 h-[18px] w-[18px] accent-[#006987]" />
-                    <span>{o.value}{o.hint && <span className="block text-[13px] text-[#777]">{o.hint}</span>}</span>
+                  <label key={o.value} htmlFor={id} className={`grid cursor-pointer grid-cols-[22px_1fr] gap-2.5 py-2 text-ui leading-snug ${max > 1 && !on && mine.length >= max ? "opacity-50" : ""}`}>
+                    <input id={id} type="checkbox" checked={on} disabled={max > 1 && !on && mine.length >= max} onChange={() => toggle(g.id, o.value)} className="mt-0.5 h-[18px] w-[18px] accent-accent" />
+                    <span>{o.value}{o.hint && <span className="block text-caption text-subtle">{o.hint}</span>}</span>
                   </label>
                 );
               })}
@@ -82,25 +82,25 @@ export default function PickForm({ page, groups, max = 2, extras, submitLabel = 
 
       {extras.map((x) => (
         <label key={x.id} htmlFor={x.id} className="flex flex-col gap-2">
-          <span className="text-[14px] font-medium">{x.label}</span>
+          <span className="text-small font-medium">{x.label}</span>
           {x.rows ? <textarea id={x.id} name={x.id} rows={x.rows} placeholder={x.placeholder} className={input} /> : <input id={x.id} name={x.id} placeholder={x.placeholder} className={input} />}
         </label>
       ))}
 
       <div className="grid gap-5 md:grid-cols-2">
-        <label htmlFor="name" className="flex flex-col gap-2"><span className="text-[14px] font-medium">Your name</span><input id="name" name="name" required autoComplete="name" className={input} /></label>
-        <label htmlFor="email" className="flex flex-col gap-2"><span className="text-[14px] font-medium">Your email</span><input id="email" name="email" type="email" required autoComplete="email" className={input} /></label>
+        <label htmlFor="name" className="flex flex-col gap-2"><span className="text-small font-medium">Your name</span><input id="name" name="name" required autoComplete="name" className={input} /></label>
+        <label htmlFor="email" className="flex flex-col gap-2"><span className="text-small font-medium">Your email</span><input id="email" name="email" type="email" required autoComplete="email" className={input} /></label>
       </div>
       {/* People never see this box; bots fill it in. */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={state.kind === "sending"} className="rounded-full bg-[#171717] px-6 py-3 text-[15px] font-medium text-white transition-opacity hover:opacity-85 disabled:opacity-50">
+        <button type="submit" disabled={state.kind === "sending"} className="rounded-full bg-foreground px-6 py-3 text-ui font-medium text-white transition-opacity hover:opacity-85 disabled:opacity-50">
           {state.kind === "sending" ? "Sending…" : submitLabel}
         </button>
-        {state.kind === "error" && <span role="alert" className="text-[14px] text-[#b3261e]">{state.message}</span>}
+        {state.kind === "error" && <span role="alert" className="text-small text-danger">{state.message}</span>}
       </div>
-      <p className="text-[13px] text-[#777]">Your answers come to the Appnomics team only.</p>
+      <p className="text-caption text-subtle">Your answers come to the Appnomics team only.</p>
     </form>
   );
 }

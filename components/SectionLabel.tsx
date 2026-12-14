@@ -8,7 +8,7 @@ export default function SectionLabel({ children, centerAlign }: { children: stri
       style={{
         fontSize: 12,
         letterSpacing: "0.22em",
-        color: "#555",
+        color: "var(--color-muted)",
         fontFamily: "var(--font-jetbrains-mono), monospace",
         marginBottom: 12,
         textAlign: textAlign

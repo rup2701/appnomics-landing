@@ -42,7 +42,84 @@ h2 {
 
 
 
+/*
+ * Design tokens for appnomics.dev (Dec 2026). Use these names, not hex or px values in brackets:
+ * text-brand, bg-brand-tint, border-line, text-caption, rounded-card, max-w-site. Opacity works as usual: bg-brand/10.
+ * Font sizes here set the size only and keep the line height of the element, as the bracket values did.
+ * Illustrations (the hero drawing, the stack mockup) and each project's own color in the portfolio keep their colors.
+ * Client stores have their own palette (components/store).
+ */
 @theme {
   --text-sm: 0.875rem; /* Changes the font size for text-sm */
   --text-sm--line-height: 1.25rem; /* Optional: Sets matching line height */
+
+  /* Brand */
+  --color-brand: #087a50; /* buttons, links, prices */
+  --color-brand-deep: #006c45; /* hover and pressed */
+  --color-brand-glow: #00a76b; /* glows and dots */
+  --color-neon: #00ff9d; /* hover glow on dark buttons */
+  --color-brand-mint: #6ee7b7; /* green text on dark sections */
+  --color-brand-tint: #edf3ef; /* soft green panels, footer */
+  --color-brand-tint-strong: #dce7df; /* chips and selected rows */
+  --color-brand-line: #c7d9cd; /* borders on green panels */
+  --color-accent: #006987; /* teal eyebrows and figures */
+  --color-danger: #b42318; /* errors and warnings */
+  --color-highlight: #ffdd66; /* the gallery call to action */
+
+  /* Neutrals */
+  --color-ink: #333333; /* body text on white */
+  --color-muted: #555555; /* ledes and secondary text */
+  --color-subtle: #666666; /* notes and captions */
+  --color-faint: #999999; /* decoration only, not for reading */
+  --color-line-strong: #c6c6c6;
+  --color-line: #d8d8d8; /* default borders */
+  --color-line-soft: #ebebeb;
+  --color-surface: #fafafa;
+  --color-warm: #f5f1eb; /* warm panels */
+  --color-warm-line: #ded5ca;
+
+  /* Type: families */
+  --font-display: var(--font-sora); /* every h1 to h6 */
+
+  /* Type: sizes */
+  --text-micro: 9px; /* inside small mockups */
+  --text-tiny: 10px;
+  --text-label: 11px; /* eyebrows and tags */
+  --text-fine: 12px;
+  --text-caption: 13px;
+  --text-small: 14px;
+  --text-ui: 15px; /* buttons and docs body */
+  --text-body: 17px; /* reading text */
+  --text-lead: 19px; /* card titles and ledes */
+  --text-title-sm: 28px;
+  --text-title: 32px;
+  --text-title-lg: 36px;
+  --text-display: 42px;
+  --text-display-lg: 48px;
+  --text-h3: clamp(22px, 3vw, 28px);
+  --text-h2: clamp(26px, 3.5vw, 34px);
+  --text-section: clamp(32px, 4vw, 48px);
+  --text-h1: clamp(34px, 5vw, 52px);
+  --text-hero: clamp(42px, 7vw, 76px);
+
+  --tracking-label: 0.12em; /* small caps labels */
+  --tracking-eyebrow: 0.15em; /* eyebrows above headings */
+  --leading-display: 1.08;
+  --leading-heading: 1.15;
+  --leading-copy: 1.65;
+  --leading-airy: 1.8;
+
+  /* Shape and layout */
+  --radius-tag: 2px;
+  --radius-control: 10px;
+  --radius-panel: 16px;
+  --radius-card: 20px;
+  --container-site: 1320px; /* header, footer and full sections */
+  --container-section: 1240px;
+  --container-content: 1100px;
+  --container-reading: 760px; /* proposals, terms, FAQ */
+  --container-intro: 640px; /* section intros */
+  --container-measure: 65ch; /* a line of reading text */
+  --shadow-glow: 0 0 14px #087a5044;
+  --shadow-glow-sm: 0 0 10px #087a5033;
 }

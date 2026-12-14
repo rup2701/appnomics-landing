@@ -26,13 +26,13 @@ const FEATURES = [
 export default function AppnomicsCloud() {
   return (
     <section id="studio" className="hidden md:block py-32">
-      <div className="mx-auto max-w-[1340px] px-2">
+      <div className="mx-auto max-w-site px-2">
 
         {/* Centered headline section */}
         <div className="text-center">
           <svg
             aria-hidden="true"
-            className="mx-auto mb-4 h-[60px] w-[60px] text-[#b42318]"
+            className="mx-auto mb-4 h-[60px] w-[60px] text-danger"
             viewBox="0 0 60 60"
             fill="none"
           >
@@ -45,32 +45,32 @@ export default function AppnomicsCloud() {
             />
           </svg>
           <h2
-            className="text-[32px] sm:text-[42px] font-medium tracking-tight text-[#171717] mb-2 leading-[1.15] font-sans"
+            className="text-title sm:text-display font-medium tracking-tight text-foreground mb-2 leading-heading font-sans"
           >
             Appnomics Cloud
           </h2>
           <p
-            className="text-lg text-[#555] mb-4 font-sans mx-auto max-w-[600px]"
+            className="text-lg text-muted mb-4 font-sans mx-auto max-w-intro"
           >
             Everything about your product—roadmap, artifacts, deployments, environment variables, team access, and handover—in one place, from day one.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-[4fr_6fr] lg:gap-16 lg:overflow-hidden lg:rounded-[26px] lg:bg-white lg:p-8 lg:py-12 lg:pr-0">
-          <div className="divide-y divide-[#d8d8d8] lg:self-center lg:pl-3">
+        <div className="mt-14 grid gap-8 lg:grid-cols-[4fr_6fr] lg:gap-16 lg:overflow-hidden lg:rounded-card lg:bg-white lg:p-8 lg:py-12 lg:pr-0">
+          <div className="divide-y divide-line lg:self-center lg:pl-3">
             {FEATURES.map((feature) => (
               <div key={feature.title} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0 text-[#087a50]">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0 text-brand">
                   {feature.icon}
                 </svg>
                 <div>
-                  <h3 className="text-lg font-medium text-[#171717]">{feature.title}</h3>
-                  <p className="mt-1 text-base leading-relaxed text-[#555]">{feature.description}</p>
+                  <h3 className="text-lg font-medium text-foreground">{feature.title}</h3>
+                  <p className="mt-1 text-base leading-relaxed text-muted">{feature.description}</p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="h-[480px] min-w-0 overflow-hidden rounded-[20px] rounded-l-lg shadow-[0_0_60px_#00ff9d0a,0_24px_48px_#00000022] lg:rounded-r-none" aria-label="Appnomics Cloud dashboard preview">
+          <div className="h-[480px] min-w-0 overflow-hidden rounded-card rounded-l-lg shadow-[0_0_60px_#00ff9d0a,0_24px_48px_#00000022] lg:rounded-r-none" aria-label="Appnomics Cloud dashboard preview">
             <div className="h-full min-w-[760px]">
               <StudioOSMockup />
             </div>

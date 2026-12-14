@@ -23,29 +23,29 @@ export default function Gallery() {
   }
 
   return (
-    <div className="mx-auto max-w-[1100px] px-6 pb-32 pt-32 font-sans">
+    <div className="mx-auto max-w-content px-6 pb-32 pt-32 font-sans">
       <header className="mb-12 text-center">
-        <h1 className="mb-4 text-[clamp(36px,5vw,56px)] leading-tight">Anything&apos;s possible.</h1>
-        <p className="mx-auto max-w-2xl text-lg text-[#555]">
+        <h1 className="mb-4 text-h1 leading-tight">Anything&apos;s possible.</h1>
+        <p className="mx-auto max-w-2xl text-lg text-muted">
           Explore apps built with Builder and products shipped with our engineering team.
           Find inspiration, try a live example, or start with a proven idea.
         </p>
         <a
           href="mailto:info@appnomics.dev?subject=Appnomics%20Gallery%20submission"
-          className="mt-6 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#087a50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50]"
+          className="mt-6 inline-block rounded-full bg-foreground px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           Add your app
         </a>
       </header>
 
-      <div className="mb-6 flex flex-col gap-5 border-b border-[#d8d8d8] sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-6 flex flex-col gap-5 border-b border-line sm:flex-row sm:items-end sm:justify-between">
         <div role="group" aria-label="Build path" className="flex">
           {BUILD_PATHS.map((value) => (
             <button
               key={value} type="button" aria-pressed={path === value}
               onClick={() => { setPath(value); setCategory(null); }}
-              className={`border-b-2 px-4 py-4 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50] sm:text-lg ${
-                path === value ? "border-[#171717] text-[#171717]" : "border-transparent text-[#555] hover:text-[#171717]"
+              className={`border-b-2 px-4 py-4 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:text-lg ${
+                path === value ? "border-foreground text-foreground" : "border-transparent text-muted hover:text-foreground"
               }`}
             >
               {value}
@@ -53,7 +53,7 @@ export default function Gallery() {
           ))}
         </div>
         <label className="mb-3 flex items-center gap-2 rounded-lg bg-white px-3 py-2">
-          <svg aria-hidden="true" className="h-5 w-5 text-[#555]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <svg aria-hidden="true" className="h-5 w-5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
             <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" />
           </svg>
           <span className="sr-only">Search gallery</span>
@@ -69,8 +69,8 @@ export default function Gallery() {
           return (
             <button key={value} type="button" aria-pressed={category === value}
               onClick={() => setCategory(category === value ? null : value)}
-              className={`rounded-full px-4 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50] ${
-                category === value ? "bg-[#171717] text-white" : "bg-white text-[#555] hover:bg-[#e3ebe6]"
+              className={`rounded-full px-4 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                category === value ? "bg-foreground text-white" : "bg-white text-muted hover:bg-brand-tint-strong"
               }`}>
               {value} <span className="ml-1 text-xs">({count})</span>
             </button>
@@ -79,70 +79,70 @@ export default function Gallery() {
       </div>
 
       <div className="mb-6 flex items-center justify-between gap-4">
-        <p role="status" className="text-sm text-[#555]">{results.length} {results.length === 1 ? "app" : "apps"}</p>
+        <p role="status" className="text-sm text-muted">{results.length} {results.length === 1 ? "app" : "apps"}</p>
         {(path !== "All" || category || query) && (
-          <button type="button" onClick={reset} className="text-sm text-[#087a50] underline underline-offset-4">Clear filters</button>
+          <button type="button" onClick={reset} className="text-sm text-brand underline underline-offset-4">Clear filters</button>
         )}
       </div>
 
       {results.length ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((app) => (
-            <article key={app.name} className="flex flex-col overflow-hidden rounded-[20px] bg-white">
+            <article key={app.name} className="flex flex-col overflow-hidden rounded-card bg-white">
               {app.image ? (
                 <div className="relative aspect-[4/3]">
                   <Image src={app.image} alt={`${app.name} app preview`} fill sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                 </div>
               ) : (
-                <div aria-hidden="true" className="flex aspect-[4/3] flex-col justify-center gap-4 bg-[#edf3ef] p-8 text-[#171717]">
+                <div aria-hidden="true" className="flex aspect-[4/3] flex-col justify-center gap-4 bg-brand-tint p-8 text-foreground">
                   <span className="font-mono text-xs uppercase tracking-widest">{app.categories[0]}</span>
                   <span className="text-3xl font-medium tracking-tight">{app.name}</span>
-                  <div className="h-1.5 w-2/3 rounded-full bg-[#087a50]/20" />
-                  <div className="h-1.5 w-1/2 rounded-full bg-[#087a50]/10" />
+                  <div className="h-1.5 w-2/3 rounded-full bg-brand/20" />
+                  <div className="h-1.5 w-1/2 rounded-full bg-brand/10" />
                 </div>
               )}
               <div className="flex flex-1 flex-col p-6">
                 <div className="mb-4 flex flex-wrap gap-2">
-                  <span className="rounded-full bg-[#edf3ef] px-3 py-1 text-xs text-[#087a50]">
+                  <span className="rounded-full bg-brand-tint px-3 py-1 text-xs text-brand">
                     {app.path === "Builder" ? "Self-serve Builder" : `Engineering Partner · ${app.path}`}
                   </span>
-                  {app.tags.map((tag) => <span key={tag} className="rounded-full bg-[#f5f5f5] px-3 py-1 text-xs text-[#555]">{tag}</span>)}
+                  {app.tags.map((tag) => <span key={tag} className="rounded-full bg-background px-3 py-1 text-xs text-muted">{tag}</span>)}
                 </div>
                 <h3 className="mb-2 text-xl font-medium tracking-tight">{app.name}</h3>
-                <p className="mb-6 flex-1 text-sm leading-relaxed text-[#555]">{app.description}</p>
+                <p className="mb-6 flex-1 text-sm leading-relaxed text-muted">{app.description}</p>
                 <div className="flex flex-wrap gap-x-4 gap-y-3 text-sm">
-                  {app.liveUrl && <a href={app.liveUrl} target="_blank" rel="noreferrer" className="text-[#555] underline underline-offset-4">{app.categories.includes("Online store") ? "View store" : `View live ${app.name === "PlaySquares" || app.name === "CreativeGray" || app.tags.includes("Waitlist") ? "site" : "app"}`} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
+                  {app.liveUrl && <a href={app.liveUrl} target="_blank" rel="noreferrer" className="text-muted underline underline-offset-4">{app.categories.includes("Online store") ? "View store" : `View live ${app.name === "PlaySquares" || app.name === "CreativeGray" || app.tags.includes("Waitlist") ? "site" : "app"}`} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
                   {app.idea && <a href={`https://builder.appnomics.dev/?${app.categories.includes("Online store") ? "" : "kind=site&"}${app.sitePack ? `pack=${app.sitePack}&` : ""}idea=${encodeURIComponent(app.idea)}`}
-                    className="text-[#087a50] underline underline-offset-4">Start with this idea <span aria-hidden="true">→</span></a>}
+                    className="text-brand underline underline-offset-4">Start with this idea <span aria-hidden="true">→</span></a>}
                 </div>
               </div>
             </article>
           ))}
         </div>
       ) : (
-        <div className="rounded-[20px] bg-white p-12 text-center">
+        <div className="rounded-card bg-white p-12 text-center">
           <h2 className="mb-3 text-xl">No matching apps.</h2>
-          <p className="mb-5 text-[#555]">Try another app type or search term.</p>
-          <button type="button" onClick={reset} className="rounded-lg bg-[#171717] px-5 py-2 text-sm text-white">Reset gallery</button>
+          <p className="mb-5 text-muted">Try another app type or search term.</p>
+          <button type="button" onClick={reset} className="rounded-lg bg-foreground px-5 py-2 text-sm text-white">Reset gallery</button>
         </div>
       )}
-      <section aria-labelledby="gallery-cta-title" className="mt-20 rounded-[20px] bg-[#ffdd66] px-6 py-14 text-center sm:px-12 sm:py-16">
-        <h2 id="gallery-cta-title" className="text-[32px] font-medium leading-tight tracking-tight sm:text-[42px]">
+      <section aria-labelledby="gallery-cta-title" className="mt-20 rounded-card bg-highlight px-6 py-14 text-center sm:px-12 sm:py-16">
+        <h2 id="gallery-cta-title" className="text-title font-medium leading-tight tracking-tight sm:text-display">
           Your idea could be next.
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-[#555]">
+        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">
           Start a conversation with Scout and turn your idea into something live.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href="https://builder.appnomics.dev"
-            className="w-full rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#087a50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50] sm:w-auto"
+            className="w-full rounded-full bg-foreground px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto"
           >
             Start building
           </a>
           <a
             href="mailto:rupesh@appnomics.dev"
-            className="w-full rounded-full border border-[#bbb] px-6 py-3 text-sm font-medium text-[#171717] no-underline transition-colors hover:border-[#087a50] hover:text-[#087a50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087a50] sm:w-auto"
+            className="w-full rounded-full border border-faint px-6 py-3 text-sm font-medium text-foreground no-underline transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto"
           >
             Talk about your product
           </a>

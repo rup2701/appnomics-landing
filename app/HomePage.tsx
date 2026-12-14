@@ -41,18 +41,18 @@ export default function HomePage() {
   return (
   <>
     <Navbar />
-    <main className="min-h-screen bg-[#f5f5f5] text-[#171717] font-sans flex flex-col">
+    <main className="min-h-screen bg-background text-foreground font-sans flex flex-col">
       {/* <DynamicHero /> */}
       
-      <div className="w-full bg-[#edf3ef]">
+      <div className="w-full bg-brand-tint">
         <HeroPrompt selectedTab={heroTab} onTabChange={setHeroTab} />
       </div>
       <div className="flex-grow flex flex-col justify-center px-6 pt-6 pb-0 md:pt-8 w-full">  
         {/* 
-          FIX 3: Ensure each internal section component uses 'w-full max-w-[1220px] mx-auto'
+          FIX 3: Ensure each internal section component uses 'w-full max-w-section mx-auto'
           inside their own files, or wrap them like this if you can't edit them:
         */}
-        <div className="w-full max-w-[1340px] mx-auto">
+        <div className="w-full max-w-site mx-auto">
           <PricingSection />
           <WhoThisIsFor />   
           <AppnomicsCloud />  

@@ -43,7 +43,7 @@ export default function WhoItsForPage() {
             { title: "You sell things", text: "Start with an online store.", href: "/recipes/online-store" },
             { title: "Your company has a website that needs a new look", text: "Start with a company site. Scout reads your current site, keeps your own words and builds a new design from them.", href: "/recipes/company-site" },
           ].map((row) => (
-            <a key={row.title} href={docsHref(row.href)} className="block rounded-[20px] bg-[#e8eee9] p-6 no-underline transition-colors hover:bg-[#edf3ef]">
+            <a key={row.title} href={docsHref(row.href)} className="block rounded-card bg-brand-tint p-6 no-underline transition-colors hover:bg-brand-tint">
               <h3>{row.title}</h3>
               <p>{row.text}</p>
             </a>

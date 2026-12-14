@@ -57,8 +57,8 @@ export default function OnlineStorePage() {
       <section id="examples">
         <h2>Live examples</h2>
         <ul className="list-disc space-y-3 pl-5">
-          <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://fernhollow.store" target="_blank" rel="noopener noreferrer">Fernhollow</a>, handmade goods</li>
-          <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://aldervale.appnomics.live" target="_blank" rel="noopener noreferrer">Alder &amp; Vale</a>, designer fashion</li>
+          <li><a className="text-brand underline underline-offset-4 hover:no-underline" href="https://fernhollow.store" target="_blank" rel="noopener noreferrer">Fernhollow</a>, handmade goods</li>
+          <li><a className="text-brand underline underline-offset-4 hover:no-underline" href="https://aldervale.appnomics.live" target="_blank" rel="noopener noreferrer">Alder &amp; Vale</a>, designer fashion</li>
         </ul>
       </section>
 
@@ -72,7 +72,7 @@ export default function OnlineStorePage() {
           <li><strong>On a computer:</strong> 100 in all four.</li>
         </ul>
         <p className="mt-6">
-          <a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Faldervale.appnomics.live" target="_blank" rel="noopener noreferrer">Run the test yourself</a>. Scores move a few points from one run to the next. Your own store&apos;s score depends mostly on your photos: very large ones slow a page down.
+          <a className="text-brand underline underline-offset-4 hover:no-underline" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Faldervale.appnomics.live" target="_blank" rel="noopener noreferrer">Run the test yourself</a>. Scores move a few points from one run to the next. Your own store&apos;s score depends mostly on your photos: very large ones slow a page down.
         </p>
       </section>
 

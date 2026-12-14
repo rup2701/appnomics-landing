@@ -35,14 +35,14 @@ export default function FAQSection() {
 
   return (
     <section id='faq' className="py-32">
-      <div className="max-w-[860px] mx-auto px-2">
+      <div className="max-w-reading mx-auto px-2">
         <div className="text-center">
-          <h2 className="text-[32px] sm:text-[42px] font-medium tracking-tight text-[#171717] mb-2 leading-[1.15] font-sans">
+          <h2 className="text-title sm:text-display font-medium tracking-tight text-foreground mb-2 leading-heading font-sans">
             FAQ
             <br />
-            {/* <span className="text-[#6e6e6e]">We&apos;ve got answers.</span> */}
+            {/* <span className="text-subtle">We&apos;ve got answers.</span> */}
           </h2> 
-          <p className="text-lg text-[#555] mb-14 font-sans">
+          <p className="text-lg text-muted mb-14 font-sans">
             Everything you need to know before getting started.
           </p>
         </div>
@@ -57,21 +57,21 @@ export default function FAQSection() {
                 key={index}
                 className="rounded-xl overflow-hidden transition-all duration-200"
                 style={{
-                  background: isOpen ? "#eaf5ef" : "#ffffff",
+                  background: isOpen ? "var(--color-brand-tint)" : "var(--color-white)",
                 }}
               >
                 <button
                   onClick={() => toggleItem(index)}
-                  className="w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer transition-colors duration-200 hover:bg-[#eeeeee]"
+                  className="w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer transition-colors duration-200 hover:bg-line-soft"
                 >
-                  <span className="text-[16px] font-sans text-[#171717] font-medium">
+                  <span className="text-body font-sans text-foreground font-medium">
                     {item.question}
                   </span>
                   <span
-                    className="text-[#555] text-lg transition-transform duration-200 flex-shrink-0 ml-4"
+                    className="text-muted text-lg transition-transform duration-200 flex-shrink-0 ml-4"
                     style={{
                       transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                      color: isOpen ? "#00ff9d" : "#444",
+                      color: isOpen ? "var(--color-neon)" : "var(--color-ink)",
                     }}
                   >
                     +
@@ -86,13 +86,13 @@ export default function FAQSection() {
                   }}
                 >
                   <div className="px-6 pb-5 pt-0">
-                    <div className="border-t border-[#d8d8d8] pt-4">
+                    <div className="border-t border-line pt-4">
                       {isLast ? (
-                        <div className="text-md text-[#444] font-sans leading-[1.8] whitespace-pre-line">
+                        <div className="text-md text-ink font-sans leading-airy whitespace-pre-line">
                           {item.answer}
                         </div>
                       ) : (
-                        <p className="text-md text-[#444] font-sans leading-[1.7]">
+                        <p className="text-md text-ink font-sans leading-copy">
                           {item.answer}
                         </p>
                       )}
@@ -105,12 +105,12 @@ export default function FAQSection() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-12 text-center rounded-[20px] p-6 bg-[#eaf5ef]">
-          <p className="text-xs text-[#444] font-sans leading-[1.7]">
+        <div className="mt-12 text-center rounded-card p-6 bg-brand-tint">
+          <p className="text-xs text-ink font-sans leading-copy">
             Still have questions?{" "}
             <a
               href="mailto:info@appnomics.dev"
-              className="text-[#087a50] hover:text-[#065f3e] no-underline border-b border-[#087a5066] hover:border-[#087a50] transition-colors"
+              className="text-brand hover:text-brand-deep no-underline border-b border-brand/40 hover:border-brand transition-colors"
             >
               Reach out to us
             </a>

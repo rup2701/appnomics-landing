@@ -25,11 +25,11 @@ export default function Jasmines() {
         className="group -mt-6 flex flex-col gap-4 rounded-2xl border border-[#1f5d3a]/25 bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-7"
       >
         <span className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-medium uppercase tracking-[0.15em] text-[#1f5d3a]">Try it now</span>
-          <span className="text-xl leading-snug text-[#171717]">Your sample store is ready</span>
-          <span className="text-[15px] leading-[1.55] text-[#555]">54 of your products with search and filters in a sidebar, and a working cart. Built from your own Shopify catalog.</span>
+          <span className="text-label font-medium uppercase tracking-eyebrow text-[#1f5d3a]">Try it now</span>
+          <span className="text-xl leading-snug text-foreground">Your sample store is ready</span>
+          <span className="text-ui leading-normal text-muted">54 of your products with search and filters in a sidebar, and a working cart. Built from your own Shopify catalog.</span>
         </span>
-        <span className="shrink-0 self-start rounded-full bg-[#1f5d3a] px-5 py-2.5 text-[15px] font-medium text-white transition-[filter] group-hover:brightness-110 sm:self-center">
+        <span className="shrink-0 self-start rounded-full bg-[#1f5d3a] px-5 py-2.5 text-ui font-medium text-white transition-[filter] group-hover:brightness-110 sm:self-center">
           Open the store →
         </span>
       </Link>

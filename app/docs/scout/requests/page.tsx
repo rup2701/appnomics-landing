@@ -56,9 +56,9 @@ export default function RequestsPage() {
               result: "A question: Scout answers in a few sentences and changes nothing, even while a preview is waiting.",
             },
           ].map((example) => (
-            <div key={example.request} className="rounded-[20px] bg-[#e8eee9] p-6 sm:p-8">
-              <p className="mb-3 font-mono text-xs tracking-[0.1em] text-[#087a50]">YOU ASK</p>
-              <blockquote className="text-lg leading-relaxed text-[#171717]">&quot;{example.request}&quot;</blockquote>
+            <div key={example.request} className="rounded-card bg-brand-tint p-6 sm:p-8">
+              <p className="mb-3 font-mono text-xs tracking-label text-brand">YOU ASK</p>
+              <blockquote className="text-lg leading-relaxed text-foreground">&quot;{example.request}&quot;</blockquote>
               <p className="mt-4 text-sm">{example.result}</p>
             </div>
           ))}

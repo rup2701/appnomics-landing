@@ -34,7 +34,7 @@ export default function ScoutPage() {
 
       <section id="does">
         <h2>What Scout does</h2>
-        <div className="rounded-[20px] bg-[#e8eee9] p-6 sm:p-8">
+        <div className="rounded-card bg-brand-tint p-6 sm:p-8">
           <ul className="list-disc space-y-3 pl-5">
             <li>Asks one question at a time, in plain words, and keeps your own words wherever it can.</li>
             <li>Drafts your headline, three short feature phrases, how-it-works steps, and closing line. You approve or edit each one.</li>
@@ -48,7 +48,7 @@ export default function ScoutPage() {
 
       <section id="does-not">
         <h2>What Scout does not do</h2>
-        <div className="rounded-[20px] bg-[#edf3ef] p-6 sm:p-8">
+        <div className="rounded-card bg-brand-tint p-6 sm:p-8">
           <ul className="list-disc space-y-3 pl-5">
             <li><strong>Invent proof.</strong> Prices, quotes, logos, user counts, and security or compliance claims appear only if you provide them. Unconfirmed claims are flagged for your review.</li>
             <li><strong>Verify your claims.</strong> The page is for a product that exists; what you tell Scout is its starting point.</li>

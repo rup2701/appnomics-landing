@@ -21,12 +21,12 @@ const PERSONAS = [
 export default function WhoThisIsFor() {
   return (
     <section className="py-20 md:py-32">
-      <div className="max-w-[1100px] mx-auto px-1 md:px-0">
+      <div className="max-w-content mx-auto px-1 md:px-0">
         <div className="mb-12 flex flex-col items-start gap-4">
-          <h2 className="text-[32px] sm:text-[42px] font-medium tracking-tight text-[#171717] leading-[1.1] font-sans">
+          <h2 className="text-title sm:text-display font-medium tracking-tight text-foreground leading-display font-sans">
             Who is this for.
           </h2>
-          <p className="text-base md:text-lg text-[#555] font-sans leading-[1.6] max-w-[640px]">
+          <p className="text-base md:text-lg text-muted font-sans leading-copy max-w-intro">
             For founders and builders stuck in the muck of AI wrappers and brittle prototypes. Real engineering velocity—without the co-founder drama.
           </p>
         </div>
@@ -35,10 +35,10 @@ export default function WhoThisIsFor() {
           {PERSONAS.map((item, i) => (
             <div
               key={item.title}
-              className="group flex flex-col items-start gap-5 rounded-[20px] bg-[#ebebeb] p-6 transition-all duration-200 hover:bg-[#eeeeee]"
+              className="group flex flex-col items-start gap-5 rounded-card bg-line-soft p-6 transition-all duration-200 hover:bg-line-soft"
             >
               <div className="flex w-full items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#b0b0ba] bg-[#d8d8d8] text-lg transition-colors group-hover:border-[#00ff9d88]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-tag border border-line-strong bg-line text-lg transition-colors group-hover:border-neon/53">
                   <Image
                     src={item.iconSrc}
                     alt=""
@@ -47,15 +47,15 @@ export default function WhoThisIsFor() {
                     width={32}
                   />
                 </span>
-                <span className="font-mono text-[11px] tracking-[0.15em] text-[#666]">
+                <span className="font-mono text-label tracking-eyebrow text-subtle">
                   0{i + 1}
                 </span>
               </div>
               <div>
-                <h3 className="font-sans text-lg font-medium text-[#171717]">
+                <h3 className="font-sans text-lg font-medium text-foreground">
                   {item.title}
                 </h3>
-                <p className="mt-1 font-sans leading-[1.6] text-[#555]">
+                <p className="mt-1 font-sans leading-copy text-muted">
                   {item.desc}
                 </p>
               </div>

@@ -40,7 +40,7 @@ export default function GalleryPage() {
         },
       }} />
       <Navbar />
-      <main className="min-h-screen bg-[#f5f5f5] text-[#171717]">
+      <main className="min-h-screen bg-background text-foreground">
         <Gallery />
       </main>
       <Footer />

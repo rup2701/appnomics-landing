@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Design tokens
+
+Colors, text sizes, corners and widths are tokens in `app/globals.css` (the `@theme` block). Use `text-brand`, `bg-brand-tint`, `border-line`, `text-caption`, `rounded-card`, `max-w-site`, never hex or px values in brackets. Need a new value? Add a token there first. Client stores keep their own palette (`components/store`).

@@ -77,7 +77,7 @@ export default function ProductShowcasePage() {
       <section id="examples">
         <h2>Live example</h2>
         <ul className="list-disc space-y-3 pl-5">
-          <li><a className="text-[#087a50] underline underline-offset-4 hover:no-underline" href="https://dispatchos-9901.appnomics.live" target="_blank" rel="noopener noreferrer">DispatchOS</a></li>
+          <li><a className="text-brand underline underline-offset-4 hover:no-underline" href="https://dispatchos-9901.appnomics.live" target="_blank" rel="noopener noreferrer">DispatchOS</a></li>
         </ul>
       </section>
 

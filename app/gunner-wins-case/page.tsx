@@ -9,12 +9,12 @@ export default function GunnerPicksCaseStudy() {
   return (
     <>
       <Navbar/>
-      <section className="py-24 bg-[#f5f5f5] text-[#171717]">
-        <div className="max-w-[1340px] mx-auto px-10">
+      <section className="py-24 bg-background text-foreground">
+        <div className="max-w-site mx-auto px-10">
           {/* Back link */}
           <Link
             href="/#portfolio"
-            className="inline-flex items-center gap-2 text-[12px] text-[#555] font-sans hover:text-[#171717] transition-colors no-underline mb-12"
+            className="inline-flex items-center gap-2 text-fine text-muted font-sans hover:text-foreground transition-colors no-underline mb-12"
           >
             ← Back to Portfolio
           </Link>
@@ -22,17 +22,17 @@ export default function GunnerPicksCaseStudy() {
           {/* Hero */}
           <div className="mb-16">
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-[10px] text-[#006987] font-sans tracking-[0.15em] bg-[#0069870d] border border-[#00698733] px-3 py-1 rounded-[2px]">
+              <span className="text-tiny text-accent font-sans tracking-eyebrow bg-accent/5 border border-accent/20 px-3 py-1 rounded-tag">
                 CASE STUDY
               </span>
-              <span className="text-[10px] text-[#777] font-sans">/</span>
-              <span className="text-[10px] text-[#555] font-sans">SPORTS / ANALYTICS</span>
+              <span className="text-tiny text-subtle font-sans">/</span>
+              <span className="text-tiny text-muted font-sans">SPORTS / ANALYTICS</span>
             </div>
 
-            <h1 className="text-[clamp(32px,4vw,48px)] font-normal text-[#171717] leading-[1.1] font-sans mb-4">
+            <h1 className="text-section font-normal text-foreground leading-display font-sans mb-4">
               GunnerWins
             </h1>
-            <p className="text-lg text-[#555] font-sans leading-[1.7] max-w-[700px]">
+            <p className="text-lg text-muted font-sans leading-copy max-w-intro">
               Sports prediction platform with subscription tiers, live feed ingestion, and a picks leaderboard.
             </p>
 
@@ -41,16 +41,16 @@ export default function GunnerPicksCaseStudy() {
                 href="https://gunnerwins.com"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[13px] text-[#006987] font-sans border-b border-[#00698755] hover:border-[#006987] transition-colors no-underline"
+                className="text-caption text-accent font-sans border-b border-accent/33 hover:border-accent transition-colors no-underline"
               >
                 gunnerpicks.com ↗
               </a>
-              <span className="w-px h-4 bg-[#c6c6c6]" />
-              <span className="text-[11px] text-[#555] font-sans">5 epics</span>
-              <span className="w-px h-4 bg-[#c6c6c6]" />
-              <span className="text-[11px] text-[#555] font-sans">5 weeks</span>
-              <span className="w-px h-4 bg-[#c6c6c6]" />
-              <span className="text-[11px] text-[#087a50] font-sans">● PAUSED</span>
+              <span className="w-px h-4 bg-line-strong" />
+              <span className="text-label text-muted font-sans">5 epics</span>
+              <span className="w-px h-4 bg-line-strong" />
+              <span className="text-label text-muted font-sans">5 weeks</span>
+              <span className="w-px h-4 bg-line-strong" />
+              <span className="text-label text-brand font-sans">● PAUSED</span>
             </div>
           </div>
 
@@ -59,11 +59,11 @@ export default function GunnerPicksCaseStudy() {
           {/* Overview */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
             <div>
-              <h3 className="text-lg font-medium text-[#171717] uppercase tracking-[0.15em] font-sans mb-4">
+              <h3 className="text-lg font-medium text-foreground uppercase tracking-eyebrow font-sans mb-4">
                 The Challenge
               </h3>
               <div className="space-y-4">
-                <p className="text-MD text-[#444] font-sans leading-[1.8]">
+                <p className="text-MD text-ink font-sans leading-airy">
                   Gunner came to us as a professional sports handicapper with a proven track record but no way to monetize his picks at scale.
                 </p>
                 <ul className="space-y-2">
@@ -73,8 +73,8 @@ export default function GunnerPicksCaseStudy() {
                     "Needed to see MRR/ARR at a glance",
                     "Wanted a marketing-friendly platform to grow his audience",
                   ].map((point) => (
-                    <li key={point} className="flex items-start gap-2 text-md text-[#444] font-sans leading-[1.6]">
-                      <span className="text-[#ff4444] mt-1">•</span>
+                    <li key={point} className="flex items-start gap-2 text-md text-ink font-sans leading-copy">
+                      <span className="text-danger mt-1">•</span>
                       {point}
                     </li>
                   ))}
@@ -83,7 +83,7 @@ export default function GunnerPicksCaseStudy() {
             </div>
 
             <div>
-              <h3 className="text-lg font-medium text-[#171717] uppercase tracking-[0.15em] font-sans mb-4">
+              <h3 className="text-lg font-medium text-foreground uppercase tracking-eyebrow font-sans mb-4">
                 The Solution
               </h3>
               <ul className="space-y-2">
@@ -94,8 +94,8 @@ export default function GunnerPicksCaseStudy() {
                   "Subscription and billing system in the cloud",
                   "Admin dashboard with MRR/ARR metrics",
                 ].map((point) => (
-                  <li key={point} className="flex items-start gap-2 text-md text-[#444] font-sans leading-[1.6]">
-                    <span className="text-[#087a50] mt-1">✓</span>
+                  <li key={point} className="flex items-start gap-2 text-md text-ink font-sans leading-copy">
+                    <span className="text-brand mt-1">✓</span>
                     {point}
                   </li>
                 ))}
@@ -107,30 +107,30 @@ export default function GunnerPicksCaseStudy() {
 
           {/* Results */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16">
-            <div className="border border-[#d8d8d8] rounded-[2px] p-6 text-center bg-white">
-              <p className="text-[28px] font-bold text-[#006987] font-sans">5</p>
-              <p className="text-[10px] text-[#555] font-sans tracking-[0.1em] mt-1">EPICS</p>
+            <div className="border border-line rounded-tag p-6 text-center bg-white">
+              <p className="text-title-sm font-bold text-accent font-sans">5</p>
+              <p className="text-tiny text-muted font-sans tracking-label mt-1">EPICS</p>
             </div>
-            <div className="border border-[#d8d8d8] rounded-[2px] p-6 text-center bg-white">
-              <p className="text-[28px] font-bold text-[#006987] font-sans">5</p>
-              <p className="text-[10px] text-[#555] font-sans tracking-[0.1em] mt-1">WEEKS TO LAUNCH</p>
+            <div className="border border-line rounded-tag p-6 text-center bg-white">
+              <p className="text-title-sm font-bold text-accent font-sans">5</p>
+              <p className="text-tiny text-muted font-sans tracking-label mt-1">WEEKS TO LAUNCH</p>
             </div>
-            <div className="border border-[#d8d8d8] rounded-[2px] p-6 text-center bg-white">
-              <p className="text-[28px] font-bold text-[#006987] font-sans">100%</p>
-              <p className="text-[10px] text-[#555] font-sans tracking-[0.1em] mt-1">CODE OWNERSHIP</p>
+            <div className="border border-line rounded-tag p-6 text-center bg-white">
+              <p className="text-title-sm font-bold text-accent font-sans">100%</p>
+              <p className="text-tiny text-muted font-sans tracking-label mt-1">CODE OWNERSHIP</p>
             </div>
           </div>
 
           {/* Tech Stack */}
           <div className="mb-16">
-            <h3 className="text-[11px] font-bold text-[#444] uppercase tracking-[0.15em] font-sans mb-4">
+            <h3 className="text-label font-bold text-ink uppercase tracking-eyebrow font-sans mb-4">
               Tech Stack
             </h3>
             <div className="flex flex-wrap gap-2">
               {["Next.js", "Railway", "OpenAI", "Loops", "Stripe", "Tailwind"].map((tech) => (
                 <span
                   key={tech}
-                  className="text-[11px] text-[#444] font-sans border border-[#d8d8d8] px-3 py-1.5 rounded-[2px] bg-white"
+                  className="text-label text-ink font-sans border border-line px-3 py-1.5 rounded-tag bg-white"
                 >
                   {tech}
                 </span>
@@ -139,26 +139,26 @@ export default function GunnerPicksCaseStudy() {
           </div>
 
           {/* Testimonial */}
-          <div className="border-l-2 border-[#006987] pl-6 py-2 mb-16 bg-[#d8d8d8] rounded-r-[2px] p-6">
-            <p className="text-[13px] text-[#444] font-sans leading-[1.8] italic">
+          <div className="border-l-2 border-accent pl-6 py-2 mb-16 bg-line rounded-r-tag p-6">
+            <p className="text-caption text-ink font-sans leading-airy italic">
               "Appnomics took my idea and turned it into a real business in 5 weeks. 
               I went from zero to paying subscribers without touching a line of code. 
               The dashboard lets me see exactly what's working."
             </p>
-            <p className="text-[11px] text-[#555] font-sans mt-4">— Gunner Picks</p>
+            <p className="text-label text-muted font-sans mt-4">— Gunner Picks</p>
           </div>
 
           {/* CTA */}
-          <div className="border border-[#d8d8d8] rounded-[2px] p-8 text-center bg-[#d8d8d8]">
-            <h4 className="text-[18px] font-medium text-[#171717] font-sans mb-2">
+          <div className="border border-line rounded-tag p-8 text-center bg-line">
+            <h4 className="text-lead font-medium text-foreground font-sans mb-2">
               Ready to build your MVP?
             </h4>
-            <p className="text-[12px] text-[#444] font-sans mb-6">
+            <p className="text-fine text-ink font-sans mb-6">
               Let's scope your project in 24 hours.
             </p>
             <a
               href="/#intake"
-              className="inline-block px-8 py-3 border border-[#087a50] rounded-full text-[12px] font-bold text-[#087a50] font-sans no-underline hover:bg-[#087a50] hover:text-white transition-all duration-200"
+              className="inline-block px-8 py-3 border border-brand rounded-full text-fine font-bold text-brand font-sans no-underline hover:bg-brand hover:text-white transition-all duration-200"
             >
               START BUILDING
             </a>

@@ -26,11 +26,11 @@ export default function EngineeringPartnerPage() {
     >
       <section id="what">
         <h2>What it is</h2>
-        <div className="rounded-[20px] bg-[#e8eee9] p-6 sm:p-8">
-          <p className="font-mono text-xs tracking-[0.12em] text-[#555]">ENGINEERING PARTNER</p>
+        <div className="rounded-card bg-brand-tint p-6 sm:p-8">
+          <p className="font-mono text-xs tracking-label text-muted">ENGINEERING PARTNER</p>
           <h3 className="mt-3 text-2xl!">Build</h3>
-          <p className="mt-1 font-mono text-xs tracking-[0.1em]">FIXED PRICE PER EPIC</p>
-          <p className="mt-5 text-3xl text-[#087a50]">$5K <span className="text-base text-[#555]">/ per epic</span></p>
+          <p className="mt-1 font-mono text-xs tracking-label">FIXED PRICE PER EPIC</p>
+          <p className="mt-5 text-3xl text-brand">$5K <span className="text-base text-muted">/ per epic</span></p>
           <p className="mt-4">Production-ready full-stack MVP with optional ongoing run support (15% rev share).</p>
         </div>
       </section>
@@ -52,12 +52,12 @@ export default function EngineeringPartnerPage() {
         <p>An epic is one scoped feature or product slice, typically delivered in about a week.</p>
       </section>
 
-      <section id="talk" className="rounded-[20px] bg-[#edf3ef] p-6 sm:p-8">
+      <section id="talk" className="rounded-card bg-brand-tint p-6 sm:p-8">
         <h2>Talk to us</h2>
         <p>Tell us what you want to build and we will scope the first epics with you.</p>
         <a
           href="mailto:support@appnomics.dev?subject=Engineering%20partner"
-          className="mt-6 inline-block rounded-full bg-[#171717] px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-[#333]"
+          className="mt-6 inline-block rounded-full bg-foreground px-6 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-ink"
         >
           Book a call <span aria-hidden="true">&rarr;</span>
         </a>
