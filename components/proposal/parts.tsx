@@ -142,3 +142,33 @@ export function Points({ items }: { items: { lead?: string; text: string }[] }) 
     </ul>
   );
 }
+
+/**
+ * Every request from a call, grouped, each with where it lands (an epic, later, already done). A record of what was
+ * asked, not a pitch: one row per ask, in the client's terms.
+ */
+export function Asks({ groups }: { groups: { title: string; items: { text: string; where: string; done?: boolean }[] }[] }) {
+  return (
+    <div className="flex flex-col gap-6">
+      {groups.map((g) => (
+        <div key={g.title} className="flex flex-col gap-2">
+          <h3 className="text-small font-medium uppercase tracking-label text-subtle">{g.title}</h3>
+          <ul className="divide-y divide-line-soft rounded-2xl border border-line bg-white">
+            {g.items.map((it) => (
+              <li key={it.text} className="flex flex-col gap-1.5 px-5 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                <span className="text-ui leading-normal text-ink">{it.text}</span>
+                <span
+                  className={`shrink-0 self-start rounded-md px-2 py-0.5 font-mono text-fine ${
+                    it.done ? "bg-brand text-white" : it.where.startsWith("Epic") ? "bg-brand/8 text-brand" : "bg-line-soft text-subtle"
+                  }`}
+                >
+                  {it.where}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import { Block, Ledger, Note, Phases, Points, ProposalPage, Steps, proposalMetadata } from "@/components/proposal/parts";
+import { Asks, Block, Ledger, Note, Phases, Points, ProposalPage, Steps, proposalMetadata } from "@/components/proposal/parts";
 import PickForm from "@/components/proposal/PickForm";
 import Link from "next/link";
 
@@ -105,6 +105,73 @@ export default function Jasmines() {
             { lead: "Moving the retail store.", text: "Shopify keeps running; the sample store shows what a move would look like." },
             { lead: "A warehouse system", text: "with QR codes and aisle locations." },
             { lead: "Phone calls from a call center.", text: "These need a phone provider, priced on its own." },
+            { lead: "An AI assistant", text: "that answers questions from shops and customers, from your own products, stock and orders." },
+          ]}
+        />
+      </Block>
+
+      <Block eyebrow="Everything you asked for" title="Every request from our call, and where it lands">
+        <p>So nothing gets lost between the call and the build. If we missed something or got it wrong, tell us in your answer below.</p>
+        <Asks
+          groups={[
+            {
+              title: "Orders",
+              items: [
+                { text: "Shops order in their own portal instead of WhatsApp: by searching products, typing the order as text, or uploading a CSV or Excel spreadsheet.", where: "Epic 1" },
+                { text: "Stock is checked the moment an order is sent, and anything unavailable is flagged straight away.", where: "Epic 1" },
+                { text: "When an item is short, the shop approves or declines a suggested replacement.", where: "Epic 1" },
+                { text: "Front-of-house staff see real stock while taking an order, so the warehouse stops fixing orders under pressure.", where: "Epic 1" },
+                { text: "Order updates (packed, on the way) as free in-app messages, so WhatsApp Business broadcasts can stop.", where: "Epic 1" },
+              ],
+            },
+            {
+              title: "Invoices and payments",
+              items: [
+                { text: "The invoice comes from the confirmed order, so it matches what was delivered. No more printing in India and signing on delivery.", where: "Epic 1" },
+                { text: "One admin screen for every order, every shop and every warehouse.", where: "Epic 1" },
+                { text: "Unpaid invoices are followed up at 7, 14 and 30 days, in place of the outside debt collector.", where: "Epic 2" },
+              ],
+            },
+            {
+              title: "Stock",
+              items: [
+                { text: "One master list as the source of truth, with MYOB and Beat Sales names matched by SKU and your spreadsheets cleaned up.", where: "Epic 1" },
+                { text: "Stock across Melbourne (walk-in), Sydney, Adelaide and Brisbane.", where: "Epic 1" },
+                { text: "A sample FJ warehouse built from your run sheet, to test with until your real stock data is clean.", where: "Epic 1" },
+                { text: "Demand forecasting from 15 years of Melbourne and Sydney history, so nothing runs out for months again.", where: "Later" },
+                { text: "A warehouse system with QR codes and aisle locations, so new staff find products and counts stop being done on paper.", where: "Later" },
+              ],
+            },
+            {
+              title: "Delivery",
+              items: [
+                { text: "Run sheets made from the day's confirmed orders, so drivers leave on time.", where: "Epic 2" },
+                { text: "The best delivery route worked out for each driver, to save time and fuel.", where: "Epic 2" },
+                { text: "Each delivery tracked to the door, with a photo.", where: "Epic 2" },
+                { text: "Text messages for time-sensitive delivery alerts, at cost (about 8 cents each).", where: "Epic 2 · optional" },
+              ],
+            },
+            {
+              title: "Retail store",
+              items: [
+                { text: "A sample store from your own Shopify catalog, to see a new store without touching the live one.", where: "Ready", done: true },
+                { text: "A redesign of the retail store, or a move off Shopify. Shopify keeps running until you decide.", where: "Later" },
+              ],
+            },
+            {
+              title: "Calls and questions",
+              items: [
+                { text: "Your call center in India calling about 200 Melbourne customers through the app. Calls to people without the app need a phone provider.", where: "Later" },
+                { text: "An AI assistant that answers questions from shops and customers (products, stock, order status, delivery times) from your own data.", where: "Later" },
+              ],
+            },
+            {
+              title: "How we work together",
+              items: [
+                { text: "We build the core workflows. Kieran then configures the modules on the Builder, with consulting hours when he needs them.", where: "Both epics" },
+                { text: "Test with a few shops before Pongal (15 January), and keep busy festival weeks calm.", where: "Epic 1" },
+              ],
+            },
           ]}
         />
       </Block>
