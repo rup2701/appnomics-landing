@@ -110,8 +110,7 @@ export default function Jasmines() {
         />
       </Block>
 
-      <Block eyebrow="Everything you asked for" title="Every request from our call, and where it lands">
-        <p>So nothing gets lost between the call and the build. If we missed something or got it wrong, tell us in your answer below.</p>
+      <Block title="Product spec">
         <Asks
           groups={[
             {

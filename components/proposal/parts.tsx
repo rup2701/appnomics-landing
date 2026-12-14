@@ -25,7 +25,7 @@ export function ProposalPage({ eyebrow, title, lede, children }: { eyebrow: stri
       <main className="bg-background text-foreground">
         <div className="mx-auto flex max-w-reading flex-col gap-16 px-5 pb-24 pt-28 sm:px-8 md:pt-36">
           <header className="flex flex-col gap-4">
-            <Eyebrow>{eyebrow}</Eyebrow>
+            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
             <h1 className="text-balance text-h1 font-normal leading-display">{title}</h1>
             <p className="max-w-measure text-lg leading-copy text-muted">{lede}</p>
           </header>
@@ -41,7 +41,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return <span className="text-label font-medium uppercase tracking-eyebrow text-accent">{children}</span>;
 }
 
-export function Block({ eyebrow, title, id, children }: { eyebrow: string; title: string; id?: string; children: ReactNode }) {
+export function Block({ eyebrow, title, id, children }: { eyebrow?: string; title: string; id?: string; children: ReactNode }) {
   return (
     <section id={id} className="flex flex-col gap-5 text-body leading-copy [&_p]:max-w-measure">
       <Eyebrow>{eyebrow}</Eyebrow>
