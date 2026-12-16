@@ -120,16 +120,9 @@ export default function PortfolioSection() {
                     className={project.name === "PlaySquares" ? "object-contain" : "object-cover"}
                   />
                 </div>
-                <div className="flex flex-1 flex-col px-1 pt-6">
-                  <p className="mb-3 font-mono text-xs tracking-label" style={{ color: project.color }}>{project.industry}</p>
-                  <h3 className="mb-2 font-sans text-2xl font-medium tracking-tight text-foreground">{project.name}</h3>
-                  <p className="flex-1 font-sans text-base leading-relaxed text-muted">{project.description}</p>
-                  {project.stack && (
-                    <p className="mt-4 font-sans text-xs leading-relaxed text-muted">
-                      {project.stack.join(" · ")} · {project.epics} epics
-                    </p>
-                  )}
-                  <a href={`https://${project.domain}`} target="_blank" rel="noreferrer" className="mt-5 self-start font-sans text-sm font-medium text-brand underline underline-offset-4">
+                <div className="px-1 pt-5">
+                  <h3 className="sr-only">{project.name}</h3>
+                  <a href={`https://${project.domain}`} target="_blank" rel="noreferrer" className="font-sans text-sm font-medium text-brand underline underline-offset-4">
                     Visit {project.name} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </div>
