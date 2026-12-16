@@ -136,10 +136,10 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-background text-foreground">
-        <section className="mt-16 grid md:min-h-[97vh] md:grid-cols-2">
+        <section className="mt-16 grid md:min-h-[calc(100vh-4rem-1.875rem)] md:grid-cols-2">
           <div
             aria-hidden="true"
-            className="min-h-[45vh] bg-black bg-[url(/images/starfield.svg)] bg-cover bg-center"
+            className="min-h-[45vh] bg-foreground bg-[url(/images/starfield.svg)] bg-cover bg-center"
           />
           <div className="flex items-center justify-center px-6 py-24 sm:px-12">
             <div className="max-w-md space-y-6 text-body leading-copy">
