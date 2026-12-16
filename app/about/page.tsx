@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -137,41 +136,23 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-background text-foreground">
-        <section className="relative isolate flex min-h-[80vh] items-center overflow-hidden bg-foreground px-6 py-32 sm:py-36">
-          <Image
-            src="/images/background-hero.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="-z-10 object-cover object-center opacity-40"
+        <section className="mt-16 grid md:min-h-[97vh] md:grid-cols-2">
+          <div
+            aria-hidden="true"
+            className="min-h-[45vh] bg-black bg-[url(/images/starfield.svg)] bg-cover bg-center"
           />
-          <div className="relative mx-auto max-w-content">
-            <p className="mb-5 font-mono text-xs tracking-eyebrow text-brand-mint">
-              APPNOMICS · BUILDING SINCE 2013
-            </p>
-            <h1 className="max-w-4xl text-warm-line! text-hero leading-display tracking-tight">
-              A decade of product craft. Built for the AGI era.
-            </h1>
-            <p className="mt-7 max-w-3xl text-warm-line! text-lg leading-relaxed sm:text-xl">
-              We’ve spent more than a decade taking products from zero to one.
-              Now we’re bringing that experience into a new way to build—with
-              AI Builder, agentic workflows, and people in the loop where
-              judgment matters most.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a
-                href="https://builder.appnomics.dev"
-                className="rounded-full bg-warm-line px-6 py-3 text-sm font-medium text-foreground no-underline transition-colors hover:bg-white"
-              >
-                Explore Builder
-              </a>
-              <a
-                href="mailto:rupesh@appnomics.dev"
-                className="rounded-full border border-warm-line/50 bg-transparent px-6 py-3 text-sm font-medium text-warm-line no-underline transition-colors hover:border-warm-line hover:bg-white/10"
-              >
-                Talk about your product
-              </a>
+          <div className="flex items-center justify-center px-6 py-24 sm:px-12">
+            <div className="max-w-md space-y-6 text-body leading-copy">
+              <p className="text-brand">Appnomics · Building since 2013</p>
+              <h1 className="font-medium! tracking-normal!">
+                A decade of product craft. Built for the AGI era.
+              </h1>
+              <p className="text-muted">
+                We’ve spent more than a decade taking products from zero to one.
+                Now we’re bringing that experience into a new way to build—with
+                AI Builder, agentic workflows, and people in the loop where
+                judgment matters most.
+              </p>
             </div>
           </div>
         </section>
