@@ -284,11 +284,11 @@ const WEBSITE_TEMPLATES: Template[] = [
 const APP_TEMPLATES: Template[] = [
   {
     id: "mobile-app",
-    label: ["Joyride", "Daily12Mins", "InstaDR"],
+    label: ["InstaDR", "Joyride", "Daily12Mins"],
     caption: "Simple mobile app",
     text: "",
-    image: "/images/joyride-app.png",
-    demoUrl: ["https://joyride-mobile.appnomics.live", "https://daily12mins.appnomics.live", "https://instadr-mobile.appnomics.live"],
+    image: "/images/instadr-app.png",
+    demoUrl: ["https://instadr-mobile.appnomics.live", "https://joyride-mobile.appnomics.live", "https://daily12mins.appnomics.live"],
     soon: true,
     art: (
       <div className="flex h-full items-center justify-center bg-violet-50 p-5 sm:p-8">
