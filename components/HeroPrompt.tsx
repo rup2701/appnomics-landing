@@ -5,7 +5,7 @@ import Image from "next/image";
  * Appnomics hero + three-tab prompt area.
  *
  * Tabs say what you want from us (Builder, Startup, MVP). Pills say what kind of
- * product. Builder + Website, Online store, Mobile app and SaaS are live; everything
+ * product. Builder + Website, Mobile app, Online store and SaaS are live; everything
  * else renders disabled, and the Startup and MVP tabs send visitors to the contact page.
  * Mobile app and SaaS list the launch page cards (also under Website) and a Coming soon
  * card for the app itself. Same as the Builder Home tab (appnomics-builder
@@ -74,13 +74,13 @@ const PILLS: Record<PillId, { label: string; icon: ReactNode }> = {
 };
 
 const PILL_ORDER: Record<TabId, PillId[]> = {
-  builder: ["website", "store", "mobile", "saas", "gig", "sports", "telehealth"],
+  builder: ["website", "mobile", "store", "saas", "gig", "sports", "telehealth"],
   mvp: ["mobile", "saas", "telehealth", "sports", "gig", "store", "website"],
   startup: ["mobile", "saas", "telehealth", "sports", "gig", "store", "website"],
 };
 
 /** Pills that actually work, per tab. Everything else is disabled. */
-const LIVE: Record<TabId, PillId[]> = { builder: ["website", "store", "mobile", "saas"], startup: [], mvp: [] };
+const LIVE: Record<TabId, PillId[]> = { builder: ["website", "mobile", "store", "saas"], startup: [], mvp: [] };
 
 const STORE_PLACEHOLDER = "Describe the store you want to launch, like a handmade ceramics shop…";
 
