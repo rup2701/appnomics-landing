@@ -98,6 +98,8 @@ export default function PortfolioSection() {
             A sample of MVPs we&apos;ve taken from intake to production.
           </p>
 
+          {/* The row runs the full width of the screen. Its side padding lines the first card up with
+              the headline, and the last card with the right edge of the content. */}
           <div
             id="portfolio-carousel"
             ref={carouselRef}
@@ -105,16 +107,16 @@ export default function PortfolioSection() {
             aria-label="Project showcase"
             tabIndex={0}
             onScroll={updateScrollControls}
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="mx-[calc(50%-50vw)] flex snap-x snap-mandatory scroll-px-[max(2rem,calc((100vw-var(--container-site))/2+0.5rem))] gap-5 overflow-x-auto px-[calc(50vw-50%)] pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {PROJECTS.map((project, index) => (
-              <article key={project.name} className={`flex w-[85%] shrink-0 snap-start flex-col rounded-card p-4 sm:w-[calc((100%-1.25rem)/2)] md:rounded-card md:p-5 ${index % 2 === 0 ? "bg-warm" : "bg-line-soft"}`}>
+              <article key={project.name} className={`flex w-[85%] shrink-0 snap-start flex-col rounded-card p-4 sm:w-[46%] md:rounded-card md:p-5 ${index % 2 === 0 ? "bg-warm" : "bg-line-soft"}`}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-control bg-brand-tint">
                   <Image
                     src={project.image}
                     alt={project.name === "PlaySquares" ? "PlaySquares mobile app screens" : `${project.name} website preview`}
                     fill
-                    sizes="(min-width: 1340px) 660px, (min-width: 640px) 50vw, 85vw"
+                    sizes="(min-width: 1340px) 600px, (min-width: 640px) 46vw, 85vw"
                     className={project.name === "PlaySquares" ? "object-contain" : "object-cover"}
                   />
                 </div>
