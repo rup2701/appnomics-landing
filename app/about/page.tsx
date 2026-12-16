@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -14,26 +15,87 @@ export const metadata: Metadata = {
   openGraph: { title, description, url, type: "website" },
 };
 
-const PRINCIPLES = [
+type PrincipleIconName = "person" | "untangle" | "loop";
+
+const PRINCIPLES: {
+  icon: PrincipleIconName;
+  title: string;
+  description: string;
+}[] = [
   {
-    number: "01",
+    icon: "person",
     title: "Design for people",
     description:
       "Good software starts with understanding people and the work they need to do. Design and UX are part of the product foundation, not a finishing pass.",
   },
   {
-    number: "02",
+    icon: "untangle",
     title: "Make the hard parts easier",
     description:
       "AI can generate quickly. Architecture, integrations, data, and edge cases are what make a product dependable as real users arrive.",
   },
   {
-    number: "03",
+    icon: "loop",
     title: "Keep human ingenuity in the loop",
     description:
       "Agents handle repeatable work; people bring context, taste, and judgment to the decisions that shape a product and its experience.",
   },
 ];
+
+/* Both icon sets share this frame. The small size is 40px with a heavier line, so it
+   does not look thinner than the 56px one. */
+function LineIcon({ small = false, children }: { small?: boolean; children: ReactNode }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 64 64"
+      className={small ? "h-10 w-10" : "h-14 w-14"}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={small ? 2.75 : 2.25}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {children}
+    </svg>
+  );
+}
+
+/* Line drawings for the principles: a person at the center of the orbits, a tangle that
+   straightens out, and a loop that joins a human spark to an agent. */
+function PrincipleIcon({ name }: { name: PrincipleIconName }) {
+  return (
+    <LineIcon>
+      {name === "person" ? (
+        <>
+          <circle cx="32" cy="26" r="5.5" />
+          <path d="M21.5 43a10.5 10.5 0 0 1 21 0" />
+          <path d="M32 5a27 27 0 0 1 27 27M32 59A27 27 0 0 1 5 32" />
+          <path d="M12.9 12.9A27 27 0 0 1 22 6.9M51.1 51.1a27 27 0 0 1-9.1 6" opacity="0.45" />
+          <circle cx="32" cy="5" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="59" cy="32" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="32" cy="59" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="5" cy="32" r="2.5" fill="currentColor" stroke="none" />
+        </>
+      ) : name === "untangle" ? (
+        <>
+          <path d="M5 51C5 16 33 0 33 25.5S9 57.5 9 29 37 9.5 37 35 13 64 13 41.5 27 32 37 32h16" />
+          <path d="M43 18h7M43 46h7" opacity="0.45" />
+          <circle cx="57" cy="32" r="4" />
+          <circle cx="56" cy="18" r="2" fill="currentColor" stroke="none" />
+          <circle cx="56" cy="46" r="2" fill="currentColor" stroke="none" />
+        </>
+      ) : (
+        <>
+          <path d="M32 32C26 23 22 18 17 18a14 14 0 0 0 0 28c5 0 9-5 15-14s10-14 15-14a14 14 0 0 1 0 28c-5 0-9-5-15-14Z" />
+          <path d="m17 25.5 1.7 4.8 4.8 1.7-4.8 1.7-1.7 4.8-1.7-4.8-4.8-1.7 4.8-1.7 1.7-4.8Z" />
+          <circle cx="47" cy="32" r="4" />
+          <path d="M26 9a24 24 0 0 1 12 0M26 55a24 24 0 0 0 12 0" opacity="0.45" />
+        </>
+      )}
+    </LineIcon>
+  );
+}
 
 type ProductIconName = "sparkles" | "cloud" | "people";
 
@@ -74,36 +136,46 @@ const PRODUCTS: {
   },
 ];
 
+/* Line drawings for the products: a spark inside a build frame, a cloud with the product's
+   parts connected to it, and two people joined by the same orbit. */
 function ProductIcon({ name }: { name: ProductIconName }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="h-7 w-7"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <LineIcon small>
       {name === "sparkles" ? (
         <>
-          <path d="m12 3.5 1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9L12 3.5Z" />
-          <path d="M19 15v5m-2.5-2.5h5" />
+          <path d="m32 17 4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z" />
+          <path d="M40 7h9a8 8 0 0 1 8 8v9M24 57h-9a8 8 0 0 1-8-8v-9" />
+          <path d="M7 24v-5M19 7h5M57 40v5M45 57h-5" opacity="0.45" />
+          <circle cx="40" cy="7" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="57" cy="24" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="24" cy="57" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="7" cy="40" r="2.5" fill="currentColor" stroke="none" />
         </>
       ) : name === "cloud" ? (
         <>
-          <path d="M7.5 18h9.2a4.3 4.3 0 0 0 .4-8.6 5.4 5.4 0 0 0-10.4-1.1A4.9 4.9 0 0 0 7.5 18Z" />
-          <path d="M12 13v6m-2.5-2.5L12 19l2.5-2.5" />
+          <path d="M18 39h29a10.5 10.5 0 0 0 1.5-20.9A16 16 0 0 0 18.2 15 12 12 0 0 0 18 39Z" />
+          <path d="M32 29v22M20 47v4a4 4 0 0 0 4 4h4M44 47v4a4 4 0 0 1-4 4h-4" />
+          <path d="M8 55h6M50 55h6" opacity="0.45" />
+          <circle cx="32" cy="55" r="4" />
+          <circle cx="32" cy="27" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="20" cy="46" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="44" cy="46" r="2.5" fill="currentColor" stroke="none" />
         </>
       ) : (
         <>
-          <circle cx="9" cy="8" r="3" />
-          <circle cx="17" cy="9" r="2.5" />
-          <path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1m0-4a4.5 4.5 0 0 1 6 4" />
+          <circle cx="21" cy="27" r="5" />
+          <path d="M11.5 42.5a9.5 9.5 0 0 1 19 0" />
+          <circle cx="43" cy="27" r="5" />
+          <path d="M33.5 42.5a9.5 9.5 0 0 1 19 0" />
+          <path d="M11 15a27 27 0 0 1 42 0M53 49a27 27 0 0 1-42 0" />
+          <path d="M5.5 28a27 27 0 0 0 0 8M58.5 28a27 27 0 0 1 0 8" opacity="0.45" />
+          <circle cx="11" cy="15" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="53" cy="15" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="53" cy="49" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="11" cy="49" r="2.5" fill="currentColor" stroke="none" />
         </>
       )}
-    </svg>
+    </LineIcon>
   );
 }
 
@@ -157,7 +229,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="px-6 py-24 sm:py-32">
+        <section className="px-6 py-24 sm:py-32 xl:p-48">
           <div className="mx-auto grid max-w-content gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
             <div>
               <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
@@ -188,7 +260,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-white px-6 py-24 sm:py-32">
+        <section className="bg-white px-6 py-24 sm:py-32 xl:p-48">
           <div className="mx-auto max-w-content">
             <div className="mb-12 max-w-2xl">
               <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
@@ -206,7 +278,7 @@ export default function AboutPage() {
                     index % 2 === 1 ? "md:ml-auto" : ""
                   }`}
                 >
-                  <span className="absolute right-8 top-8 grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand sm:right-10 sm:top-10">
+                  <span className="absolute right-8 top-8 text-brand sm:right-10 sm:top-10">
                     <ProductIcon name={product.icon} />
                   </span>
                   <p className="mb-4 pr-20 font-mono text-tiny tracking-eyebrow text-brand">
@@ -230,7 +302,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="px-6 py-24 sm:py-32">
+        <section className="px-6 py-24 sm:py-32 xl:p-48">
           <div className="mx-auto max-w-content">
             <div className="mb-12 max-w-2xl">
               <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
@@ -243,12 +315,12 @@ export default function AboutPage() {
             <div className="grid gap-4 md:grid-cols-3">
               {PRINCIPLES.map((principle) => (
                 <article
-                  key={principle.number}
+                  key={principle.title}
                   className="rounded-card bg-brand-tint p-6 sm:p-7"
                 >
-                  <p className="mb-8 font-mono text-xs tracking-eyebrow text-brand">
-                    {principle.number}
-                  </p>
+                  <div className="mb-8 text-brand">
+                    <PrincipleIcon name={principle.icon} />
+                  </div>
                   <h3 className="text-xl font-medium tracking-tight">
                     {principle.title}
                   </h3>
@@ -261,7 +333,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-brand-tint px-6 py-24 sm:py-32">
+        <section className="bg-brand-tint px-6 py-24 sm:py-32 xl:p-48">
           <div className="mx-auto max-w-content">
             <div className="mb-12 max-w-2xl">
               <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
@@ -311,13 +383,13 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="px-6 py-24 text-center sm:py-32">
+        <section className="px-6 py-24 text-center sm:py-32 xl:p-48">
           <div className="mx-auto max-w-3xl">
             <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
               THE NEXT CHAPTER
             </p>
             <h2 className="text-title font-medium leading-tight tracking-tight sm:text-display-lg">
-              Build what matters. Bring the craft with you.
+              Build what matters.
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
               Start with Builder, or work with us to bring your product from
