@@ -229,7 +229,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="px-6 py-24 sm:py-32">
+        <section className="px-6 py-24 sm:py-32 xl:p-48">
           <div className="mx-auto grid max-w-content gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
             <div>
               <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
@@ -260,7 +260,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-white px-6 py-24 sm:py-32">
+        <section className="bg-white px-6 py-24 sm:py-32 xl:p-48">
           <div className="mx-auto max-w-content">
             <div className="mb-12 max-w-2xl">
               <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
@@ -302,7 +302,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="px-6 py-24 sm:py-32">
+        <section className="px-6 py-24 sm:py-32 xl:p-48">
           <div className="mx-auto max-w-content">
             <div className="mb-12 max-w-2xl">
               <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
@@ -333,7 +333,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-brand-tint px-6 py-24 sm:py-32">
+        <section className="bg-brand-tint px-6 py-24 sm:py-32 xl:p-48">
           <div className="mx-auto max-w-content">
             <div className="mb-12 max-w-2xl">
               <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
@@ -383,7 +383,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="px-6 py-24 text-center sm:py-32">
+        <section className="px-6 py-24 text-center sm:py-32 xl:p-48">
           <div className="mx-auto max-w-3xl">
             <p className="mb-4 font-mono text-xs tracking-eyebrow text-brand">
               THE NEXT CHAPTER
