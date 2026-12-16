@@ -47,7 +47,7 @@ export default function PricingSection() {
       <div className="mx-auto block max-w-section px-2">
         <svg
           aria-hidden="true"
-          className="mx-auto mb-4 h-[60px] w-[72px] text-danger"
+          className="mx-auto mb-4 h-[60px] w-[72px] text-foreground"
           viewBox="0 0 60 60"
           preserveAspectRatio="none"
           fill="none"

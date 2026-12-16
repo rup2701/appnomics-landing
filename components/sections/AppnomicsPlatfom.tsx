@@ -5,7 +5,7 @@ export default function AppnomicsPlatfom() {
         <div className="mb-12 text-center">
           <svg
             aria-hidden="true"
-            className="mx-auto mb-4 h-[60px] w-[60px] text-danger"
+            className="mx-auto mb-4 h-[60px] w-[60px] text-foreground"
             viewBox="0 0 60 60"
             fill="none"
           >
