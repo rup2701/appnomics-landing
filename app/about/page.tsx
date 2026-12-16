@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -41,20 +42,29 @@ const PRINCIPLES: {
   },
 ];
 
-/* Line drawings for the principles: a person at the center of the orbits, a tangle that
-   straightens out, and a loop that joins a human spark to an agent. */
-function PrincipleIcon({ name }: { name: PrincipleIconName }) {
+/* Both icon sets share this frame, so size and line weight stay the same. */
+function LineIcon({ children }: { children: ReactNode }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 64 64"
-      className="h-16 w-16"
+      className="h-14 w-14"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="2.25"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
+      {children}
+    </svg>
+  );
+}
+
+/* Line drawings for the principles: a person at the center of the orbits, a tangle that
+   straightens out, and a loop that joins a human spark to an agent. */
+function PrincipleIcon({ name }: { name: PrincipleIconName }) {
+  return (
+    <LineIcon>
       {name === "person" ? (
         <>
           <circle cx="32" cy="26" r="5.5" />
@@ -82,7 +92,7 @@ function PrincipleIcon({ name }: { name: PrincipleIconName }) {
           <path d="M26 9a24 24 0 0 1 12 0M26 55a24 24 0 0 0 12 0" opacity="0.45" />
         </>
       )}
-    </svg>
+    </LineIcon>
   );
 }
 
@@ -125,36 +135,46 @@ const PRODUCTS: {
   },
 ];
 
+/* Line drawings for the products: a spark inside a build frame, a cloud with the product's
+   parts connected to it, and two people joined by the same orbit. */
 function ProductIcon({ name }: { name: ProductIconName }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="h-7 w-7"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <LineIcon>
       {name === "sparkles" ? (
         <>
-          <path d="m12 3.5 1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9L12 3.5Z" />
-          <path d="M19 15v5m-2.5-2.5h5" />
+          <path d="m32 17 4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z" />
+          <path d="M40 7h9a8 8 0 0 1 8 8v9M24 57h-9a8 8 0 0 1-8-8v-9" />
+          <path d="M7 24v-5M19 7h5M57 40v5M45 57h-5" opacity="0.45" />
+          <circle cx="40" cy="7" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="57" cy="24" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="24" cy="57" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="7" cy="40" r="2.5" fill="currentColor" stroke="none" />
         </>
       ) : name === "cloud" ? (
         <>
-          <path d="M7.5 18h9.2a4.3 4.3 0 0 0 .4-8.6 5.4 5.4 0 0 0-10.4-1.1A4.9 4.9 0 0 0 7.5 18Z" />
-          <path d="M12 13v6m-2.5-2.5L12 19l2.5-2.5" />
+          <path d="M18 39h29a10.5 10.5 0 0 0 1.5-20.9A16 16 0 0 0 18.2 15 12 12 0 0 0 18 39Z" />
+          <path d="M32 29v22M20 47v4a4 4 0 0 0 4 4h4M44 47v4a4 4 0 0 1-4 4h-4" />
+          <path d="M8 55h6M50 55h6" opacity="0.45" />
+          <circle cx="32" cy="55" r="4" />
+          <circle cx="32" cy="27" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="20" cy="46" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="44" cy="46" r="2.5" fill="currentColor" stroke="none" />
         </>
       ) : (
         <>
-          <circle cx="9" cy="8" r="3" />
-          <circle cx="17" cy="9" r="2.5" />
-          <path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1m0-4a4.5 4.5 0 0 1 6 4" />
+          <circle cx="21" cy="27" r="5" />
+          <path d="M11.5 42.5a9.5 9.5 0 0 1 19 0" />
+          <circle cx="43" cy="27" r="5" />
+          <path d="M33.5 42.5a9.5 9.5 0 0 1 19 0" />
+          <path d="M11 15a27 27 0 0 1 42 0M53 49a27 27 0 0 1-42 0" />
+          <path d="M5.5 28a27 27 0 0 0 0 8M58.5 28a27 27 0 0 1 0 8" opacity="0.45" />
+          <circle cx="11" cy="15" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="53" cy="15" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="53" cy="49" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="11" cy="49" r="2.5" fill="currentColor" stroke="none" />
         </>
       )}
-    </svg>
+    </LineIcon>
   );
 }
 
@@ -257,7 +277,7 @@ export default function AboutPage() {
                     index % 2 === 1 ? "md:ml-auto" : ""
                   }`}
                 >
-                  <span className="absolute right-8 top-8 grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand sm:right-10 sm:top-10">
+                  <span className="absolute right-8 top-8 text-brand sm:right-10 sm:top-10">
                     <ProductIcon name={product.icon} />
                   </span>
                   <p className="mb-4 pr-20 font-mono text-tiny tracking-eyebrow text-brand">
