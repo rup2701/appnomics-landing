@@ -5,7 +5,7 @@ import Image from "next/image";
  * Appnomics hero + three-tab prompt area.
  *
  * Tabs say what you want from us (Builder, Startup, MVP). Pills say what kind of
- * product. Builder + Website, Online store, Mobile app and SaaS are live; everything
+ * product. Builder + Website, Mobile app, Online store and SaaS are live; everything
  * else renders disabled, and the Startup and MVP tabs send visitors to the contact page.
  * Mobile app and SaaS list the launch page cards (also under Website) and a Coming soon
  * card for the app itself. Same as the Builder Home tab (appnomics-builder
@@ -74,13 +74,13 @@ const PILLS: Record<PillId, { label: string; icon: ReactNode }> = {
 };
 
 const PILL_ORDER: Record<TabId, PillId[]> = {
-  builder: ["website", "store", "mobile", "saas", "gig", "sports", "telehealth"],
+  builder: ["website", "mobile", "store", "saas", "gig", "sports", "telehealth"],
   mvp: ["mobile", "saas", "telehealth", "sports", "gig", "store", "website"],
   startup: ["mobile", "saas", "telehealth", "sports", "gig", "store", "website"],
 };
 
 /** Pills that actually work, per tab. Everything else is disabled. */
-const LIVE: Record<TabId, PillId[]> = { builder: ["website", "store", "mobile", "saas"], startup: [], mvp: [] };
+const LIVE: Record<TabId, PillId[]> = { builder: ["website", "mobile", "store", "saas"], startup: [], mvp: [] };
 
 const STORE_PLACEHOLDER = "Describe the store you want to launch, like a handmade ceramics shop…";
 
@@ -284,11 +284,11 @@ const WEBSITE_TEMPLATES: Template[] = [
 const APP_TEMPLATES: Template[] = [
   {
     id: "mobile-app",
-    label: ["Joyride", "Daily12Mins", "InstaDR"],
+    label: ["InstaDR", "Joyride", "Daily12Mins"],
     caption: "Simple mobile app",
     text: "",
-    image: "/images/joyride-app.png",
-    demoUrl: ["https://joyride-mobile.appnomics.live", "https://daily12mins.appnomics.live", "https://instadr-mobile.appnomics.live"],
+    image: "/images/instadr-app.png",
+    demoUrl: ["https://instadr-mobile.appnomics.live", "https://joyride-mobile.appnomics.live", "https://daily12mins.appnomics.live"],
     soon: true,
     art: (
       <div className="flex h-full items-center justify-center bg-violet-50 p-5 sm:p-8">
@@ -387,6 +387,9 @@ export default function HeroPrompt({
     heading: g.heading,
     items: g.items.flatMap(({ id, line }) => (TEMPLATES_BY_ID[id] ? [{ ...TEMPLATES_BY_ID[id], line }] : [])),
   }));
+
+  // Mobile app: two launch pages and the app are three cards, so both groups share one row from the sm width up.
+  const oneRow = isBuilder && pill === "mobile";
 
   const shown = Array.from({ length: EXAMPLES_SHOWN }, (_, i) => FOUNDER_EXAMPLES[(round * EXAMPLES_SHOWN + i) % FOUNDER_EXAMPLES.length]);
   const placeholder = (isBuilder && pill ? PILL_PLACEHOLDER[pill] : undefined) ?? current.placeholder;
@@ -595,14 +598,14 @@ export default function HeroPrompt({
         </div>
 
         {isBuilder ? (
-          <div key={pill} data-testid="templates" className="mx-auto max-w-6xl">
+          <div key={pill} data-testid="templates" className={`mx-auto max-w-6xl ${oneRow ? "sm:grid sm:grid-cols-3 sm:gap-x-4" : ""}`}>
             {groups.map((g, gi) => (
-              <div key={g.heading ?? gi} className={gi > 0 ? "mt-8" : ""}>
+              <div key={g.heading ?? gi} className={`${gi > 0 ? "mt-8" : ""} ${oneRow ? `sm:mt-0 ${g.items.length === 2 ? "sm:col-span-2" : ""}` : ""}`}>
                 {g.heading && <h2 className="mt-4 text-left text-sm font-semibold text-foreground">{g.heading}</h2>}
                 <ul
                   aria-label={g.heading ?? "Starter templates"}
                   tabIndex={0}
-                  className={`mx-auto mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto p-1 pb-4 sm:grid sm:grid-cols-3 sm:overflow-visible sm:p-0 ${focusRing}`}
+                  className={`mx-auto mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto p-1 pb-4 sm:grid ${!oneRow ? "sm:grid-cols-3" : g.items.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-1"} sm:overflow-visible sm:p-0 ${focusRing}`}
                 >
                   {g.items.map((t) => {
                     const selected = template === t.id;
