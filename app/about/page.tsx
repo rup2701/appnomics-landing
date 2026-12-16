@@ -14,26 +14,77 @@ export const metadata: Metadata = {
   openGraph: { title, description, url, type: "website" },
 };
 
-const PRINCIPLES = [
+type PrincipleIconName = "person" | "untangle" | "loop";
+
+const PRINCIPLES: {
+  icon: PrincipleIconName;
+  title: string;
+  description: string;
+}[] = [
   {
-    number: "01",
+    icon: "person",
     title: "Design for people",
     description:
       "Good software starts with understanding people and the work they need to do. Design and UX are part of the product foundation, not a finishing pass.",
   },
   {
-    number: "02",
+    icon: "untangle",
     title: "Make the hard parts easier",
     description:
       "AI can generate quickly. Architecture, integrations, data, and edge cases are what make a product dependable as real users arrive.",
   },
   {
-    number: "03",
+    icon: "loop",
     title: "Keep human ingenuity in the loop",
     description:
       "Agents handle repeatable work; people bring context, taste, and judgment to the decisions that shape a product and its experience.",
   },
 ];
+
+/* Line drawings for the principles: a person at the center of the orbits, a tangle that
+   straightens out, and a loop that joins a human spark to an agent. */
+function PrincipleIcon({ name }: { name: PrincipleIconName }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 64 64"
+      className="h-16 w-16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {name === "person" ? (
+        <>
+          <circle cx="32" cy="26" r="5.5" />
+          <path d="M21.5 43a10.5 10.5 0 0 1 21 0" />
+          <path d="M32 5a27 27 0 0 1 27 27M32 59A27 27 0 0 1 5 32" />
+          <path d="M12.9 12.9A27 27 0 0 1 22 6.9M51.1 51.1a27 27 0 0 1-9.1 6" opacity="0.45" />
+          <circle cx="32" cy="5" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="59" cy="32" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="32" cy="59" r="2.5" fill="currentColor" stroke="none" />
+          <circle cx="5" cy="32" r="2.5" fill="currentColor" stroke="none" />
+        </>
+      ) : name === "untangle" ? (
+        <>
+          <path d="M5 51C5 16 33 0 33 25.5S9 57.5 9 29 37 9.5 37 35 13 64 13 41.5 27 32 37 32h16" />
+          <path d="M43 18h7M43 46h7" opacity="0.45" />
+          <circle cx="57" cy="32" r="4" />
+          <circle cx="56" cy="18" r="2" fill="currentColor" stroke="none" />
+          <circle cx="56" cy="46" r="2" fill="currentColor" stroke="none" />
+        </>
+      ) : (
+        <>
+          <path d="M32 32C26 23 22 18 17 18a14 14 0 0 0 0 28c5 0 9-5 15-14s10-14 15-14a14 14 0 0 1 0 28c-5 0-9-5-15-14Z" />
+          <path d="m17 25.5 1.7 4.8 4.8 1.7-4.8 1.7-1.7 4.8-1.7-4.8-4.8-1.7 4.8-1.7 1.7-4.8Z" />
+          <circle cx="47" cy="32" r="4" />
+          <path d="M26 9a24 24 0 0 1 12 0M26 55a24 24 0 0 0 12 0" opacity="0.45" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 type ProductIconName = "sparkles" | "cloud" | "people";
 
@@ -243,12 +294,12 @@ export default function AboutPage() {
             <div className="grid gap-4 md:grid-cols-3">
               {PRINCIPLES.map((principle) => (
                 <article
-                  key={principle.number}
+                  key={principle.title}
                   className="rounded-card bg-brand-tint p-6 sm:p-7"
                 >
-                  <p className="mb-8 font-mono text-xs tracking-eyebrow text-brand">
-                    {principle.number}
-                  </p>
+                  <div className="mb-8 text-brand">
+                    <PrincipleIcon name={principle.icon} />
+                  </div>
                   <h3 className="text-xl font-medium tracking-tight">
                     {principle.title}
                   </h3>
