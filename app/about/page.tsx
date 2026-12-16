@@ -389,7 +389,7 @@ export default function AboutPage() {
               THE NEXT CHAPTER
             </p>
             <h2 className="text-title font-medium leading-tight tracking-tight sm:text-display-lg">
-              Build what matters. Bring the craft with you.
+              Build what matters.
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
               Start with Builder, or work with us to bring your product from
