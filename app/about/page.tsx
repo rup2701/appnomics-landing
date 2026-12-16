@@ -42,16 +42,17 @@ const PRINCIPLES: {
   },
 ];
 
-/* Both icon sets share this frame, so size and line weight stay the same. */
-function LineIcon({ children }: { children: ReactNode }) {
+/* Both icon sets share this frame. The small size is 40px with a heavier line, so it
+   does not look thinner than the 56px one. */
+function LineIcon({ small = false, children }: { small?: boolean; children: ReactNode }) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 64 64"
-      className="h-14 w-14"
+      className={small ? "h-10 w-10" : "h-14 w-14"}
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.25"
+      strokeWidth={small ? 2.75 : 2.25}
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -139,7 +140,7 @@ const PRODUCTS: {
    parts connected to it, and two people joined by the same orbit. */
 function ProductIcon({ name }: { name: ProductIconName }) {
   return (
-    <LineIcon>
+    <LineIcon small>
       {name === "sparkles" ? (
         <>
           <path d="m32 17 4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z" />
