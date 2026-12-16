@@ -41,9 +41,9 @@ export default function WhoThisIsFor() {
                 <Image
                   src={item.iconSrc}
                   alt=""
-                  className="h-10 w-10"
-                  height={40}
-                  width={40}
+                  className="h-8 w-8"
+                  height={32}
+                  width={32}
                 />
                 <span className="font-mono text-label tracking-eyebrow text-subtle">
                   0{i + 1}
