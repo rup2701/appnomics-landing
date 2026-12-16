@@ -38,15 +38,13 @@ export default function WhoThisIsFor() {
               className="group flex flex-col items-start gap-5 rounded-card bg-line-soft p-6 transition-all duration-200 hover:bg-line-soft"
             >
               <div className="flex w-full items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-tag border border-line-strong bg-line text-lg transition-colors group-hover:border-neon/53">
-                  <Image
-                    src={item.iconSrc}
-                    alt=""
-                    className="h-6 w-6"
-                    height={32}
-                    width={32}
-                  />
-                </span>
+                <Image
+                  src={item.iconSrc}
+                  alt=""
+                  className="h-10 w-10"
+                  height={40}
+                  width={40}
+                />
                 <span className="font-mono text-label tracking-eyebrow text-subtle">
                   0{i + 1}
                 </span>
