@@ -136,7 +136,7 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main className="min-h-screen bg-background text-foreground">
-        <section className="mt-16 grid md:min-h-[calc(97vh-1.875rem)] md:grid-cols-2">
+        <section className="mt-16 grid md:min-h-[calc(100vh-4rem-1.875rem)] md:grid-cols-2">
           <div
             aria-hidden="true"
             className="min-h-[45vh] bg-black bg-[url(/images/starfield.svg)] bg-cover bg-center"
