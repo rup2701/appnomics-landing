@@ -10,13 +10,7 @@ export default function AppnomicsPlatfom() {
             fill="none"
           >
             <path
-              d="m30 8 20 11v22L30 52 10 41V19L30 8Z"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-            <path
-              d="m10 19 20 12 20-12M30 31v21M20 13.5l20 11v8"
+              d="M30 9 51 20 30 31 9 20 30 9ZM9 30l21 11 21-11M9 40l21 11 21-11"
               stroke="currentColor"
               strokeWidth="2.5"
               strokeLinecap="round"

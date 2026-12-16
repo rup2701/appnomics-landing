@@ -47,25 +47,18 @@ export default function PricingSection() {
       <div className="mx-auto block max-w-section px-2">
         <svg
           aria-hidden="true"
-          className="mx-auto mb-4 h-[60px] w-[72px] text-foreground"
+          className="mx-auto mb-4 h-[60px] w-[60px] text-foreground"
           viewBox="0 0 60 60"
-          preserveAspectRatio="none"
           fill="none"
         >
           <path
-            d="M15 9h30v42l-5-3-5 3-5-3-5 3-5-3-5 3V9Z"
+            d="M31.2 10.2A4.2 4.2 0 0 0 28.3 9H13.2A4.2 4.2 0 0 0 9 13.2V28.3a4.2 4.2 0 0 0 1.2 2.9l18.3 18.3a5.1 5.1 0 0 0 7.2 0l13.8-13.8a5.1 5.1 0 0 0 0-7.2L31.2 10.2Z"
             stroke="currentColor"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <path
-            d="M22 21h16M22 29h16m-16 8h7m5 3 3 3 6-7"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <circle cx="20.5" cy="20.5" r="3" stroke="currentColor" strokeWidth="2.5" />
         </svg>
         <h2 className="mb-2 text-center font-sans text-title sm:text-display font-medium leading-heading tracking-tight text-foreground">
           Plans for every way you build.
