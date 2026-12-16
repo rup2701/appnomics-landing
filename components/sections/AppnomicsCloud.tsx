@@ -37,7 +37,7 @@ export default function AppnomicsCloud() {
             fill="none"
           >
             <path
-              d="M17.5 43.75h25a10 10 0 0 0 1.56-19.88A15 15 0 0 0 15.4 20.8 11.5 11.5 0 0 0 17.5 43.75Z"
+              d="M18 40.5A9.5 9.5 0 0 1 16.53 21.61A13.5 13.5 0 0 1 43.47 21.61A9.5 9.5 0 0 1 42 40.5ZM18 50h24"
               stroke="currentColor"
               strokeWidth="2.5"
               strokeLinecap="round"
