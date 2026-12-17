@@ -30,7 +30,6 @@ const COLUMNS = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Case study: GunnerWins", href: "/gunner-wins-case" },
       { label: "FAQ", href: "/#faq" },
       { label: "Contact us", href: "mailto:rupesh@appnomics.dev" },
       { label: "Terms of Service", href: "/terms" },

@@ -21,7 +21,7 @@ export default function Privacy() {
     <ProposalPage
       eyebrow="Privacy Policy · preliminary draft"
       title="Privacy Policy"
-      lede="What we collect, why we need it, who helps us handle it, and what you can ask us to do with it. The short version: we use your information to build and run what you asked for, and we do not sell it."
+      lede="What we collect, why we need it, who helps us handle it, and what you can ask us to do with it. The short version: we use your information to build and run what you asked for, and we never sell it or train AI models with it."
     >
       <DraftNote />
 
@@ -57,11 +57,12 @@ export default function Privacy() {
             ["", "To meet our legal duties."],
           ]}
         />
-        <p>We do not sell your information or use it for advertising. [To be confirmed by counsel.]</p>
+        <p>We will never sell your information, and we do not use it for advertising.</p>
       </Section>
 
       <Section n="5" title="AI">
-        <p>Scout and our build tools use AI models from Anthropic. Your messages, files, website content and code are sent to Anthropic when they are needed to answer you or build your site. [We do not use your content to train AI models, and our agreement with Anthropic does not allow it to either. To be confirmed.]</p>
+        <p>Scout and our build tools use AI models from Anthropic. Your messages, files, website content and code are sent to Anthropic when they are needed to answer you or build your site.</p>
+        <p><strong className="font-medium text-foreground">We will never use your information or content to train AI models.</strong> [What our agreement with Anthropic says about training is to be confirmed and added here.]</p>
       </Section>
 
       <Section n="6" title="Who helps us handle it">
