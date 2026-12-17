@@ -62,7 +62,7 @@ const BUILDER_TIERS = [
 ];
 
 /** Each card has four parts: heading, description, features, button. The parts share rows (subgrid), so they line up across cards. */
-const CARD = "row-span-4 grid grid-rows-subgrid gap-y-5 rounded-card p-7";
+const CARD = "row-span-4 grid grid-rows-subgrid gap-y-5 p-7 xl:p-8";
 const BUTTON =
   "mt-3 block rounded-full border border-brand/27 bg-brand/5 px-4 py-[11px] text-center font-sans text-xs font-bold tracking-label text-brand-deep no-underline transition-colors hover:bg-brand/10";
 
@@ -133,7 +133,8 @@ export default function PricingSection() {
           </div>
         </fieldset>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {/* One joined panel: the 1px gaps show the line color behind, and only the outside corners are round. */}
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
           {BUILDER_TIERS.map((tier) => (
             <article key={tier.name} className={`${CARD} ${tier.name === "Pro Builder" ? "bg-line-soft" : "bg-surface"}`}>
               <PlanHeading
