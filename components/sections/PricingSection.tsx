@@ -159,7 +159,7 @@ export default function PricingSection() {
           <article className={`${CARD} bg-surface`}>
             <PlanHeading tag="ENGINEERING PARTNER" name="Custom Build" audience="FIXED PRICE PER EPIC" price="Let's talk" />
             <p className="font-sans text-md text-muted">
-              Production-ready full-stack MVP with optional ongoing run support (15% rev share).
+              Production-ready full-stack MVP, with optional ongoing support.
             </p>
             <div>
               {BUILD_FEATURES.map((feature) => (

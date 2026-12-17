@@ -30,7 +30,7 @@ export default function EngineeringPartnerPage() {
           <p className="font-mono text-xs tracking-label text-muted">ENGINEERING PARTNER</p>
           <h3 className="mt-3 text-2xl!">Custom Build</h3>
           <p className="mt-1 font-mono text-xs tracking-label">FIXED PRICE PER EPIC</p>
-          <p className="mt-4">Production-ready full-stack MVP with optional ongoing run support (15% rev share).</p>
+          <p className="mt-4">Production-ready full-stack MVP, with optional ongoing support.</p>
         </div>
       </section>
 

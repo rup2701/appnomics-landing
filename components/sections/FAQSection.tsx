@@ -24,7 +24,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "What if I want you to run the app?",
-    answer: "We offer a \"Build + Run\" option — 15% revenue share, we handle hosting, support, and growth.",
+    answer: "We can. With our \"Build + Run\" option, we handle hosting, support, and growth. Ask us about it when we scope your project.",
   },
   {
     question: "How is this different from Lovable / Base44?",
