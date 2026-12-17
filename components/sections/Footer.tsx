@@ -3,6 +3,41 @@ import Link from "next/link";
 import Image from "next/image";
 import { docsUrl } from "@/components/docs/urls";
 
+/** Every link here must lead to a real page: no "#" placeholders. */
+const COLUMNS = [
+  {
+    title: "Build",
+    links: [
+      { label: "Online store", href: docsUrl("/recipes/online-store") },
+      { label: "Company site", href: docsUrl("/recipes/company-site") },
+      { label: "Restaurant site", href: docsUrl("/recipes/restaurant-site") },
+      { label: "Product showcase", href: docsUrl("/recipes/product-showcase") },
+      { label: "Waitlist site", href: docsUrl("/recipes/waitlist-site") },
+      { label: "Mobile apps and custom work", href: docsUrl("/plans/engineering-partner") },
+    ],
+  },
+  {
+    title: "Product",
+    links: [
+      { label: "How it works", href: docsUrl("/builder") },
+      { label: "Pricing", href: "/#pricing" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Docs", href: docsUrl("/who-its-for") },
+      { label: "Start building", href: "https://builder.appnomics.dev/signin" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Contact us", href: "mailto:rupesh@appnomics.dev" },
+      { label: "Terms of Service", href: "/terms" },
+      { label: "Privacy Policy", href: "/privacy" },
+    ],
+  },
+];
+
 export default function Footer() {
   return (
     <footer className="bg-brand-tint pt-20 pb-8 text-foreground">
@@ -24,123 +59,32 @@ export default function Footer() {
 
           {/* Link columns: kept together on the right, not spread across the width */}
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:flex md:gap-x-12 lg:gap-x-16">
-          {/* Core */}
-          <div>
-            <h2 className="text-small text-foreground font-sans font-medium mb-4">
-              Core
-            </h2>
-            <ul className="space-y-1">
-              {[
-                { label: "Overview", href: "#" },
-                { label: "Pricing", href: "/#pricing" },
-                { label: "Appnomics Cloud", href: "/#studio" },
-                { label: "Book a Discovery Call", href: "mailto:rupesh@appnomics.dev" },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="text-caption text-muted font-sans hover:text-brand transition-colors no-underline"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Solutions */}
-          <div>
-            <h2 className="text-small text-foreground font-sans font-medium mb-4">
-              Solutions
-            </h2>
-            <ul className="space-y-1">
-              {[
-                { label: "MVP from Idea", href: "#" },
-                { label: "No-Code to Production", href: "#" },
-                { label: "AI Prototype Hardening", href: "#" },
-                { label: "Legacy Migration", href: "#" },
-                { label: "API State Refactoring", href: "#" },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="text-caption text-muted font-sans hover:text-brand transition-colors no-underline"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h2 className="text-small text-foreground font-sans font-medium mb-4">
-              Resources
-            </h2>
-            <ul className="space-y-1">
-              {[
-                { label: "Docs", href: docsUrl("/builder") },
-                { label: "Templates", href: "#" },
-                { label: "Gallery", href: "/gallery" },
-                { label: "Blog", href: "#" },
-                { label: "The MVP Playbook", href: "#" },
-                { label: "AI Code-Gen Migration Guide", href: "#" },
-                // { label: "Studio OS Walkthrough", href: "#" },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="text-caption text-muted font-sans hover:text-brand transition-colors no-underline"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h2 className="text-small text-foreground font-sans font-medium mb-4">
-              Company
-            </h2>
-            <ul className="space-y-1">
-              {[
-                { label: "About", href: "/about" },
-                { label: "Contact us", href: "mailto:rupesh@appnomics.dev" },
-                { label: "FAQ", href: "/#faq" },
-                { label: "Privacy Policy", href: "#" },
-                { label: "Terms of Service", href: "#" },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="text-caption text-muted font-sans hover:text-brand transition-colors no-underline"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            {COLUMNS.map((column) => (
+              <div key={column.title}>
+                <h2 className="text-small text-foreground font-sans font-medium mb-4">
+                  {column.title}
+                </h2>
+                <ul className="space-y-1">
+                  {column.links.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="text-caption text-muted font-sans hover:text-brand transition-colors no-underline"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 pt-8 border-t border-line-strong flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-caption text-subtle font-mono">
-            © 2026 Appnomics. Built in San Francisco. Made with ☕.
-          </p>
-          <div className="flex items-center gap-4">
-            <span className="text-micro text-muted tracking-label font-sans uppercase">
-              ✦ v1.0
-            </span>
-            <span className="w-px h-3 bg-faint" />
-            <span className="text-micro text-muted font-mono">
-              Ship. Scale. Own.
-            </span>
-          </div>
+        <div className="mt-8 pt-8 border-t border-line-strong flex flex-col gap-2 text-caption text-subtle font-mono sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} Appnomics</p>
+          <p>Built in the Bay Area. Made with ☕.</p>
         </div>
       </div>
     </footer>

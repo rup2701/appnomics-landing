@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { ProposalPage } from "@/components/proposal/parts";
+import { DraftNote, Items, Section, Sub } from "@/components/legal/parts";
 import { SITE_ORIGIN } from "@/components/docs/urls";
 
 /**
- * Terms of Service, PRELIMINARY DRAFT (13 Dec 2026) for review by an IP lawyer. Not linked from the footer and not indexed
- * until the lawyer approves it. Words in [brackets] are for RP or the lawyer to fill in or confirm. The ownership sections
- * follow the vault note Next/Pro product area and pricing.md ("Who owns what").
+ * Terms of Service, PRELIMINARY DRAFT (13 Dec 2026) for review by an IP lawyer. Linked from the footer as a draft (RP,
+ * 16 Dec 2026); search engines are told not to index it until the lawyer approves it. Words in [brackets] are for RP or the
+ * lawyer to fill in or confirm. The ownership sections follow the vault note Next/Pro product area and pricing.md ("Who
+ * owns what").
  */
 export const metadata: Metadata = {
   title: "Terms of Service (draft) | Appnomics",
@@ -22,9 +23,7 @@ export default function Terms() {
       title="Terms of Service"
       lede="These terms explain what you can expect from Appnomics and what we expect from you, in plain words where we can. The short version: what we build for you is yours, your data is yours, and the services we run for you stay ours."
     >
-      <div role="note" className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-ui leading-relaxed text-amber-950">
-        <strong className="font-medium">Draft for legal review, not in effect.</strong> This page is a preliminary draft and does not yet govern any use of Appnomics. Words in [brackets] are still to be filled in or confirmed.
-      </div>
+      <DraftNote />
 
       <Section n="1" title="Who we are and these terms">
         <p>Appnomics is operated by [legal entity name], [entity type and state of incorporation], [registered address] (&ldquo;Appnomics&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). These terms apply when you use appnomics.dev, the Appnomics Builder, sites and apps we host for you, and any work we do for you (together, the &ldquo;Services&rdquo;).</p>
@@ -134,39 +133,5 @@ export default function Terms() {
         <p className="text-sm text-subtle">Draft of 13 December 2026.</p>
       </Section>
     </ProposalPage>
-  );
-}
-
-function Section({ n, title, id, children }: { n: string; title: string; id?: string; children: ReactNode }) {
-  return (
-    <section id={id} className="flex flex-col gap-4 text-body leading-copy text-ink [&_p]:max-w-measure">
-      <h2 className="text-h3 font-normal leading-heading text-foreground">
-        <span className="mr-3 font-mono text-ui text-accent">{n}</span>
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-function Sub({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <h3 className="text-lead font-medium text-foreground">{title}</h3>
-      {children}
-    </div>
-  );
-}
-
-function Items({ items }: { items: [string, string][] }) {
-  return (
-    <ul className="flex flex-col gap-2.5">
-      {items.map(([lead, text]) => (
-        <li key={text} className="grid grid-cols-[16px_1fr] gap-3">
-          <span aria-hidden="true" className="mt-[11px] h-1.5 w-1.5 rounded-full bg-accent" />
-          <span>{lead && <strong className="font-medium text-foreground">{lead} </strong>}{text}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
