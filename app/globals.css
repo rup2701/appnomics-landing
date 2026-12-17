@@ -115,6 +115,7 @@ h2 {
   --radius-panel: 16px;
   --radius-card: 20px;
   --container-site: 1320px; /* header, footer and full sections */
+  --container-pricing: 1340px; /* four plan cards in one row */
   --container-section: 1240px;
   --container-content: 1100px;
   --container-reading: 760px; /* proposals, terms, FAQ */
