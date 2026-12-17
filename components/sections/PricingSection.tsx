@@ -14,14 +14,32 @@ const BUILD_FEATURES = [
 
 const BUILDER_TIERS = [
   {
+    name: "Launch",
+    audience: "ONE WEBSITE, LIVE",
+    monthlyPrice: "$19",
+    annualPrice: "$180",
+    description:
+      "Get your website built, live and looked after. Ideal for local businesses, consultants, and studios.",
+    features: [
+      "1 website (online stores need Builder)",
+      "Your first build included",
+      "Hosting included",
+      "10 changes a month with Scout",
+      "Standard automated checks (lint, types, tests)",
+    ],
+  },
+  {
     name: "Builder",
     audience: "STARTER PROFESSIONAL",
     monthlyPrice: "$49",
     annualPrice: "$470",
-    projects: "1 active live project / workspace",
-    deployment: "Standard preview & deploy queue",
-    checks: "Standard automated checks (lint, types, tests)",
-    extraFeatures: [],
+    features: [
+      "14-day free trial",
+      "1 active live project / workspace",
+      "Online stores included",
+      "Standard preview & deploy queue",
+      "Standard automated checks (lint, types, tests)",
+    ],
     description:
       "A focused workspace to build and iterate on one product with Scout. Ideal for creators and small businesses building one product.",
   },
@@ -30,21 +48,44 @@ const BUILDER_TIERS = [
     audience: "HEAVY ITERATION & MULTI-APP",
     monthlyPrice: "$99",
     annualPrice: "$950",
-    projects: "Up to 3 active projects / workspaces",
-    deployment: "Priority worker queue (skips general line)",
-    checks: "Enhanced checks + deeper diagnostic logging",
-    extraFeatures: ["Go beyond templates with custom workflows or integrations", "Access to more powerful AI models"],
+    features: [
+      "14-day free trial",
+      "Go beyond templates with custom workflows or integrations",
+      "Access to more powerful AI models",
+      "Up to 3 active projects / workspaces",
+      "Priority worker queue (skips general line)",
+      "Enhanced checks + deeper diagnostic logging",
+    ],
     description:
       "More room for multiple products, with priority builds and powerful AI models. Ideal for agencies, freelancers, and founders.",
   },
 ];
+
+/** Each card has four parts: heading, description, features, button. The parts share rows (subgrid), so they line up across cards. */
+const CARD = "row-span-4 grid grid-rows-subgrid gap-y-5 p-7 xl:p-8";
+const BUTTON =
+  "mt-3 block rounded-full border border-brand/27 bg-brand/5 px-4 py-[11px] text-center font-sans text-xs font-bold tracking-label text-brand-deep no-underline transition-colors hover:bg-brand/10";
+
+function PlanHeading({ tag, name, audience, price, unit }: { tag: string; name: string; audience: string; price: string; unit?: string }) {
+  return (
+    <div>
+      <span className="mb-3 inline-block rounded-full bg-brand/5 px-2.5 py-1 font-sans text-tiny tracking-label text-brand-deep">{tag}</span>
+      <h3 className="text-left font-sans text-2xl font-semibold text-foreground">{name}</h3>
+      <p className="mt-1 font-sans text-tiny tracking-label text-muted">{audience}</p>
+      <p className="mt-5 whitespace-nowrap font-sans text-title-lg font-medium leading-none text-brand">
+        {price}
+        {unit && <span className="ml-1 text-sm font-medium">{unit}</span>}
+      </p>
+    </div>
+  );
+}
 
 export default function PricingSection() {
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("monthly");
 
   return (
     <section id="pricing" className="py-32">
-      <div className="mx-auto block max-w-section px-2">
+      <div className="mx-auto block max-w-pricing px-2">
         <svg
           aria-hidden="true"
           className="mx-auto mb-4 h-[60px] w-[60px] text-foreground"
@@ -92,95 +133,43 @@ export default function PricingSection() {
           </div>
         </fieldset>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {/* One joined panel: the 1px gaps show the line color behind, and only the outside corners are round. */}
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
           {BUILDER_TIERS.map((tier) => (
-            <article
-              key={tier.name}
-              className={`flex flex-col rounded-card p-7 sm:p-8 ${
-                tier.name === "Pro Builder" ? "bg-line-soft" : "bg-surface"
-              }`}
-            >
-              <div className="mb-5">
-                <div>
-                  <span className="mb-3 inline-block rounded-full bg-brand/5 px-2.5 py-1 font-sans text-tiny tracking-label text-brand-deep">
-                    SELF-SERVE
-                  </span>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <h3 className="text-left font-sans text-2xl font-semibold text-foreground">
-                      {tier.name}
-                    </h3>
-                    <span className="whitespace-nowrap font-sans text-title-lg font-medium leading-none text-brand">
-                      {billingPeriod === "monthly" ? tier.monthlyPrice : tier.annualPrice}
-                      <span className="ml-0.5 text-sm font-medium">{billingPeriod === "monthly" ? "/mo" : "/yr"}</span>
-                    </span>
-                  </div>
-                  <p className="mt-1 font-sans text-tiny tracking-label text-muted">
-                    {tier.audience}
-                  </p>
-                </div>
-              </div>
-
-              <p className="mb-6 py-3 font-sans text-md text-muted">
-                {tier.description}
-              </p>
-
-              <div className="mb-3 flex-1">
-                <CheckLine text="14-day free trial" />
-                {tier.extraFeatures.map((feature) => (
+            <article key={tier.name} className={`${CARD} ${tier.name === "Pro Builder" ? "bg-line-soft" : "bg-surface"}`}>
+              <PlanHeading
+                tag="SELF-SERVE"
+                name={tier.name}
+                audience={tier.audience}
+                price={billingPeriod === "monthly" ? tier.monthlyPrice : tier.annualPrice}
+                unit={billingPeriod === "monthly" ? "/mo" : "/yr"}
+              />
+              <p className="font-sans text-md text-muted">{tier.description}</p>
+              <div>
+                {tier.features.map((feature) => (
                   <CheckLine key={feature} text={feature} />
                 ))}
-                <CheckLine text={tier.projects} />
-                <CheckLine text={tier.deployment} />
-                <CheckLine text={tier.checks} />
               </div>
-
-              <Link
-                href="https://builder.appnomics.dev"
-                className="block rounded-full border border-brand/27 bg-brand/5 px-4 py-[11px] text-center font-sans text-xs font-bold tracking-label text-brand-deep no-underline transition-colors hover:bg-brand/10"
-              >
+              <Link href="https://builder.appnomics.dev" className={BUTTON}>
                 START BUILDING
               </Link>
             </article>
           ))}
 
-          <article className="flex flex-col rounded-card bg-surface p-7 sm:p-8">
-            <div className="mb-5">
-              <div>
-                <span className="mb-3 inline-block rounded-full bg-line-soft px-2.5 py-1 font-sans text-tiny tracking-label text-muted">
-                  ENGINEERING PARTNER
-                </span>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h3 className="text-left font-sans text-2xl font-semibold text-foreground">
-                    Build
-                  </h3>
-                  <span className="whitespace-nowrap font-sans text-title-lg font-medium leading-none text-brand">
-                    $5K<span className="ml-1 text-sm font-medium">/ epic</span>
-                  </span>
-                </div>
-                <p className="mt-1 font-sans text-tiny tracking-label text-muted">
-                  FIXED PRICE PER EPIC
-                </p>
-              </div>
-            </div>
-
-            <p className="mb-6 max-w-[32ch] py-3 font-sans text-md leading-relaxed text-muted">
-              Production-ready full-stack MVP with optional ongoing run support (15% rev share).
+          <article className={`${CARD} bg-surface`}>
+            <PlanHeading tag="ENGINEERING PARTNER" name="Custom Build" audience="FIXED PRICE PER EPIC" price="Let's talk" />
+            <p className="font-sans text-md text-muted">
+              Production-ready full-stack MVP, with optional ongoing support.
             </p>
-
-            <div className="mb-2 flex-1">
+            <div>
               {BUILD_FEATURES.map((feature) => (
                 <CheckLine key={feature} text={feature} />
               ))}
+              <p className="mt-4 rounded-xl bg-brand-tint px-4 py-2 font-sans text-sm leading-relaxed text-ink">
+                An epic is one scoped feature or product slice, typically delivered in about a week.
+              </p>
             </div>
-
-            <p className="mb-3 rounded-xl bg-brand-tint px-4 py-2 font-sans text-sm leading-relaxed text-ink">
-              An epic is one scoped feature or product slice, typically delivered in about a week.
-            </p>
-
-            <a
-              href="mailto:rupesh@appnomics.dev"
-              className="block w-full rounded-full border border-brand/27 bg-brand/5 px-4 py-[11px] text-center font-sans text-xs font-bold tracking-label text-brand transition-colors hover:bg-brand/10"
-            >
+            <a href="mailto:rupesh@appnomics.dev" className={BUTTON}>
               BOOK A CALL
             </a>
           </article>

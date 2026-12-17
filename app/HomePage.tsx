@@ -52,8 +52,9 @@ export default function HomePage() {
           FIX 3: Ensure each internal section component uses 'w-full max-w-section mx-auto'
           inside their own files, or wrap them like this if you can't edit them:
         */}
+        {/* Wider than the other sections, so it sits outside their wrapper. */}
+        <PricingSection />
         <div className="w-full max-w-site mx-auto">
-          <PricingSection />
           <WhoThisIsFor />   
           <AppnomicsCloud />  
           <AppnomicsPlatfom />

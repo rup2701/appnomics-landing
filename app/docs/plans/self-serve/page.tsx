@@ -15,12 +15,21 @@ const TOC = [
 
 const PLANS = [
   {
+    name: "Launch",
+    tagline: "ONE WEBSITE, LIVE",
+    month: "$19",
+    year: "$180",
+    text: "Get your website built, live and looked after. Ideal for local businesses, consultants, and studios.",
+    features: ["1 website (online stores need Builder)", "Your first build included", "Hosting included", "10 changes a month with Scout", "Standard automated checks"],
+    highlight: false,
+  },
+  {
     name: "Builder",
     tagline: "STARTER PROFESSIONAL",
     month: "$49",
     year: "$470",
     text: "A focused workspace to build and iterate on one product with Scout. Ideal for creators and small businesses building one product.",
-    features: ["14-day free trial", "1 active live project / workspace", "Standard preview & deploy queue", "Standard automated checks"],
+    features: ["14-day free trial", "1 active live project / workspace", "Online stores included", "Standard preview & deploy queue", "Standard automated checks"],
     highlight: false,
   },
   {
@@ -39,15 +48,15 @@ export default function SelfServePlansPage() {
     <DocPage
       badge="Plans"
       title="Self-serve plans."
-      lead="Two plans for building and changing your own sites with Scout."
-      updated="2026-11-30"
+      lead="Three plans for building and changing your own sites with Scout."
+      updated="2026-12-16"
       toc={TOC}
     >
       <section id="plans">
         <h2>The plans</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {PLANS.map((plan) => (
-            <div key={plan.name} className={`rounded-card p-6 sm:p-8 ${plan.highlight ? "bg-brand-tint" : "bg-brand-tint"}`}>
+            <div key={plan.name} className={`rounded-card bg-brand-tint p-6 sm:p-8 ${plan.highlight ? "sm:col-span-2" : ""}`}>
               <p className="font-mono text-xs tracking-label text-brand">SELF-SERVE</p>
               <h3 className="mt-3 text-2xl!">{plan.name}</h3>
               <p className="mt-1 font-mono text-xs tracking-label">{plan.tagline}</p>
@@ -65,14 +74,14 @@ export default function SelfServePlansPage() {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm">Paying yearly is 20% less than paying monthly.</p>
+        <p className="mt-6 text-sm">Paying yearly is about 20% less than paying monthly.</p>
       </section>
 
       <section id="beta">
         <h2>During the beta</h2>
         <Callout title="What is live today">
           <p>
-            Builder is in beta. Testers use an access code, and each site can take five changes. The free trial, project limits and priority queue start with paid plans.
+            Builder is in beta. Testers use an access code, and each site can take five changes. The free trial, plan limits and priority queue start with paid plans.
           </p>
         </Callout>
       </section>

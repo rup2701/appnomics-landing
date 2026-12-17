@@ -3,7 +3,15 @@ import { useState } from "react";
 // ── FAQ data ──────────────────────────────────────────────────────────────
 const FAQ_ITEMS = [
   {
-    question: "What do I get for $5K/epic?",
+    question: "Which plan is right for me?",
+    answer: "Launch is for one website that we build with you and keep live. Builder is for an online store, or a product you are still building. Pro Builder is for up to three projects. For a mobile app or something custom, we build it for you at a fixed price per epic.",
+  },
+  {
+    question: "What happens if I use all 10 changes on Launch?",
+    answer: "Your site stays live. You can wait for next month's changes, or move to Builder.",
+  },
+  {
+    question: "What do I get for each epic?",
     answer: "One week of focused build — working feature, tested, deployed, and documented.",
   },
   {
@@ -16,7 +24,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "What if I want you to run the app?",
-    answer: "We offer a \"Build + Run\" option — 15% revenue share, we handle hosting, support, and growth.",
+    answer: "We can. With our \"Build + Run\" option, we handle hosting, support, and growth. Ask us about it when we scope your project.",
   },
   {
     question: "How is this different from Lovable / Base44?",
