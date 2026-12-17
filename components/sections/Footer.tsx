@@ -82,10 +82,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 pt-8 border-t border-line-strong">
-          <p className="text-caption text-subtle font-mono">
-            © {new Date().getFullYear()} Appnomics. Built in the Bay Area. Made with ☕.
-          </p>
+        <div className="mt-8 pt-8 border-t border-line-strong flex flex-col gap-2 text-caption text-subtle font-mono sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} Appnomics</p>
+          <p>Built in the Bay Area. Made with ☕.</p>
         </div>
       </div>
     </footer>
