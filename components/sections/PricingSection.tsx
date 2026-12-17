@@ -66,7 +66,7 @@ const CARD = "row-span-4 grid grid-rows-subgrid gap-y-5 p-7 xl:p-8";
 const BUTTON =
   "mt-3 block rounded-full border border-brand/27 bg-brand/5 px-4 py-[11px] text-center font-sans text-xs font-bold tracking-label text-brand-deep no-underline transition-colors hover:bg-brand/10";
 
-function PlanHeading({ tag, name, audience, price, unit }: { tag: string; name: string; audience: string; price: string; unit: string }) {
+function PlanHeading({ tag, name, audience, price, unit }: { tag: string; name: string; audience: string; price: string; unit?: string }) {
   return (
     <div>
       <span className="mb-3 inline-block rounded-full bg-brand/5 px-2.5 py-1 font-sans text-tiny tracking-label text-brand-deep">{tag}</span>
@@ -74,7 +74,7 @@ function PlanHeading({ tag, name, audience, price, unit }: { tag: string; name: 
       <p className="mt-1 font-sans text-tiny tracking-label text-muted">{audience}</p>
       <p className="mt-5 whitespace-nowrap font-sans text-title-lg font-medium leading-none text-brand">
         {price}
-        <span className="ml-1 text-sm font-medium">{unit}</span>
+        {unit && <span className="ml-1 text-sm font-medium">{unit}</span>}
       </p>
     </div>
   );
@@ -157,7 +157,7 @@ export default function PricingSection() {
           ))}
 
           <article className={`${CARD} bg-surface`}>
-            <PlanHeading tag="ENGINEERING PARTNER" name="Custom Build" audience="FIXED PRICE PER EPIC" price="$5K" unit="/ epic" />
+            <PlanHeading tag="ENGINEERING PARTNER" name="Custom Build" audience="FIXED PRICE PER EPIC" price="Let's talk" />
             <p className="font-sans text-md text-muted">
               Production-ready full-stack MVP with optional ongoing run support (15% rev share).
             </p>

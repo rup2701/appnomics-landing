@@ -11,7 +11,7 @@ const FAQ_ITEMS = [
     answer: "Your site stays live. You can wait for next month's changes, or move to Builder.",
   },
   {
-    question: "What do I get for $5K/epic?",
+    question: "What do I get for each epic?",
     answer: "One week of focused build — working feature, tested, deployed, and documented.",
   },
   {

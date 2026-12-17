@@ -4,7 +4,7 @@ import { DocPage, Related } from "@/components/docs/DocPage";
 
 export const metadata: Metadata = docsMetadata("/plans/engineering-partner", {
   title: "Engineering partner | Appnomics Docs",
-  description: "Build: a production-ready full-stack MVP from Appnomics at a fixed price per epic, with full code ownership and a handover package.",
+  description: "Custom Build: a production-ready full-stack MVP from Appnomics at a fixed price per epic, with full code ownership and a handover package.",
 });
 
 const TOC = [
@@ -21,16 +21,15 @@ export default function EngineeringPartnerPage() {
       badge="Plans"
       title="Engineering partner."
       lead="Our original model: we build your product for a fixed price per epic, and you own the code."
-      updated="2026-11-08"
+      updated="2026-12-16"
       toc={TOC}
     >
       <section id="what">
         <h2>What it is</h2>
         <div className="rounded-card bg-brand-tint p-6 sm:p-8">
           <p className="font-mono text-xs tracking-label text-muted">ENGINEERING PARTNER</p>
-          <h3 className="mt-3 text-2xl!">Build</h3>
+          <h3 className="mt-3 text-2xl!">Custom Build</h3>
           <p className="mt-1 font-mono text-xs tracking-label">FIXED PRICE PER EPIC</p>
-          <p className="mt-5 text-3xl text-brand">$5K <span className="text-base text-muted">/ per epic</span></p>
           <p className="mt-4">Production-ready full-stack MVP with optional ongoing run support (15% rev share).</p>
         </div>
       </section>
