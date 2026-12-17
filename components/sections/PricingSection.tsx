@@ -62,17 +62,17 @@ const BUILDER_TIERS = [
 ];
 
 /** Each card has four parts: heading, description, features, button. The parts share rows (subgrid), so they line up across cards. */
-const CARD = "row-span-4 grid grid-rows-subgrid gap-y-5 p-7 xl:p-8";
+const CARD = "row-span-4 grid grid-rows-subgrid gap-y-5 p-7 xl:p-6";
 const BUTTON =
   "mt-3 block rounded-full border border-brand/27 bg-brand/5 px-4 py-[11px] text-center font-sans text-xs font-bold tracking-label text-brand-deep no-underline transition-colors hover:bg-brand/10";
 
 function PlanHeading({ tag, name, audience, price, unit }: { tag: string; name: string; audience: string; price: string; unit?: string }) {
   return (
     <div>
-      <span className="mb-3 inline-block rounded-full bg-brand/5 px-2.5 py-1 font-sans text-tiny tracking-label text-brand-deep">{tag}</span>
+      <span className="mb-3 inline-block rounded-full bg-brand/5 px-2.5 py-1 font-sans text-tiny tracking-tag text-brand-deep">{tag}</span>
       <h3 className="text-left font-sans text-2xl font-semibold text-foreground">{name}</h3>
       <p className="mt-1 font-sans text-tiny tracking-label text-muted">{audience}</p>
-      <p className="mt-5 whitespace-nowrap font-sans text-title-lg font-medium leading-none text-brand">
+      <p className="mt-5 whitespace-nowrap font-sans text-xl font-semibold leading-none text-brand">
         {price}
         {unit && <span className="ml-1 text-sm font-medium">{unit}</span>}
       </p>
@@ -144,7 +144,7 @@ export default function PricingSection() {
                 price={billingPeriod === "monthly" ? tier.monthlyPrice : tier.annualPrice}
                 unit={billingPeriod === "monthly" ? "/mo" : "/yr"}
               />
-              <p className="font-sans text-md text-muted">{tier.description}</p>
+              <p className="font-sans text-small text-muted">{tier.description}</p>
               <div>
                 {tier.features.map((feature) => (
                   <CheckLine key={feature} text={feature} />
@@ -158,7 +158,7 @@ export default function PricingSection() {
 
           <article className={`${CARD} bg-surface`}>
             <PlanHeading tag="ENGINEERING PARTNER" name="Custom Build" audience="FIXED PRICE PER EPIC" price="Let's talk" />
-            <p className="font-sans text-md text-muted">
+            <p className="font-sans text-small text-muted">
               Production-ready full-stack MVP, with optional ongoing support.
             </p>
             <div>
