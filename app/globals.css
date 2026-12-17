@@ -103,6 +103,7 @@ h2 {
   --text-hero: clamp(42px, 7vw, 76px);
 
   --tracking-label: 0.12em; /* small caps labels */
+  --tracking-tag: 0.06em; /* plan type tags on the pricing cards */
   --tracking-eyebrow: 0.15em; /* eyebrows above headings */
   --leading-display: 1.08;
   --leading-heading: 1.15;
