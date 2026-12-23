@@ -263,20 +263,29 @@ const WEBSITE_TEMPLATES: Template[] = [
     ),
   },
   {
+    // The consulting pack. Shown with its examples, but not clickable until the Builder can run its interview.
+    id: "website-consulting",
+    label: ["Sam Okafor", "DesignWize"],
+    caption: "Consulting site",
+    demoUrl: ["https://sam-okafor-consults.appnomics.live", "https://www.designwize.dev"],
+    text: "A website for my consulting practice, with my work, how I help and a way to book a call.",
+    soon: true,
+    art: (
+      <div className="flex h-full flex-col justify-center gap-3 bg-teal-50 p-5 text-teal-950 sm:p-8">
+        <span className="font-mono text-[10px]">YOUR PRACTICE</span>
+        <span className="text-lg leading-tight sm:text-2xl">Your expertise,<br />made clear.</span>
+        <span className="h-2 w-3/4 bg-teal-900/15" />
+        <span className="h-6 w-1/2 rounded bg-teal-800" />
+      </div>
+    ),
+  },
+  {
     id: "website-portfolio",
     label: "Studio Avant",
     caption: "Portfolio site",
     demoUrl: null,
     text: "A personal portfolio website with selected projects, an about section and a contact form",
     art: <div className="flex h-full flex-col justify-center gap-3 bg-sky-50 p-5 text-sky-950 sm:p-8"><span className="text-[10px] font-mono">SELECTED WORK</span><span className="text-lg leading-tight sm:text-2xl">Made with<br />purpose.</span><div className="grid grid-cols-2 gap-2"><span className="h-10 bg-sky-200" /><span className="h-10 bg-rose-200" /></div></div>,
-  },
-  {
-    id: "website-resume",
-    label: "Resume / Personal site",
-    caption: "Resume / Personal site",
-    demoUrl: null,
-    text: "A professional resume website with my experience, skills, education and contact details",
-    art: <div className="flex h-full flex-col justify-center gap-3 bg-neutral-100 p-5 text-neutral-900 sm:p-8"><span className="text-[10px] font-mono">YOUR NAME</span><span className="text-lg leading-tight sm:text-2xl">Experience<br />that matters.</span><span className="h-2 w-full bg-neutral-300" /><span className="h-2 w-3/4 bg-neutral-300" /><span className="h-2 w-1/2 bg-neutral-300" /></div>,
   },
 ];
 
@@ -322,10 +331,11 @@ type PillGroup = { heading?: string; items: { id: string; line?: string }[] };
 const WAITLIST_LINE = "A launch page with a dashboard to read your sign-ups.";
 const SHOWCASE_LINE = "A launch page with your pricing and a button to your own payment link.";
 const COMPANY_LINE = "Add your company's name. Have a site already? We can use it for content.";
+const CONSULTING_LINE = "For one independent consultant, such as a fractional CTO or CFO.";
 
 /** The cards under each Builder pill, by id. */
 const PILL_GROUPS: Partial<Record<PillId, PillGroup[]>> = {
-  website: [{ items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas" }, { id: "website-company", line: COMPANY_LINE }, { id: "website-restaurant" }, { id: "website-portfolio" }, { id: "website-resume" }] }],
+  website: [{ items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas" }, { id: "website-company", line: COMPANY_LINE }, { id: "website-restaurant" }, { id: "website-consulting", line: CONSULTING_LINE }, { id: "website-portfolio" }] }],
   store: [{ items: TEMPLATES.map((t) => ({ id: t.id })) }],
   mobile: [
     { heading: "Launch page", items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas", line: SHOWCASE_LINE }] },
