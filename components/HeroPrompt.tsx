@@ -287,6 +287,23 @@ const WEBSITE_TEMPLATES: Template[] = [
     text: "A personal portfolio website with selected projects, an about section and a contact form",
     art: <div className="flex h-full flex-col justify-center gap-3 bg-sky-50 p-5 text-sky-950 sm:p-8"><span className="text-[10px] font-mono">SELECTED WORK</span><span className="text-lg leading-tight sm:text-2xl">Made with<br />purpose.</span><div className="grid grid-cols-2 gap-2"><span className="h-10 bg-sky-200" /><span className="h-10 bg-rose-200" /></div></div>,
   },
+  {
+    // The service business pack in the Builder. Shown with its first site, but not clickable until the Builder can build it.
+    id: "website-idea",
+    label: "Jackie's Walks",
+    caption: "Start with an idea",
+    demoUrl: "https://jackies-walks.appnomics.live",
+    text: "I have an idea for a ___ business",
+    soon: true,
+    art: (
+      <div className="flex h-full flex-col justify-center gap-3 bg-lime-50 p-5 text-lime-950 sm:p-8">
+        <span className="font-mono text-[10px]">YOUR IDEA</span>
+        <span className="text-lg leading-tight sm:text-2xl">From an idea<br />to open.</span>
+        <span className="h-2 w-3/4 bg-lime-900/15" />
+        <span className="h-6 w-1/2 rounded bg-lime-800" />
+      </div>
+    ),
+  },
 ];
 
 /** The app itself, for the Mobile app and SaaS pills. Coming soon: no date and no form. A card may still link demos (Joyride, Daily12Mins, InstaDR). */
@@ -331,11 +348,12 @@ type PillGroup = { heading?: string; items: { id: string; line?: string }[] };
 const WAITLIST_LINE = "A launch page with a dashboard to read your sign-ups.";
 const SHOWCASE_LINE = "A launch page with your pricing and a button to your own payment link.";
 const COMPANY_LINE = "Add your company's name. Have a site already? We can use it for content.";
+const IDEA_LINE = "No website yet? Tell us your idea and get a website with a private page for your customers' requests.";
 const CONSULTING_LINE = "For one independent consultant, such as a fractional CTO or CFO.";
 
 /** The cards under each Builder pill, by id. */
 const PILL_GROUPS: Partial<Record<PillId, PillGroup[]>> = {
-  website: [{ items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas" }, { id: "website-company", line: COMPANY_LINE }, { id: "website-restaurant" }, { id: "website-consulting", line: CONSULTING_LINE }, { id: "website-portfolio" }] }],
+  website: [{ items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas" }, { id: "website-company", line: COMPANY_LINE }, { id: "website-restaurant" }, { id: "website-consulting", line: CONSULTING_LINE }, { id: "website-portfolio" }, { id: "website-idea", line: IDEA_LINE }] }],
   store: [{ items: TEMPLATES.map((t) => ({ id: t.id })) }],
   mobile: [
     { heading: "Launch page", items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas", line: SHOWCASE_LINE }] },
@@ -352,7 +370,7 @@ const DEFAULT_TEMPLATE: Partial<Record<PillId, string>> = { mobile: "website-mvp
 const SITE_PILLS: PillId[] = ["website", "mobile", "saas"];
 const BUILDER_TEMPLATES = ["website-mvp", "website-saas", "website-company", "website-restaurant"];
 /** The Builder pack each card opens (sent as pack=...); any other card opens the waitlist pack. Same as TEMPLATE_PACK in the Builder. */
-const TEMPLATE_PACK: Record<string, string> = { "website-saas": "showcase", "website-company": "company", "website-restaurant": "local" };
+const TEMPLATE_PACK: Record<string, string> = { "website-saas": "showcase", "website-company": "company", "website-restaurant": "local", "website-idea": "service" };
 
 /* ---------- Small pieces ---------- */
 
