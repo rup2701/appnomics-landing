@@ -50,6 +50,12 @@ export const APPS: GalleryApp[] = [
     description: "A patient app for video visits, branded for each practice: a marketplace of doctors, a clinic or a solo practitioner. Tell the doctor what is wrong, book, pay, wait to be admitted and see the doctor on video. Tap through it in the browser and switch between the three practices.",
     liveUrl: "https://instadr-mobile.appnomics.live", image: "/images/instadr-app.png",
   },
+  // No idea link yet: the Builder cannot build a service business until its pack is switched on.
+  {
+    name: "Jackie's Walks", path: "Builder", categories: ["Website"], tags: ["Service business"],
+    description: "A sample dog walking business that started as one idea: a website with services, prices and a request form, plus a private area for the owner to answer requests and keep track of customers.",
+    liveUrl: "https://jackies-walks.appnomics.live", image: "/images/jackies-walks.png",
+  },
   {
     name: "SureBetz", path: "Builder", categories: ["SaaS"], tags: ["Sports", "Marketing"],
     description: "A sports picks subscription website with daily picks for major American leagues in season.",

@@ -111,7 +111,7 @@ export default function Gallery() {
                 <h3 className="mb-2 text-xl font-medium tracking-tight">{app.name}</h3>
                 <p className="mb-6 flex-1 text-sm leading-relaxed text-muted">{app.description}</p>
                 <div className="flex flex-wrap gap-x-4 gap-y-3 text-sm">
-                  {app.liveUrl && <a href={app.liveUrl} target="_blank" rel="noreferrer" className="text-muted underline underline-offset-4">{app.categories.includes("Online store") ? "View store" : `View live ${app.name === "PlaySquares" || app.name === "CreativeGray" || app.tags.includes("Waitlist") ? "site" : "app"}`} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
+                  {app.liveUrl && <a href={app.liveUrl} target="_blank" rel="noreferrer" className="text-muted underline underline-offset-4">{app.categories.includes("Online store") ? "View store" : `View live ${app.name === "PlaySquares" || app.categories.includes("Website") ? "site" : "app"}`} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
                   {app.idea && <a href={`https://builder.appnomics.dev/?${app.categories.includes("Online store") ? "" : "kind=site&"}${app.sitePack ? `pack=${app.sitePack}&` : ""}idea=${encodeURIComponent(app.idea)}`}
                     className="text-brand underline underline-offset-4">Start with this idea <span aria-hidden="true">→</span></a>}
                 </div>
