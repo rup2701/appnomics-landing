@@ -353,7 +353,7 @@ const CONSULTING_LINE = "For one independent consultant, such as a fractional CT
 
 /** The cards under each Builder pill, by id. */
 const PILL_GROUPS: Partial<Record<PillId, PillGroup[]>> = {
-  website: [{ items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas" }, { id: "website-company", line: COMPANY_LINE }, { id: "website-restaurant" }, { id: "website-consulting", line: CONSULTING_LINE }, { id: "website-portfolio" }, { id: "website-idea", line: IDEA_LINE }] }],
+  website: [{ items: [{ id: "website-idea", line: IDEA_LINE }, { id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas" }, { id: "website-company", line: COMPANY_LINE }, { id: "website-restaurant" }, { id: "website-consulting", line: CONSULTING_LINE }, { id: "website-portfolio" }] }],
   store: [{ items: TEMPLATES.map((t) => ({ id: t.id })) }],
   mobile: [
     { heading: "Launch page", items: [{ id: "website-mvp", line: WAITLIST_LINE }, { id: "website-saas", line: SHOWCASE_LINE }] },
